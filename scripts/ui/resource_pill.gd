@@ -4,7 +4,7 @@ extends Control
 ## Cápsula de um recurso no HUD: ícone redondo à esquerda, barra opcional e texto no meio.
 ## Os ícones são desenhados no código até existir arte final do Old City.
 
-enum Icon { GOLD, CASH, ENERGY, PRODUCTS, XP }
+enum Icon { GOLD, CASH, ENERGY, PRODUCTS, XP, POPULATION }
 
 const PILL_HEIGHT := 34.0
 const ICON_RADIUS := 26.0
@@ -93,6 +93,8 @@ func _draw_icon(at: Vector2) -> void:
 			_draw_products(c)
 		Icon.XP:
 			_draw_xp(c)
+		Icon.POPULATION:
+			_draw_population(c)
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -159,6 +161,20 @@ func _draw_xp(c: Vector2) -> void:
 	var star := _star(c + Vector2(0, 1), 14.0, 6.0)
 	draw_colored_polygon(star, Color("ffffff"))
 	draw_colored_polygon(_star(c + Vector2(0, 1), 10.5, 4.5), Color("64b5f6"))
+
+
+## Dois moradores sobre fundo verde-azulado: população da cidade.
+func _draw_population(c: Vector2) -> void:
+	_badge(c, Color("00897b"))
+	for p: Array in [[Vector2(-6, 0), Color("b2dfdb")], [Vector2(5, 3), Color("ffffff")]]:
+		var o: Vector2 = c + p[0]
+		var col: Color = p[1]
+		draw_circle(o + Vector2(0, -7), 5.0, col)
+		var body := PackedVector2Array()
+		for i in 13:
+			var a := PI + i * PI / 12.0
+			body.append(o + Vector2(0, 9) + Vector2(cos(a) * 8.5, sin(a) * 9.0))
+		draw_colored_polygon(body, col)
 
 
 func _star(c: Vector2, outer: float, inner: float) -> PackedVector2Array:

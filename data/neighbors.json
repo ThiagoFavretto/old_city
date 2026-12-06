@@ -1,0 +1,10 @@
+{
+	"_nota": "Vizinhos bots da fase local (docs/design/interface.md). Nomes fictícios do Old City; os amigos da Steam entram na fase online.",
+	"bots": [
+		{"id": "bot_lia", "name": "Lia", "level": 4, "avatar": 1},
+		{"id": "bot_juca", "name": "Seu Juca", "level": 7, "avatar": 2},
+		{"id": "bot_cida", "name": "Dona Cida", "level": 9, "avatar": 3},
+		{"id": "bot_beto", "name": "Beto", "level": 5, "avatar": 4},
+		{"id": "bot_nina", "name": "Nina", "level": 12, "avatar": 5}
+	]
+}

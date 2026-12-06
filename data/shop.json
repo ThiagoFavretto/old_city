@@ -1,0 +1,25 @@
+{
+	"_nota": "Abas e construções da loja (docs/design/interface.md). PROVISÓRIO: o Thiago ainda vai definir as abas e as construções. Preço ausente = ainda não definido. paint = pode ser colocado no mapa (protótipo); color = cor do chão da construção; size = [largura, profundidade] em quadrados; unique = construção única da cidade: não aparece na loja, só vem no layout inicial (data/start_city.json) e não pode ser removida.",
+	"tabs": [
+		{"id": "residences", "name": "Residências", "art": "house", "items": [
+			{"id": "simple_house", "name": "Casa simples", "price": 300, "level": 1, "art": "house", "paint": true, "color": "e8a87c", "size": [3, 3]}
+		]},
+		{"id": "business", "name": "Negócios", "art": "business", "items": [
+			{"id": "cafe", "name": "Cafeteria", "level": 1, "art": "cafe", "paint": true, "color": "bcaaa4", "size": [3, 3]}
+		]},
+		{"id": "decorations", "name": "Decorações", "art": "decoration", "items": [
+			{"id": "road", "name": "Rua", "level": 1, "art": "road", "paint": true, "color": "5a5a62", "size": [3, 3]},
+			{"id": "barricade", "name": "Barricada", "level": 1, "art": "barricade", "paint": true, "color": "8d9a52", "size": [1, 1]}
+		]},
+		{"id": "farming", "name": "Agricultura", "art": "farm", "items": [
+			{"id": "plowed_field", "name": "Campo arado", "price": 100, "level": 1, "art": "plot", "paint": true, "color": "8d6e63", "size": [2, 2]},
+			{"id": "barn", "name": "Celeiro", "level": 1, "art": "barn", "paint": true, "color": "a1887f", "size": [4, 4]}
+		]},
+		{"id": "boats", "name": "Barcos", "art": "boat", "items": [
+			{"id": "buoy", "name": "Boia", "price": 100, "level": 1, "art": "buoy"}
+		]},
+		{"id": "public", "name": "Edifícios públicos", "art": "public", "items": [
+			{"id": "mayor_house", "name": "Casa do prefeito", "level": 1, "art": "mayor_house", "paint": true, "color": "c9b8a6", "size": [5, 6], "unique": true}
+		]}
+	]
+}
