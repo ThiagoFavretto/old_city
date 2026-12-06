@@ -29,6 +29,49 @@ Existem **6 tipos de construção**, e cada um é uma **aba da loja**:
 
 O Thiago vai detalhar cada tipo a seguir: o que cada um gera, consome e custa. Até lá, não implemente.
 
+### Construção, ruas e primeiros números
+
+**DECIDIDO (2026-12-06)**, a partir das propostas baseadas no CityVille ([referencia-cityville.md](referencia-cityville.md)):
+
+| Tema | Decisão |
+|---|---|
+| Construção | Feita em **etapas** de clique. Por enquanto **não gasta Energia**. Cada clique de etapa **dá XP**, para dar a sensação de construir. Casas e negócios ficam prontos na última etapa. |
+| Ruas | **Obrigatórias:** o prédio precisa estar ligado a uma rua para funcionar. |
+| Casa inicial | Custa **300 de Ouro** e paga **100 de Ouro**. Os números de cada construção serão definidos depois, um por um. |
+| Decorações | Cada decoração tem **o seu próprio alcance** e **o seu próprio aumento de produção**, definidos depois, decoração por decoração. |
+| Espaço de plantio e boia | Os dois custam **100 de Ouro**. |
+| Limite de população | Começa em **120**. |
+
+EM ABERTO na construção (o Thiago ainda não decidiu qual é melhor para o jogo):
+
+| Opção para o futuro | Como seria |
+|---|---|
+| A | Cada etapa custa **1 de Energia** (como no CityVille) |
+| B | Cada etapa é grátis, mas há um **cronômetro entre as etapas** |
+| C | Cronômetro entre as etapas e também um **limite de construções ao mesmo tempo** (como no Clash of Clans) |
+
+Hoje vale: etapas grátis, sem cronômetro e sem limite. A Energia está em [recursos.md](recursos.md).
+
+### Propostas que ainda aguardam o OK do Thiago
+
+Status de cada linha: **PROPOSTA** até o Thiago confirmar.
+
+| Dúvida | Proposta |
+|---|---|
+| XP por etapa e por ação | ~1 XP por clique, como no CityVille (valor exato EM ABERTO). |
+| Intervalo da casa inicial | 1 h (no CityVille, 50 de Ouro a cada 1 h). Casas lentas pagam mais por coleta. |
+| Habitantes | Cada casa soma população ao ficar pronta; os negócios exigem população mínima para serem comprados. |
+| Números dos negócios | ~4 de Ouro por Produto. Ex.: negócio inicial pede 10 Produtos, paga 40, exige 10 habitantes. |
+| Tempo dos negócios | No CityVille dependia da população. Como o Thiago decidiu por cronômetro, um tempo fixo por negócio (a definir), mais curto que o das casas de mesmo preço. |
+| Sem Produtos suficientes | Não dá para abastecer; o negócio espera parado. |
+| Plantas | Ex.: morango 20 de Ouro, 15 Produtos, 5 min, nunca estraga; milho 62, 110 Produtos, 24 h. Plantar não gasta Energia. |
+| Silos | Silo pequeno 2x2: 250 de Ouro, +100 de capacidade. Armazém inicial na faixa de 300 Produtos. |
+| Pescas | Mesmos padrões das plantas (ex.: camarão 41 de Ouro, 36 Produtos, 31 min; caranguejo 150, 240 Produtos, 24 h). |
+| Edifícios públicos e limite | Cada um soma ao limite (ex.: +50 por 1.000 de Ouro no início). Não dá para colocar casa que passe do limite. |
+| Materiais e funcionários | Cada edifício pede um ou outro. Proposta completa em [materiais.md](materiais.md). |
+| Ganhar Grana | **+1 por nível**, além de missões e eventos. |
+| Níveis | Tabela de XP do CityVille (nível 2 = 4 XP, nível 5 = 78, nível 10 = 343). |
+
 ### Cronômetro ao passar o mouse
 
 **DECIDIDO (2026-12-06):** ao **passar o mouse** sobre uma construção com cronômetro (casas, negócios, plantações, barcos), o jogo mostra **quanto tempo falta** até a próxima coleta.
@@ -86,7 +129,7 @@ EM ABERTO:
 
 | Assunto | Status |
 |---|---|
-| Bônus e tamanho da área de cada decoração | EM ABERTO |
+| Bônus e tamanho da área de cada decoração | **DECIDIDO (2026-12-06):** cada decoração tem os seus; os valores, EM ABERTO, serão definidos decoração por decoração |
 | Existe limite para o bônus somado de um prédio? | EM ABERTO |
 | Um prédio conta se só parte dele está dentro da área? | EM ABERTO |
 | O bônus vale também para o XP da coleta? | EM ABERTO |
@@ -162,8 +205,8 @@ EM ABERTO:
 
 **2. Construção em etapas**
 
-- Não ficam prontos na hora: exigem **vários cliques gastando Energia** para erguer a estrutura.
-- Depois pedem **materiais de construção** (ex.: tijolos, cimento, vidro, madeira). No MegaCity vinham de amigos ou de missões.
+- Não ficam prontos na hora: exigem **vários cliques** para erguer a estrutura (por enquanto sem gastar Energia; ver [Construção](#construção-ruas-e-primeiros-números)).
+- Depois pedem **materiais de construção** (ex.: tijolos, cimento, vidro, madeira). No MegaCity vinham de amigos ou de missões. Ver [materiais.md](materiais.md).
 - No MegaCity, depois de construído, o prédio pedia para **contratar vizinhos** (amigos) para os cargos (ex.: prefeito, policial, médico) antes de ser inaugurado e liberar o bônus total.
 
 **3. Bônus secundários**
@@ -176,12 +219,12 @@ EM ABERTO:
 
 | Assunto | Status |
 |---|---|
-| Materiais de construção: o recursos.md diz que itens de construção não existem. Eles voltam? De onde vêm (missões? loja? Grana?) | EM ABERTO (conflito a resolver) |
-| Contratar funcionários: como funciona sem amigos (depende do substituto dos amigos) | EM ABERTO |
-| Ruas: os prédios precisam estar ligados a uma rua para funcionar? Vale para todos os tipos? | EM ABERTO |
+| Materiais de construção: existem? De onde vêm? | PROPOSTA em [materiais.md](materiais.md): itens num inventário, fora dos 5 recursos |
+| Contratar funcionários: como funciona sem amigos | PROPOSTA em [materiais.md](materiais.md): Grana ou item "Equipe extra" |
+| Ruas: os prédios precisam estar ligados a uma rua para funcionar? | **DECIDIDO (2026-12-06):** sim |
 | Mínimo de moradores de cada negócio | EM ABERTO |
-| Quantos cliques e quanta Energia cada edifício exige; quanto aumenta o teto | EM ABERTO |
-| Itens colecionáveis: existem no Old City? | EM ABERTO |
+| Quantos cliques cada edifício exige e quanto aumenta o teto (as etapas não gastam Energia por enquanto) | EM ABERTO |
+| Itens colecionáveis: existem no Old City? | PROPOSTA em [materiais.md](materiais.md): sim, como uma das fontes de materiais |
 | A população aparece no HUD? (não é um dos 5 recursos) | EM ABERTO |
 
 Ainda em aberto:
@@ -189,7 +232,7 @@ Ainda em aberto:
 | Assunto | Status |
 |---|---|
 | O que cada tipo gera e consome, e quanto | EM ABERTO |
-| Rua: estética ou obrigatória para conectar? É construção da loja? | EM ABERTO |
+| Rua: obrigatória para conectar (**DECIDIDO 2026-12-06**). É construção da loja? Quanto custa? | EM ABERTO |
 | Tamanho em tiles de cada prédio | EM ABERTO |
 | Construção leva tempo ou é instantânea | EM ABERTO |
 | Melhorias (upgrade) de prédios | EM ABERTO |
