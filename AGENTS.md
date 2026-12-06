@@ -1,0 +1,95 @@
+# AGENTS.md
+
+Guia para agentes de IA (Claude e outros) que trabalham neste repositório. Leia inteiro antes de mudar qualquer coisa.
+
+## O projeto
+
+**Old City** (nome provisório) é um city-builder isométrico para PC, com destino à Steam, que revive a experiência do MegaCity (Vostu, 2011–2016).
+
+- **Mecânicas, sistemas, números e ritmo:** o mais fiéis possível ao MegaCity. Na dúvida, siga como o MegaCity fazia (veja `docs/design/referencia-megacity.md`).
+- **Visual e som:** mesmo gênero e época, isométrico, colorido e cartunesco, com identidade própria do Old City.
+- **Nome, logos, sprites, músicas e textos:** criações originais do projeto, sem copiar nem imitar de perto os do MegaCity.
+  Assets de terceiros só com licença livre e origem anotada em `assets/CREDITS.md`.
+
+## Stack
+
+- **Godot 4.7.2** (versão padrão, não Mono) com **GDScript**.
+- Plataforma alvo: **Windows x86_64**, distribuição pela **Steam** (integração futura via GodotSteam em `addons/`).
+- Renderização 2D isométrica, tiles de 64x32 px.
+
+## Estrutura
+
+```
+project.godot        configuração do projeto
+export_presets.cfg   preset "Windows Desktop" -> build/windows/
+scenes/              cenas .tscn (main.tscn é a cena inicial)
+scripts/             GDScript, organizado por domínio
+  world/             mapa, grade e simulação da cidade (CityMap)
+  camera/            câmera
+assets/              sprites, audio, fonts
+data/                dados de balanceamento (JSON ou Resources .tres)
+addons/              plugins do Godot (game_bridge: ponte de depuração para a IA)
+tools/               ferramentas fora do jogo (game-bridge-mcp; tem .gdignore)
+docs/                documentação de design (GDD, decisões)
+build/               builds exportados (ignorado pelo git)
+```
+
+## Como rodar e exportar
+
+Executável da Godot nesta máquina:
+`%LOCALAPPDATA%\Microsoft\WinGet\Packages\GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe\Godot_v4.7.2-stable_win64_console.exe`
+(chamado abaixo de `godot`).
+
+```
+godot --headless --path . --import                      # reimporta e checa scripts
+godot --headless --path . --quit-after 120              # roda a cena principal sem janela
+godot --headless --path . --export-release "Windows Desktop" build/windows/OldCity.exe
+```
+
+Depois de mudar código, rode pelo menos os dois primeiros comandos e confira que não aparece `ERROR` nem `SCRIPT ERROR` na saída.
+
+## Ferramentas de IA (MCP)
+
+Configuradas em `.mcp.json` (escopo do projeto; o Claude Code pede aprovação na primeira vez e só carrega depois de reiniciar a sessão).
+
+- **godot** ([Coding-Solo/godot-mcp](https://github.com/Coding-Solo/godot-mcp), via npx): `run_project`, `get_debug_output`, `stop_project`, `launch_editor`, `create_scene`, `add_node` etc. Use para rodar o jogo e ler erros e avisos.
+- **game-bridge** (nosso, em `tools/game-bridge-mcp/`): abre o jogo em janela com a ponte `addons/game_bridge` ligada e oferece
+  `game_launch`, `game_screenshot`, `game_click`, `game_drag`, `game_mouse_move`, `game_key`, `game_call`, `game_logs`, `game_stop`.
+  - `game_call` só chama métodos `bridge_*` da cena atual. Hoje existem `bridge_state()` (ferramenta e contagem de lotes por tipo) e `bridge_cell_to_screen(x, y)`.
+  - A ponte só liga com `-- --game-bridge` em build de debug; nunca roda no jogo normal nem no build exportado.
+  - Precisa de `npm install` em `tools/game-bridge-mcp/` numa máquina nova.
+
+Fluxo para verificar mudanças visuais: `game_launch` → interagir → `game_screenshot` → analisar a imagem → conferir com `game_call bridge_state` → `game_stop`.
+Ao criar mecânicas novas, adicione métodos `bridge_*` na cena para a IA conseguir ler o estado e achar posições na tela.
+
+## Skills
+
+Em `.claude/skills/`: `commit` (do projeto) e, de terceiros (origem em `.claude/skills/THIRD_PARTY.md`),
+`godot-gdscript`, `godot-resources`, `godot-ui-control` e `save-systems`.
+Mantenha a lista curta; só adicione uma skill nova com o OK do Thiago.
+
+## Estilo de código
+
+- Siga o [guia de estilo oficial do GDScript](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_styleguide.html): tabs, `snake_case` para funções e variáveis, `PascalCase` para classes e nós, `CONSTANTES_EM_MAIÚSCULO`.
+- Use tipagem estática sempre (`var x: int`, `func f() -> void`, `:=`).
+- Use `class_name` em scripts reutilizáveis.
+- Comentários e textos de interface em **português**; nomes de código (variáveis, funções, classes) em **inglês**.
+- Sinais para comunicação entre sistemas; evite caminhos frágeis como `get_node("../../X")`.
+- Dados de balanceamento (custos, demanda, taxas) ficam em `data/`, não fixos no código.
+- Mudanças pequenas e focadas. Não reescreva sistemas inteiros sem pedir.
+
+## Commits
+
+- [Conventional Commits](https://www.conventionalcommits.org/pt-br/) em português, veja `CONTRIBUTING.md`.
+  Ex.: `feat(zonas): adiciona zona residencial de alta densidade`.
+- **Nunca** adicione `Co-Authored-By` nem qualquer linha de atribuição de IA (também desligado em `.claude/settings.json`).
+- Só faça commit quando o Thiago pedir, e todo commit é seguido do push na hora. O passo a passo está na skill `.claude/skills/commit/SKILL.md` (`/commit`).
+
+## Design do jogo
+
+Decisão central: as mecânicas seguem o mais perto possível do MegaCity (colocar prédios e coletar, estilo CityVille), com nome, arte, sons e visual originais.
+Estado atual: protótipo com grade isométrica 48x48, câmera (WASD, arrastar, zoom) e pintura de rua e zonas R/C/I (a ser trocada por prédios individuais).
+
+As regras e definições do jogo ficam em **`docs/design/`**, um arquivo por mecânica, com índice em `docs/design/README.md`.
+Antes de trabalhar em uma mecânica, leia o arquivo dela; quando o Thiago decidir algo, atualize o arquivo.
+Itens marcados **EM ABERTO** ainda não foram decididos: não implemente nada deles sem confirmar com o Thiago.
