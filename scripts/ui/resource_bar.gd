@@ -1,16 +1,16 @@
 class_name ResourceBar
 extends MarginContainer
-## Barra do topo com os 5 recursos: Ouro, Grana, Energia, Estoque e XP.
+## Barra do topo com os 5 recursos: Ouro, Grana, Energia, Produtos e XP.
 
 const ENERGY_COLOR := Color("f5a623")
 const XP_COLOR := Color("42a5f5")
 
-@export var resources: CityResources
+@export var sim: GameSim
 
 var _gold: ResourcePill
 var _cash: ResourcePill
 var _energy: ResourcePill
-var _stock: ResourcePill
+var _products: ResourcePill
 var _xp: ResourcePill
 
 
@@ -32,13 +32,13 @@ func _ready() -> void:
 	_energy = _add_pill(row, ResourcePill.Icon.ENERGY, 270)
 	_energy.fill_color = ENERGY_COLOR
 	_add_spacer(row)
-	_stock = _add_pill(row, ResourcePill.Icon.STOCK, 190)
+	_products = _add_pill(row, ResourcePill.Icon.PRODUCTS, 190)
 	_add_spacer(row)
 	_xp = _add_pill(row, ResourcePill.Icon.XP, 230)
 	_xp.fill_color = XP_COLOR
 
-	if resources:
-		resources.changed.connect(_refresh)
+	if sim:
+		sim.state_changed.connect(_refresh)
 		_refresh()
 
 
@@ -58,13 +58,18 @@ func _add_spacer(row: HBoxContainer) -> void:
 
 
 func _refresh() -> void:
-	_gold.text = format_number(resources.gold)
-	_cash.text = format_number(resources.cash)
-	_energy.text = "%d/%d" % [resources.energy, resources.energy_max]
-	_energy.fill = float(resources.energy) / resources.energy_max if resources.energy_max > 0 else 0.0
-	_stock.text = "%s/%s" % [format_number(resources.stock), format_number(resources.stock_max)]
-	_xp.text = "NÍVEL %d" % resources.level
-	_xp.fill = resources.level_progress()
+	var r := sim.resources()
+	if r.is_empty():
+		return
+	var energy: int = r["energy"]
+	var energy_max: int = r["energy_max"]
+	_gold.text = format_number(r["gold"])
+	_cash.text = format_number(r["cash"])
+	_energy.text = "%d/%d" % [energy, energy_max]
+	_energy.fill = float(energy) / energy_max if energy_max > 0 else 0.0
+	_products.text = "%s/%s" % [format_number(r["products"]), format_number(r["products_max"])]
+	_xp.text = "NÍVEL %d" % r["level"]
+	_xp.fill = sim.level_progress()
 
 
 ## 71873 -> "71.873" (separador de milhar brasileiro).

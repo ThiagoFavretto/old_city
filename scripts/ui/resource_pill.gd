@@ -4,7 +4,7 @@ extends Control
 ## Cápsula de um recurso no HUD: ícone redondo à esquerda, barra opcional e texto no meio.
 ## Os ícones são desenhados no código até existir arte final do Old City.
 
-enum Icon { GOLD, CASH, ENERGY, STOCK, XP }
+enum Icon { GOLD, CASH, ENERGY, PRODUCTS, XP }
 
 const PILL_HEIGHT := 34.0
 const ICON_RADIUS := 26.0
@@ -89,8 +89,8 @@ func _draw_icon(at: Vector2) -> void:
 			_draw_cash(c)
 		Icon.ENERGY:
 			_draw_energy(c)
-		Icon.STOCK:
-			_draw_stock(c)
+		Icon.PRODUCTS:
+			_draw_products(c)
 		Icon.XP:
 			_draw_xp(c)
 	draw_set_transform(Vector2.ZERO)
@@ -139,7 +139,7 @@ func _draw_energy(c: Vector2) -> void:
 
 
 ## Caixote de madeira com uma maçã: comida guardada.
-func _draw_stock(c: Vector2) -> void:
+func _draw_products(c: Vector2) -> void:
 	_badge(c, Color("5d4037"))
 	var box := Rect2(c + Vector2(-11, -6), Vector2(22, 17))
 	draw_rect(box, Color("c68642"))

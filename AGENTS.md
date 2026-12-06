@@ -15,6 +15,7 @@ Guia para agentes de IA (Claude e outros) que trabalham neste repositório. Leia
 
 - **Godot 4.7.2** (versão padrão, não Mono) com **GDScript**.
 - Plataforma alvo: **Windows x86_64**, distribuição pela **Steam** (integração futura via GodotSteam em `addons/`).
+- **Online no futuro:** servidor em **TypeScript (Node.js)**. Por enquanto o jogo é local, mas pronto para migrar (veja abaixo e `docs/design/online-e-servidor.md`).
 - Renderização 2D isométrica, tiles de 64x32 px.
 
 ## Estrutura
@@ -26,7 +27,7 @@ scenes/              cenas .tscn (main.tscn é a cena inicial)
 scripts/             GDScript, organizado por domínio
   world/             mapa, grade e simulação da cidade (CityMap)
   camera/            câmera
-  economy/           os 5 recursos (CityResources)
+  sim/               simulação: estado da cidade, regras e save local (GameSim)
   ui/                HUD (barra de recursos)
 assets/              sprites, audio, fonts
 data/                dados de balanceamento (JSON ou Resources .tres)
@@ -64,6 +65,16 @@ Configuradas em `.mcp.json` (escopo do projeto; o Claude Code pede aprovação n
 Fluxo para verificar mudanças visuais: `game_launch` → interagir → `game_screenshot` → analisar a imagem → conferir com `game_call bridge_state` → `game_stop`.
 Ao criar mecânicas novas, adicione métodos `bridge_*` na cena para a IA conseguir ler o estado e achar posições na tela.
 
+## Arquitetura: local agora, servidor depois
+
+O jogo roda local, mas tudo é escrito para migrar para o servidor sem reescrever a interface:
+
+- **Só a simulação (`GameSim`, em `scripts/sim/`) muda o estado.** A interface lê o estado e pede ações com `sim.execute({"action": ...})`, que devolve `{"ok": true}` ou `{"ok": false, "error": ...}`.
+- **Toda regra nova é uma ação** em `GameSim.execute`, validada lá (Energia, Ouro, cronômetro, armazém). Nunca mude recursos direto da interface.
+- **Cronômetros por horário:** guarde o horário de início em segundos Unix (`sim.now()`) e calcule o restante; nunca conte quadros nem use `Timer` para regra de jogo.
+- **Estado só com dados simples** (int, String, Array, Dictionary), salvo em `user://city_save.json` com `version`. Mudou o formato? Suba `SAVE_VERSION` e trate o save antigo.
+- **Números de balanceamento em `data/`**, que o servidor também vai ler.
+
 ## Skills
 
 Em `.claude/skills/`: `commit` (do projeto) e, de terceiros (origem em `.claude/skills/THIRD_PARTY.md`),
@@ -90,7 +101,7 @@ Mantenha a lista curta; só adicione uma skill nova com o OK do Thiago.
 ## Design do jogo
 
 Decisão central: as mecânicas seguem o mais perto possível do MegaCity (colocar prédios e coletar, estilo CityVille), com nome, arte, sons e visual originais.
-Estado atual: protótipo com grade isométrica 48x48, câmera (WASD, arrastar, zoom) e pintura de rua e zonas R/C/I (a ser trocada por prédios individuais).
+Estado atual: protótipo com grade isométrica 48x48, câmera (WASD, arrastar, zoom), HUD dos 5 recursos e pintura de rua e zonas R/C/I (a ser trocada pelos prédios dos 6 tipos da loja).
 
 As regras e definições do jogo ficam em **`docs/design/`**, um arquivo por mecânica, com índice em `docs/design/README.md`.
 Antes de trabalhar em uma mecânica, leia o arquivo dela; quando o Thiago decidir algo, atualize o arquivo.

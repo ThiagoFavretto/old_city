@@ -3,14 +3,14 @@
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="Script" path="res://scripts/world/city_map.gd" id="2_map"]
 [ext_resource type="Script" path="res://scripts/camera/city_camera.gd" id="3_cam"]
-[ext_resource type="Script" path="res://scripts/economy/city_resources.gd" id="4_res"]
+[ext_resource type="Script" path="res://scripts/sim/game_sim.gd" id="4_sim"]
 [ext_resource type="Script" path="res://scripts/ui/resource_bar.gd" id="5_bar"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
 
-[node name="CityResources" type="Node" parent="."]
-script = ExtResource("4_res")
+[node name="GameSim" type="Node" parent="."]
+script = ExtResource("4_sim")
 
 [node name="CityMap" type="Node2D" parent="."]
 script = ExtResource("2_map")
@@ -20,13 +20,13 @@ script = ExtResource("3_cam")
 
 [node name="HUD" type="CanvasLayer" parent="."]
 
-[node name="ResourceBar" type="MarginContainer" parent="HUD" node_paths=PackedStringArray("resources")]
+[node name="ResourceBar" type="MarginContainer" parent="HUD" node_paths=PackedStringArray("sim")]
 anchors_preset = 10
 anchor_right = 1.0
 grow_horizontal = 2
 mouse_filter = 2
 script = ExtResource("5_bar")
-resources = NodePath("../../CityResources")
+sim = NodePath("../../GameSim")
 
 [node name="Panel" type="PanelContainer" parent="HUD"]
 anchors_preset = 2
