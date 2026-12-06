@@ -6,7 +6,7 @@
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { spawn } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import net from "node:net";
 import fs from "node:fs";
 import os from "node:os";
@@ -61,12 +61,23 @@ const checked = async (cmd) => {
   return r;
 };
 
+// No Windows o executável _console abre o jogo como processo filho; matar só o pai deixa o jogo aberto.
+function killGame() {
+  if (!game) return;
+  if (process.platform === "win32" && game.pid) {
+    spawnSync("taskkill", ["/PID", String(game.pid), "/T", "/F"], { stdio: "ignore" });
+  } else {
+    game.kill();
+  }
+  game = null;
+}
+
 const server = new McpServer({ name: "game-bridge", version: "0.1.0" });
 
 server.tool("game_launch", "Abre o jogo em janela com a ponte de depuração ligada. Fecha antes uma instância aberta por esta ferramenta.",
   { scene: z.string().optional().describe("Cena opcional, ex.: res://scenes/main.tscn") },
   async ({ scene }) => {
-    if (game) { game.kill(); game = null; }
+    killGame();
     logs = [];
     const args = ["--path", PROJECT];
     if (scene) args.push(scene);
@@ -81,7 +92,7 @@ server.tool("game_launch", "Abre o jogo em janela com a ponte de depuração lig
 
 server.tool("game_stop", "Fecha o jogo aberto por game_launch.", {}, async () => {
   if (!game) return text("nenhum jogo aberto");
-  game.kill(); game = null;
+  killGame();
   return text("jogo fechado");
 });
 
@@ -127,5 +138,5 @@ server.tool("game_logs", "Mostra a saída (print/erros) do jogo aberto por game_
   { lines: z.number().int().optional() },
   async ({ lines }) => text(logs.slice(-(lines ?? 100)).join("\n") || "(sem saída)"));
 
-process.on("exit", () => { if (game) game.kill(); });
+process.on("exit", killGame);
 await server.connect(new StdioServerTransport());
