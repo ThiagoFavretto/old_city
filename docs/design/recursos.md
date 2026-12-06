@@ -20,21 +20,25 @@ Detalhes e fontes em [referencia-megacity.md](referencia-megacity.md).
 
 | Recurso | O que é | Como ganhar | Como gastar | Mostrado no HUD |
 |---|---|---|---|---|
-| **Ouro** | Moeda comum (equivale ao Mega Ouro) | EM ABERTO | Construções e compras comuns (detalhes EM ABERTO) | Valor (ex.: 71.873) |
-| **Grana** | Moeda rara, o "cash" do jogo | EM ABERTO (sem dinheiro real? ver [identidade.md](identidade.md)) | Acelerar construções e comprar itens exclusivos | Valor (ex.: 2) |
-| **Energia** | Limite de ações (como no MegaCity) | EM ABERTO (recarga com o tempo?) | Ações na cidade (quais e quanto: EM ABERTO) | Atual/máximo com barra (ex.: 12/12) |
-| **Estoque** | Quantidade de comida guardada, com limite de armazenamento | EM ABERTO (plantação?) | EM ABERTO (abastecer comércios?) | Atual/capacidade (ex.: 309/600) |
-| **XP** | Experiência; não se gasta, sobe o nível | EM ABERTO | — | Nível com barra de progresso (ex.: Nível 12) |
+| **Ouro** | Moeda comum (equivale ao Mega Ouro) | Coleta nas Residências e nos Negócios, com bônus em % das Decorações (outras fontes EM ABERTO) | Construções, compras comuns e plantas para plantar (detalhes EM ABERTO) | Valor (ex.: 71.873) |
+| **Grana** | Moeda rara, o "cash" do jogo | EM ABERTO (sem dinheiro real? ver [identidade.md](identidade.md)) | Acelerar construções, comprar itens exclusivos e restaurar plantas estragadas | Valor (ex.: 2) |
+| **Energia** | Limite de ações (como no MegaCity) | EM ABERTO (recarga com o tempo?) | Cada coleta nas Residências e nos Negócios, cada colheita e limpar planta estragada (outras ações e quanto: EM ABERTO) | Atual/máximo com barra (ex.: 12/12) |
+| **Produtos** | Quantidade de comida guardada (produtos), com limite de armazenamento que os silos aumentam | Colheita das plantações (Agricultura) e pesca dos barcos (Barcos) | Os Negócios exigem Produtos para produzir Ouro | Atual/capacidade (ex.: 309/600) |
+| **XP** | Experiência; não se gasta, sobe o nível | Um pouco a cada coleta nas Residências e nos Negócios e a cada colheita (outras fontes EM ABERTO) | — | Nível com barra de progresso (ex.: Nível 12) |
 
 Consequências:
 
-- **Mercadorias** do MegaCity viram o **Estoque** (comida).
-- **Reputação**, **população** e **itens de construção** não são recursos no Old City.
+- **Mercadorias** do MegaCity viram os **Produtos** (comida).
+- **Reputação** não existe no Old City. **Itens/materiais de construção** voltaram à discussão com os Edifícios públicos: **EM ABERTO** (ver [construcoes.md](construcoes.md)).
+- **População atual / máxima** existe, mas não é um dos 5 recursos: as Residências aumentam a população e os Edifícios públicos aumentam o máximo (ver [construcoes.md](construcoes.md)).
+- Os recursos são ganhos e gastos pelos prédios, que geram e consomem cada um (detalhes por tipo em [construcoes.md](construcoes.md)).
 - Valores iniciais, limites, recarga e tabela de XP por nível: **EM ABERTO**.
   Os números atuais em `data/resources.json` são provisórios, só para o HUD ter o que mostrar.
 
 ### HUD dos recursos
 
-**DECIDIDO:** barra no topo da tela com os 5 recursos, na ordem Ouro, Grana, Energia, Estoque e XP,
+**DECIDIDO:** barra no topo da tela com os 5 recursos, na ordem Ouro, Grana, Energia, Produtos e XP,
 seguindo o layout de referência do Thiago (cápsulas com ícone redondo à esquerda e valor no meio).
 Arte e ícones são próprios do Old City (desenhados no código por enquanto, até haver arte final).
+
+> Histórico: o recurso **Produtos** se chamava "Estoque" até 2026-12-06.

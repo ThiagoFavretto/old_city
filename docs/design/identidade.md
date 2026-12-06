@@ -11,7 +11,8 @@
 | Idiomas do jogo | EM ABERTO (português no mínimo) |
 | Plataforma | DECIDIDO: Windows, Steam |
 | Modelo de venda | EM ABERTO (jogo pago, sem microtransações? a confirmar) |
-| Integração Steam (conquistas, nuvem) | EM ABERTO |
+| Online | **DECIDIDO (2026-12-06)**: jogo online com servidor próprio, login pela Steam (ver [online-e-servidor.md](online-e-servidor.md)) |
+| Integração Steam | Login e amigos (vizinhos): DECIDIDO. Conquistas: EM ABERTO |
 
 Regra fixa (veja `AGENTS.md`):
 - Mecânicas, sistemas, números e ritmo: o mais fiéis possível ao MegaCity.

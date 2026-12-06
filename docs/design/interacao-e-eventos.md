@@ -11,12 +11,15 @@ Detalhes e fontes em [referencia-megacity.md](referencia-megacity.md).
 
 ## Decisões do Old City
 
-O Old City é single-player e offline, então a parte social precisa ser substituída ou removida.
+**DECIDIDO (2026-12-06):** o Old City é **online**, com servidor, e a parte social volta: os **vizinhos são os amigos da Steam** (ver [online-e-servidor.md](online-e-servidor.md)).
+O sistema de vizinhos entra **no futuro**, depois do jogo base.
 
 | Tema | Decisão |
 |---|---|
-| Substituto dos amigos (vizinhos controlados pela IA, cidades vizinhas do próprio jogador, nenhum) | EM ABERTO |
-| Presentes / ajuda | EM ABERTO |
+| Vizinhos | **DECIDIDO**: amigos da Steam que também jogam. Dá para visitar a cidade deles e presenteá-los, ganhando bônus ou Energia extra. Entra no futuro. |
+| O que exatamente a visita e o presente dão; limites por dia | EM ABERTO (no MegaCity: até 6 visitas por dia) |
+| Vizinhos revivem plantas e cargas estragadas, enviam materiais e ocupam cargos nos Edifícios públicos? (como no MegaCity) | EM ABERTO |
+| Presentes / ajuda | DECIDIDO: existem, entre vizinhos (detalhes EM ABERTO) |
 | Bônus temporário estilo "agitar a cidade" | EM ABERTO |
 | Eventos do jogo (festas, datas comemorativas, desastres) | EM ABERTO |
 | Marcas reais | Não usar marcas reais — EM ABERTO, a confirmar |
