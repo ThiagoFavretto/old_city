@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "godot": {
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "@coding-solo/godot-mcp@0.1.1"],
+      "env": {
+        "GODOT_PATH": "C:/Users/thiag/AppData/Local/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe/Godot_v4.7.2-stable_win64_console.exe"
+      }
+    },
+    "game-bridge": {
+      "command": "node",
+      "args": ["tools/game-bridge-mcp/index.mjs"],
+      "env": {
+        "GODOT_PATH": "C:/Users/thiag/AppData/Local/Microsoft/WinGet/Packages/GodotEngine.GodotEngine_Microsoft.Winget.Source_8wekyb3d8bbwe/Godot_v4.7.2-stable_win64_console.exe"
+      }
+    }
+  }
+}

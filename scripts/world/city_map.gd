@@ -62,7 +62,7 @@ func local_to_cell(p: Vector2) -> Vector2i:
 
 
 func map_center() -> Vector2:
-	return cell_to_local(map_size / 2)
+	return cell_to_local(map_size) * 0.5
 
 
 func set_hovered(cell: Vector2i) -> void:

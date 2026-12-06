@@ -1,0 +1,12 @@
+{
+  "name": "old-city-game-bridge-mcp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "MCP que abre o jogo, injeta mouse/teclado e tira prints para a IA analisar.",
+  "type": "module",
+  "main": "index.mjs",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "zod": "^3.25.0"
+  }
+}
