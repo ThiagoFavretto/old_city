@@ -1,0 +1,12 @@
+# Normaliza finais de linha
+* text=auto eol=lf
+
+# Binários comuns de jogos
+*.png binary
+*.jpg binary
+*.webp binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.otf binary

@@ -1,0 +1,8 @@
+
+# <tipo>(<escopo>): <resumo no imperativo, até 72 caracteres>
+#
+# Tipos: feat, fix, refactor, perf, art, docs, build, chore, test
+# Escopos: mapa, camera, ui, simulacao, zonas, transito, economia, steam, export
+#
+# Corpo opcional: explique o quê e por quê.
+# Não adicione linhas Co-Authored-By. Veja CONTRIBUTING.md.
