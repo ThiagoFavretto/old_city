@@ -17,6 +17,6 @@ Detalhes e fontes em [referencia-megacity.md](referencia-megacity.md).
 | Missões / metas (lista, tutorial, objetivos longos) | EM ABERTO |
 | O que cada nível desbloqueia | EM ABERTO |
 | Limite de população e como aumentar | DECIDIDO: Edifícios públicos aumentam o teto (ver [construcoes.md](construcoes.md)) |
-| Tamanho inicial do terreno | EM ABERTO (protótipo: 48x48 tiles, tudo liberado) |
+| Tamanho inicial do terreno | EM ABERTO (protótipo: 96x96 quadrados, tudo liberado) |
 | Como expandir o terreno (custo, requisitos) | EM ABERTO |
 | Fim de jogo / metas de longo prazo | EM ABERTO |

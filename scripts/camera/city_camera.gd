@@ -5,8 +5,14 @@ extends Camera2D
 @export var zoom_step := 1.1
 @export var min_zoom := 0.3
 @export var max_zoom := 3.0
+## Zoom ao abrir o jogo: um pouco afastado, para ver mais da cidade.
+@export var start_zoom := 0.8
 
 var _dragging := false
+
+
+func _ready() -> void:
+	zoom = Vector2(start_zoom, start_zoom)
 
 
 func _process(delta: float) -> void:
