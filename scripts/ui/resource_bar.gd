@@ -1,0 +1,77 @@
+class_name ResourceBar
+extends MarginContainer
+## Barra do topo com os 5 recursos: Ouro, Grana, Energia, Estoque e XP.
+
+const ENERGY_COLOR := Color("f5a623")
+const XP_COLOR := Color("42a5f5")
+
+@export var resources: CityResources
+
+var _gold: ResourcePill
+var _cash: ResourcePill
+var _energy: ResourcePill
+var _stock: ResourcePill
+var _xp: ResourcePill
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_TOP_WIDE)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for side in ["left", "right"]:
+		add_theme_constant_override("margin_" + side, 14)
+	add_theme_constant_override("margin_top", 6)
+
+	var row := HBoxContainer.new()
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 10)
+	add_child(row)
+
+	_gold = _add_pill(row, ResourcePill.Icon.GOLD, 190)
+	_cash = _add_pill(row, ResourcePill.Icon.CASH, 130)
+	_add_spacer(row)
+	_energy = _add_pill(row, ResourcePill.Icon.ENERGY, 270)
+	_energy.fill_color = ENERGY_COLOR
+	_add_spacer(row)
+	_stock = _add_pill(row, ResourcePill.Icon.STOCK, 190)
+	_add_spacer(row)
+	_xp = _add_pill(row, ResourcePill.Icon.XP, 230)
+	_xp.fill_color = XP_COLOR
+
+	if resources:
+		resources.changed.connect(_refresh)
+		_refresh()
+
+
+func _add_pill(row: HBoxContainer, icon: ResourcePill.Icon, width: float) -> ResourcePill:
+	var pill := ResourcePill.new()
+	pill.icon = icon
+	pill.custom_minimum_size.x = width
+	row.add_child(pill)
+	return pill
+
+
+func _add_spacer(row: HBoxContainer) -> void:
+	var spacer := Control.new()
+	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(spacer)
+
+
+func _refresh() -> void:
+	_gold.text = format_number(resources.gold)
+	_cash.text = format_number(resources.cash)
+	_energy.text = "%d/%d" % [resources.energy, resources.energy_max]
+	_energy.fill = float(resources.energy) / resources.energy_max if resources.energy_max > 0 else 0.0
+	_stock.text = "%s/%s" % [format_number(resources.stock), format_number(resources.stock_max)]
+	_xp.text = "NÍVEL %d" % resources.level
+	_xp.fill = resources.level_progress()
+
+
+## 71873 -> "71.873" (separador de milhar brasileiro).
+static func format_number(value: int) -> String:
+	var digits := str(absi(value))
+	var out := ""
+	while digits.length() > 3:
+		out = "." + digits.right(3) + out
+		digits = digits.left(digits.length() - 3)
+	return ("-" if value < 0 else "") + digits + out

@@ -3,6 +3,7 @@ extends Node2D
 
 @onready var city_map: CityMap = $CityMap
 @onready var camera: Camera2D = $CityCamera
+@onready var resources: CityResources = $CityResources
 @onready var hud_label: Label = $HUD/Panel/Label
 
 var tool_kind: int = CityMap.Kind.ROAD
@@ -76,7 +77,14 @@ func bridge_state() -> Dictionary:
 			counts[_state_name(k)] += 1
 			if k != CityMap.Kind.EMPTY:
 				painted.append({"cell": [x, y], "kind": CityMap.KIND_NAMES[k]})
-	return {"tool": CityMap.KIND_NAMES[tool_kind], "counts": counts, "painted": painted, "camera": [camera.position.x, camera.position.y], "zoom": camera.zoom.x}
+	return {"tool": CityMap.KIND_NAMES[tool_kind], "counts": counts, "painted": painted, "camera": [camera.position.x, camera.position.y], "zoom": camera.zoom.x, "resources": resources.to_dict()}
+
+
+## Muda um recurso para testar o HUD (gold, cash, energy, energy_max, stock, stock_max, xp, level).
+func bridge_set_resource(key: String, value: int) -> Dictionary:
+	if not resources.set_value(key, value):
+		return {"error": "recurso desconhecido: %s" % key}
+	return resources.to_dict()
 
 
 func _state_name(kind: int) -> String:

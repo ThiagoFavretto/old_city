@@ -26,6 +26,8 @@ scenes/              cenas .tscn (main.tscn é a cena inicial)
 scripts/             GDScript, organizado por domínio
   world/             mapa, grade e simulação da cidade (CityMap)
   camera/            câmera
+  economy/           os 5 recursos (CityResources)
+  ui/                HUD (barra de recursos)
 assets/              sprites, audio, fonts
 data/                dados de balanceamento (JSON ou Resources .tres)
 addons/              plugins do Godot (game_bridge: ponte de depuração para a IA)
@@ -55,7 +57,7 @@ Configuradas em `.mcp.json` (escopo do projeto; o Claude Code pede aprovação n
 - **godot** ([Coding-Solo/godot-mcp](https://github.com/Coding-Solo/godot-mcp), via npx): `run_project`, `get_debug_output`, `stop_project`, `launch_editor`, `create_scene`, `add_node` etc. Use para rodar o jogo e ler erros e avisos.
 - **game-bridge** (nosso, em `tools/game-bridge-mcp/`): abre o jogo em janela com a ponte `addons/game_bridge` ligada e oferece
   `game_launch`, `game_screenshot`, `game_click`, `game_drag`, `game_mouse_move`, `game_key`, `game_call`, `game_logs`, `game_stop`.
-  - `game_call` só chama métodos `bridge_*` da cena atual. Hoje existem `bridge_state()` (ferramenta e contagem de lotes por tipo) e `bridge_cell_to_screen(x, y)`.
+  - `game_call` só chama métodos `bridge_*` da cena atual. Hoje existem `bridge_state()` (ferramenta, lotes por tipo e os 5 recursos), `bridge_cell_to_screen(x, y)` e `bridge_set_resource(chave, valor)` (muda um recurso para testar o HUD).
   - A ponte só liga com `-- --game-bridge` em build de debug; nunca roda no jogo normal nem no build exportado.
   - Precisa de `npm install` em `tools/game-bridge-mcp/` numa máquina nova.
 

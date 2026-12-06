@@ -1,0 +1,14 @@
+{
+	"_nota": "Valores PROVISÓRIOS só para o HUD ter o que mostrar. Balanceamento EM ABERTO (docs/design/recursos.md).",
+	"start": {
+		"gold": 1500,
+		"cash": 5,
+		"energy": 12,
+		"energy_max": 12,
+		"stock": 0,
+		"stock_max": 100,
+		"xp": 0,
+		"level": 1
+	},
+	"xp_to_next_level": [10, 25, 50, 90, 140, 200, 280, 380, 500, 650]
+}
