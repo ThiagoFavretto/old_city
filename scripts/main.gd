@@ -233,3 +233,8 @@ func bridge_tool(id: String) -> String:
 func bridge_zoom(value: float) -> float:
 	camera.zoom = Vector2(value, value)
 	return value
+
+
+## Moradores andando nas calçadas: entidades, pessoas que representam e se estão em grupos.
+func bridge_pedestrians() -> Dictionary:
+	return ($CityMap/Pedestrians as Pedestrians).debug_state()

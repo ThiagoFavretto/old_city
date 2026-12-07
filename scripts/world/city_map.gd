@@ -14,6 +14,10 @@ const START_DATA := "res://data/start_city.json"
 const EMPTY := 0
 const GRASS := Color("5d8a3c")
 const NO_BUILDING := 0
+## Calçada da rua: lado do ladrilho em quadrados do jogo (2 ladrilhos = 1 de distância; é a régua das proporções da arte).
+const SIDEWALK_TILE := 0.5
+const SIDEWALK_COLOR := Color("e6dcc3")
+const SIDEWALK_JOINT := Color("b9ab8c")
 
 @export var map_size := Vector2i(96, 96)
 @export var tile_size := Vector2(64, 32)
@@ -49,6 +53,8 @@ var _next_id := 1
 var _occupied := PackedInt32Array()
 ## Centro (em quadrados) do layout inicial, para a câmera começar olhando para ele.
 var start_focus := Vector2(-1, -1)
+## Moradores andando nas calçadas (nó filho); o mapa os desenha junto com as construções, na ordem de profundidade.
+var pedestrians: Pedestrians
 
 
 func _ready() -> void:
@@ -74,6 +80,7 @@ func _load_kinds() -> void:
 					"color": Color(String(item.get("color", "9e9e9e"))),
 					"size": Vector2i(maxi(1, int(size[0])), maxi(1, int(size[1]))),
 					"unique": bool(item.get("unique", false)),
+					"population": int(item.get("population", 0)),
 				})
 
 
@@ -280,8 +287,21 @@ func _draw() -> void:
 		var ea: Vector2i = a["cell"] + a["size"]
 		var eb: Vector2i = b["cell"] + b["size"]
 		return ea.x + ea.y < eb.x + eb.y)
+	# Só o que aparece na tela (com folga para os prédios altos), e os moradores intercalados pela profundidade:
+	# quem está atrás de uma construção é desenhado antes dela e fica escondido.
+	var view := (get_global_transform_with_canvas().affine_inverse() * get_viewport_rect()).grow(tile_size.x * 4.0)
+	var people: Array[Dictionary] = pedestrians.visible_walkers(view) if pedestrians else []
+	var next_person := 0
 	for b: Dictionary in order:
-		_draw_building(b["cell"], b["kind"], 1.0, b["rot"])
+		var center: Vector2 = Vector2(b["cell"]) + Vector2(b["size"]) * 0.5 - Vector2(0.5, 0.5)
+		while next_person < people.size() and people[next_person]["depth"] < center.x + center.y:
+			pedestrians.draw_walker(self, people[next_person])
+			next_person += 1
+		if view.has_point(grid_to_local(center)):
+			_draw_building(b["cell"], b["kind"], 1.0, b["rot"])
+	while next_person < people.size():
+		pedestrians.draw_walker(self, people[next_person])
+		next_person += 1
 	if in_bounds(hovered):
 		if preview_kind > EMPTY:
 			var origin := origin_for(hovered, preview_kind, preview_rot)
@@ -312,19 +332,32 @@ func _draw_building(origin: Vector2i, kind: int, alpha: float, rot: int = 0) -> 
 	var s := kind_size(kind, rot)
 	var area := _area(origin, s)
 	draw_colored_polygon(area, Color(kinds[kind]["color"], alpha))
-	draw_polyline(_closed(area), Color(0, 0, 0, 0.3 * alpha), 1.0)
+	# A rua não tem contorno, para os segmentos emendarem num asfalto contínuo.
+	if String(kinds[kind]["art"]) != "road":
+		draw_polyline(_closed(area), Color(0, 0, 0, 0.3 * alpha), 1.0)
 	var c := grid_to_local(Vector2(origin) + Vector2(s) * 0.5 - Vector2(0.5, 0.5))
 	match String(kinds[kind]["art"]):
 		"road":
-			# Faixa tracejada no meio, no sentido das ruas vizinhas (as duas num cruzamento).
-			var along_x := _is_road(origin + Vector2i(-1, 0)) or _is_road(origin + Vector2i(s.x, 0))
-			var along_y := _is_road(origin + Vector2i(0, -1)) or _is_road(origin + Vector2i(0, s.y))
+			# Ruas vizinhas em cada lado (o meio de cada borda): ali o asfalto continua, sem calçada.
+			var open_w := _is_road(origin + Vector2i(-1, s.y / 2))
+			var open_e := _is_road(origin + Vector2i(s.x, s.y / 2))
+			var open_n := _is_road(origin + Vector2i(s.x / 2, -1))
+			var open_s := _is_road(origin + Vector2i(s.x / 2, s.y))
+			_draw_sidewalk(origin, s, alpha, open_w, open_e, open_n, open_s)
+			# Faixa tracejada no meio do asfalto, no sentido das ruas vizinhas (as duas num cruzamento).
+			var along_x := open_w or open_e
+			var along_y := open_n or open_s
 			var mid := Vector2(origin) + Vector2(s) * 0.5 - Vector2(0.5, 0.5)
 			var dash := Color(1, 0.96, 0.6, 0.85 * alpha)
+			var w := SIDEWALK_TILE
 			if along_x or not along_y:
-				draw_dashed_line(grid_to_local(mid - Vector2(s.x * 0.5, 0)), grid_to_local(mid + Vector2(s.x * 0.5, 0)), dash, 2.5, 8.0)
+				var x0 := mid.x - s.x * 0.5 + (0.0 if open_w else w)
+				var x1 := mid.x + s.x * 0.5 - (0.0 if open_e else w)
+				draw_dashed_line(grid_to_local(Vector2(x0, mid.y)), grid_to_local(Vector2(x1, mid.y)), dash, 2.5, 8.0)
 			if along_y:
-				draw_dashed_line(grid_to_local(mid - Vector2(0, s.y * 0.5)), grid_to_local(mid + Vector2(0, s.y * 0.5)), dash, 2.5, 8.0)
+				var y0 := mid.y - s.y * 0.5 + (0.0 if open_n else w)
+				var y1 := mid.y + s.y * 0.5 - (0.0 if open_s else w)
+				draw_dashed_line(grid_to_local(Vector2(mid.x, y0)), grid_to_local(Vector2(mid.x, y1)), dash, 2.5, 8.0)
 		"plot":
 			# Sulcos de um lado ao outro da área.
 			var lines := s.y * 3
@@ -342,6 +375,35 @@ func _draw_building(origin: Vector2i, kind: int, alpha: float, rot: int = 0) -> 
 			if alpha < 1.0:
 				# Véu sobre a prévia, para diferenciar do que já foi colocado.
 				draw_colored_polygon(area, Color(1, 1, 1, 0.15))
+
+
+## Calçada de ladrilhos na borda da rua, por dentro da área dela (a rua continua 3x3).
+## Cada ladrilho tem meio quadrado de lado: 2 ladrilhos = 1 de distância, 4 ladrilhos = 1 quadrado do jogo.
+## Os lados com rua vizinha ficam abertos; os cantos têm sempre ladrilho (as esquinas de um cruzamento).
+func _draw_sidewalk(origin: Vector2i, s: Vector2i, alpha: float, open_w: bool, open_e: bool, open_n: bool, open_s: bool) -> void:
+	var fill := Color(SIDEWALK_COLOR, alpha)
+	var joint := Color(SIDEWALK_JOINT, alpha)
+	var nx := roundi(s.x / SIDEWALK_TILE)
+	var ny := roundi(s.y / SIDEWALK_TILE)
+	var o := Vector2(origin) - Vector2(0.5, 0.5)
+	for i in nx:
+		for j in ny:
+			var w_edge := i == 0 and not open_w
+			var e_edge := i == nx - 1 and not open_e
+			var n_edge := j == 0 and not open_n
+			var s_edge := j == ny - 1 and not open_s
+			var corner := (i == 0 or i == nx - 1) and (j == 0 or j == ny - 1)
+			if not (w_edge or e_edge or n_edge or s_edge or corner):
+				continue
+			var p := o + Vector2(i, j) * SIDEWALK_TILE
+			var tile := PackedVector2Array([
+				grid_to_local(p),
+				grid_to_local(p + Vector2(SIDEWALK_TILE, 0)),
+				grid_to_local(p + Vector2(SIDEWALK_TILE, SIDEWALK_TILE)),
+				grid_to_local(p + Vector2(0, SIDEWALK_TILE)),
+			])
+			draw_colored_polygon(tile, fill)
+			draw_polyline(_closed(tile), joint, 1.0)
 
 
 func _is_road(cell: Vector2i) -> bool:

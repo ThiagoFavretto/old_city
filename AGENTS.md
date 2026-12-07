@@ -58,7 +58,7 @@ Configuradas em `.mcp.json` (escopo do projeto; o Claude Code pede aprovação n
 - **godot** ([Coding-Solo/godot-mcp](https://github.com/Coding-Solo/godot-mcp), via npx): `run_project`, `get_debug_output`, `stop_project`, `launch_editor`, `create_scene`, `add_node` etc. Use para rodar o jogo e ler erros e avisos.
 - **game-bridge** (nosso, em `tools/game-bridge-mcp/`): abre o jogo em janela com a ponte `addons/game_bridge` ligada e oferece
   `game_launch`, `game_screenshot`, `game_click`, `game_drag`, `game_mouse_move`, `game_key`, `game_call`, `game_logs`, `game_stop`.
-  - `game_call` só chama métodos `bridge_*` da cena atual. Hoje existem `bridge_state()` (ferramenta, construções do mapa e os 5 recursos), `bridge_cell_to_screen(x, y)`, `bridge_set_resource(chave, valor)` (muda um recurso para testar o HUD), `bridge_ui()` (centro na tela de cada botão do HUD de baixo e se há janela aberta), `bridge_place(id, x, y)` (coloca uma construção da loja com o canto de cima no lote x,y), `bridge_zoom(valor)` (zoom da câmera) e `bridge_tool(id)` (escolhe a ferramenta: id da loja, `move`, `rotate` ou `demolish`).
+  - `game_call` só chama métodos `bridge_*` da cena atual. Hoje existem `bridge_state()` (ferramenta, construções do mapa e os 5 recursos), `bridge_cell_to_screen(x, y)`, `bridge_set_resource(chave, valor)` (muda um recurso para testar o HUD), `bridge_ui()` (centro na tela de cada botão do HUD de baixo e se há janela aberta), `bridge_place(id, x, y)` (coloca uma construção da loja com o canto de cima no lote x,y), `bridge_zoom(valor)` (zoom da câmera), `bridge_tool(id)` (escolhe a ferramenta: id da loja, `move`, `rotate` ou `demolish`) e `bridge_pedestrians()` (moradores andando: entidades, pessoas e se estão em grupos).
   - A ponte só liga com `-- --game-bridge` em build de debug; nunca roda no jogo normal nem no build exportado.
   - Precisa de `npm install` em `tools/game-bridge-mcp/` numa máquina nova.
 
@@ -101,7 +101,7 @@ Mantenha a lista curta; só adicione uma skill nova com o OK do Thiago.
 ## Design do jogo
 
 Decisão central: as mecânicas seguem o mais perto possível do MegaCity (colocar prédios e coletar, estilo CityVille), com nome, arte, sons e visual originais.
-Estado atual: protótipo com grade isométrica 96x96, câmera (WASD, arrastar, zoom; começa em 80%), cidade inicial vinda de `data/start_city.json`, HUD dos 5 recursos, barra de baixo (população, vizinhos bots, baú e a barra da loja que entra no lugar dos vizinhos) e construções da loja colocadas no mapa com o tamanho de cada uma, sem sobrepor (protótipo: sem custo e sem salvar o mapa).
+Estado atual: protótipo com grade isométrica 96x96, câmera (WASD, arrastar, zoom; começa em 80%), cidade inicial vinda de `data/start_city.json`, HUD dos 5 recursos, barra de baixo (população, vizinhos bots, baú e a barra da loja que entra no lugar dos vizinhos) e construções da loja colocadas no mapa com o tamanho de cada uma, sem sobrepor (protótipo: sem custo e sem salvar o mapa) e moradores andando nas calçadas (`scripts/world/pedestrians.gd`, só visual).
 
 As regras e definições do jogo ficam em **`docs/design/`**, um arquivo por mecânica, com índice em `docs/design/README.md`.
 Antes de trabalhar em uma mecânica, leia o arquivo dela; quando o Thiago decidir algo, atualize o arquivo.

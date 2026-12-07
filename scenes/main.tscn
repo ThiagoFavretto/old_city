@@ -6,6 +6,7 @@
 [ext_resource type="Script" path="res://scripts/sim/game_sim.gd" id="4_sim"]
 [ext_resource type="Script" path="res://scripts/ui/resource_bar.gd" id="5_bar"]
 [ext_resource type="Script" path="res://scripts/ui/bottom_bar.gd" id="6_bottom"]
+[ext_resource type="Script" path="res://scripts/world/pedestrians.gd" id="7_peds"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_main")
@@ -15,6 +16,10 @@ script = ExtResource("4_sim")
 
 [node name="CityMap" type="Node2D" parent="."]
 script = ExtResource("2_map")
+
+[node name="Pedestrians" type="Node2D" parent="CityMap" node_paths=PackedStringArray("map")]
+script = ExtResource("7_peds")
+map = NodePath("..")
 
 [node name="CityCamera" type="Camera2D" parent="."]
 script = ExtResource("3_cam")
