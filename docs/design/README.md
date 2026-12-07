@@ -23,6 +23,7 @@ consulte o arquivo da mecânica antes de trabalhar nela e atualize-o quando algo
 | [interacao-e-eventos.md](interacao-e-eventos.md) | O que substitui os amigos, eventos e bônus temporários |
 | [identidade.md](identidade.md) | Nome, estilo visual, idioma e modelo de venda |
 | [online-e-servidor.md](online-e-servidor.md) | Jogo online, servidor, login Steam e vizinhos |
+| [roadmap-atualizacoes.md](roadmap-atualizacoes.md) | Atualizações de conteúdo e eventos para lançar com o tempo |
 | [referencia-cityville.md](referencia-cityville.md) | Números do CityVille (base do MegaCity) para o balanceamento |
 | [referencia-megacity.md](referencia-megacity.md) | Pesquisa sobre o jogo que inspira as mecânicas, com fontes |
 

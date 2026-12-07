@@ -35,7 +35,7 @@ Diferença importante para o nosso protótipo atual: no MegaCity o jogador **col
 | Decorações | Dão bônus percentual de renda aos prédios vizinhos | Média [9] |
 | Prédios que exigem itens | Alguns prédios públicos pediam itens (ex.: canetas, lâmpadas) obtidos com ajuda de amigos | Baixa [3] |
 | Missões / metas | Dão Mega Ouro e experiência; liberam casas e prédios | Média [3][4] |
-| Expansão de terreno | Comprar mais área para construir | INCERTO |
+| Expansão de terreno | Comprar mais área com Ouro e Habilitações; algumas só no nível 30 ou com metas (ver "Acervo" abaixo) | Alta [10][11] |
 
 ### Recursos e moedas
 
@@ -46,18 +46,68 @@ Diferença importante para o nosso protótipo atual: no MegaCity o jogador **col
 | **Energia** | Gasta em cada ação; recarrega com o tempo (uma fonte diz 1 a cada 3 min) e com presentes de amigos | Baixa [3] |
 | **Estrelas / XP** | Sobe o nível do jogador | Média [2] |
 | **Reputação** | Ganha ao visitar vizinhos; nível maior permite mais visitas por dia | Baixa [4] |
-| Saldo inicial | 5.000 Mega Ouro e 15 Mega Grana | Baixa [4] |
+| Saldo inicial | 5.000 Mega Ouro e 15 Mega Grana | Média [4][13] |
 
 ### Social
 
 - Visitar cidades de amigos e trabalhar em até 6 estabelecimentos deles a cada 24 h, ganhando reputação, energia, XP e moedas. [3][4]
 - Presentes entre amigos; alguns itens só vinham de amigos. [3]
-- "Agitar" a cidade até 3 vezes por dia, um bônus temporário. Detalhes desconhecidos. [4] INCERTO
+- "Agitar" a cidade até 3 vezes por dia, um bônus temporário com duração variável; feito por vizinhos com itens de agito (ver "Acervo"). [4][10]
+- Presentes: no lançamento, 1 a cada 12 horas. [4]
 
 ### Monetização e eventos
 
 - Microtransações com Mega Grana. [5]
 - Ações de marcas dentro do jogo, como loja virtual da TIM (recarga dava Mega Grana) e do Walmart. [5][6]
+
+## Acervo do Thiago (lido em 2026-12-07)
+
+O Thiago montou um acervo de fontes de 2011 a 2016 e pediu para tratá-las como verdade quando diferirem do design.
+Lidos: os blogs Loucos por MegaCity [10], Tudo de MegaCity [11], Mega City Vostu [4] e Aplicativos da Vostu [12].
+Nomes próprios do MegaCity, marcas e pessoas reais servem só como referência do tipo de conteúdo; o Old City usa nomes próprios.
+
+| Sistema | Como era | Fonte |
+|---|---|---|
+| Bônus diário | Dias seguidos: 1.000, 2.000 e 3.000 de Ouro, 5 de Energia, 1 de Grana | [10] |
+| Expansões | Ouro + Habilitações; seções por nível 30 ou metas; mapa verde/azul/vermelho; áreas temáticas (praias, balneário, ilha); expansão 12x12 como prêmio | [10][11][12] |
+| Construir | Prédios grandes gastavam Energia para construir (shopping e condomínio: 8) | [11] |
+| Funcionários | Edifícios públicos e especiais pediam 3 vizinhos contratados para inaugurar ou subir de nível | [10][11] |
+| Melhorias | Praça, shopping, condomínio, arena e estação de trem subiam até o nível 4 com 3 metas por nível | [11] |
+| Coleções | Itens caíam ao coletar (ex.: a coleção de família nas casas do subúrbio); trocar a coleção dava prêmios | [11] |
+| Sementes Mágicas e monumento | Aceleravam as plantações; o monumento vinha de uma meta de plantar cacau | [10][11] |
+| Trem e turistas | Estação com melhorias; turistas apareciam ao coletar casas | [10][11] |
+| Shopping | Guarda negócios dentro e coleta todos de uma vez; abastecer cobra a soma dos Produtos; investidores (vizinhos) aumentam a coleta seguinte | [11][12] |
+| Condomínio | Guarda residências dentro e coleta todas de uma vez, gastando 1 de Energia | [10][11] |
+| Balneário | Área de praia com atrações de areia e mar; banhistas aparecem ao coletar casas e são mandados às atrações; sócios evitam gastar Energia | [11] |
+| Aeroporto | Pista e torre de controle; aviões pousam e trazem malas; prédio de achados e perdidos troca malas por prêmios | [11] |
+| Armazém | Seção para guardar construções; não rende nada | [11] |
+| XP | Em set/2011 o XP das lojas caiu muito (o sushi de 12 para 1 XP por coleta) | [11] |
+| Casa de palafita | 130 de população, 900 de Ouro a cada 6 horas | [10] |
+| Rosas | Prontas em 2 horas | [11] |
+| Eventos | Tema novo a cada 2 a 4 semanas, com itens, metas e prêmio | [10][11] |
+
+## Pesquisa nova do Thiago (lida em 2026-12-07)
+
+O Thiago mandou mais uma pesquisa com links. Lidos: o guia de lançamento [3], Sobre MegaCity [13], MegaCity Connect (jul 2012 a mar 2013) [14], Mini Granas no MegaCity (nov 2013 a mai 2014) [15] e o blog oficial do jogo (cópia de 2012 no Internet Archive) [16].
+Não deu para usar: os vídeos do YouTube (não consigo assistir), o Fascinados por MegaCity e o Jogando MegaCity (os endereços hoje levam a sites de spam) e o Google Sites (pede login).
+
+| Sistema | Como era | Fonte |
+|---|---|---|
+| Energia | Gasta para coletar e para construir; o máximo cresce com o nível; não se ganha Grana subindo de nível | [3] |
+| Saldo inicial | 15 de Grana | [13] |
+| Edifícios públicos | Corpo de Bombeiros +550 de população; Prefeitura inaugurada com um vizinho contratado ou 10 de Grana; Corpo de Bombeiros com materiais; impostos arrecadados da Maternidade e do Pronto-socorro | [3][13][16] |
+| Armazéns | Celeiros de 100 e 1.000, silos de 100 e 300 (bate com a nossa tabela) | [3] |
+| Metas | Sequências de 3 a 7, prêmios de Ouro, XP, +2/+6/+12 de Energia, Habilitações e itens | [14][15][16] |
+| Acelerar | Relógios Mágicos (aluguel) e Sementes Mágicas (plantações) | [14] |
+| "Sua Casa" | A casa do jogador se chamava "Sua Casa" e ganhou uma reforma com 3 modelos para escolher | [14] |
+| Coletar em massa | Banco central (coleta sem Energia), coletores e colhedores de um clique, relógios que coletam todos os barcos ou negócios | [14][15] |
+| Prédios que guardam outros | Super condomínio, shopping flutuante, torre comercial (15 negócios), central administrativa (15 edifícios públicos) | [14][15] |
+| Distritos | Áreas temáticas com uma entrada própria, ligadas por calçadas temáticas (cassinos, independência, cultural) | [14][16] |
+| Mapas separados | Viagem a outros mapas: ilha, cidade do carnaval, serra, polo norte | [15] |
+| Materiais | Loja de troca de materiais e terminal para vender materiais sobrando | [14][15] |
+| Noite | Modo noite liberado por meta | [14] |
+| Loja | Em 2013 havia seções temáticas por país dentro de uma agência de viagens; em 2014 os barcos apareciam na seção Agricultura | [14][15] |
+| Eventos | Semanais: zoológico, autódromo, estação meteorológica, metrô, entregas, academia de polícia, clube náutico, banco, detetive, aliens, zumbis, robô gigante, dragões, Páscoa, Dia das Mães, Ano-Novo Chinês, Copa, estação espacial, patrimônio histórico | [14][15] |
 
 ---
 
@@ -72,5 +122,12 @@ Diferença importante para o nosso protótipo atual: no MegaCity o jogador **col
 7. [Vostu tira do Facebook jogos como o Mini Fazenda — Misto Brasília (2016)](https://mistobrasilia.com/2016/06/09/vostu-tira-do-facebook-jogos-como-o-mini-fazenda-e-irrita-usuarios/)
 8. [Guia de Metas — Viciados em MegaCity (blog)](http://guiademetasviciados.blogspot.com/)
 9. [Fascinados por MegaCity (blog)](https://fascinadospormegacity.blogspot.com/) e [MegaCity — GamerGeek](https://gamergeek.com.br/jogo/megacity)
+10. [Loucos por MegaCity (blog, mai–nov 2011)](https://loucospormegacityindraft.wordpress.com/)
+11. [Tudo de MegaCity (blog, jul 2011–mar 2012)](https://tudodemegacity.blogspot.com/)
+12. [Aplicativos da Vostu (blog, ago 2011)](https://appsdavostu.blogspot.com/2011/08/novo-jogo-city-da-vostu-monte-sua.html)
+13. [Sobre MegaCity (blog, jul 2011)](https://sobremegacity.blogspot.com/)
+14. [MegaCity Connect (blog, jul 2012–mar 2013)](https://megacityconnect.blogspot.com/)
+15. [Mini Granas no MegaCity (blog, 2013–2014)](https://minigranasnomegacity.blogspot.com/)
+16. [Blog oficial do MegaCity, cópia de nov 2012 no Internet Archive](https://web.archive.org/web/20121101045158/http://blog.vostu.com/megacity/)
 
 A maior parte dos detalhes de jogabilidade vem de blogs de fãs de 2011–2013 e pode ter mudado ao longo da vida do jogo. Se o Thiago lembrar de algo diferente, a memória dele vale mais que essas fontes.

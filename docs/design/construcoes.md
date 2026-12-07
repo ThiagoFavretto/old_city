@@ -50,7 +50,9 @@ EM ABERTO na construção (o Thiago ainda não decidiu qual é melhor para o jog
 | B | Cada etapa é grátis, mas há um **cronômetro entre as etapas** |
 | C | Cronômetro entre as etapas e também um **limite de construções ao mesmo tempo** (como no Clash of Clans) |
 
-Hoje vale: etapas grátis, sem cronômetro e sem limite. A Energia está em [recursos.md](recursos.md).
+**Pela fonte (acervo, 2026-12-07):** no MegaCity construir gastava Energia (o MegaShopping pedia 8 de Energia para ser construído, o Condomínio também 8, e inaugurar o Balneário usava Energia). Isso aponta para a **opção A**; a escolha final continua com o Thiago.
+**DECIDIDO pela fonte (pesquisa, 2026-12-07):** um guia de lançamento do MegaCity (abril de 2011) diz que a Energia era usada para coletar e também para **construir** residências, negócios e edifícios públicos. Fica valendo a **opção A**: cada etapa de construção gasta 1 de Energia. Ainda não implementado (o protótipo coloca as construções prontas).
+Antes disso valia: etapas grátis, sem cronômetro e sem limite. A Energia está em [recursos.md](recursos.md).
 
 ### Propostas que ainda aguardam o OK do Thiago
 
@@ -63,12 +65,12 @@ Status de cada linha: **PROPOSTA** até o Thiago confirmar.
 | Habitantes | A casa ocupa a população dela no limite da cidade (Casa simples: 10); os negócios exigem população mínima para serem comprados. |
 | Números dos negócios | ~4 de Ouro por Produto. Ex.: negócio inicial pede 10 Produtos, paga 40, exige 10 habitantes. |
 | Sem Produtos suficientes | Não dá para abastecer; o negócio espera parado. |
-| Plantas | Ex.: morango 20 de Ouro, 15 Produtos, 5 min, nunca estraga; milho 62, 110 Produtos, 24 h. Plantar não gasta Energia. |
-| Silos | Silo pequeno 2x2: 250 de Ouro, +100 de capacidade. Armazém inicial na faixa de 300 Produtos. |
+| Plantas | Tabela da aba Agricultura abaixo (**DECIDIDO 2026-12-07**). Plantar não gasta Energia. |
+| Silos | Tabela de armazéns da aba Agricultura abaixo (**DECIDIDO 2026-12-07**). |
 | Pescas | Mesmos padrões das plantas (ex.: camarão 41 de Ouro, 36 Produtos, 31 min; caranguejo 150, 240 Produtos, 24 h). |
 | Edifícios públicos e limite | Cada um soma ao limite (ex.: +50 por 1.000 de Ouro no início). Não dá para colocar casa que passe do limite. |
 | Materiais e funcionários | Cada edifício pede um ou outro. Proposta completa em [materiais.md](materiais.md). |
-| Ganhar Grana | **+1 por nível**, além de missões e eventos. |
+| Ganhar Grana | **Corrigido pela fonte (pesquisa, 2026-12-07):** no MegaCity **não** se ganhava Grana subindo de nível. Grana vinha de compra, de algumas metas e eventos, de concursos e de prédios especiais que davam Grana por dia durante um tempo. |
 | Níveis | Tabela de XP do CityVille (nível 2 = 4 XP, nível 5 = 78, nível 10 = 343). |
 
 ### Cronômetro ao passar o mouse
@@ -100,10 +102,10 @@ Os níveis das demais foram propostos pelo Claude e aprovados pelo Thiago (2026-
 |---|---|---|---|---|---|
 | Casa simples | 3x3-1 | 300 de Ouro | 10 | 100 de Ouro a cada 5 minutos | 0 |
 | Casa de família | 4x3-1 | 500 de Ouro | 30 | 200 de Ouro a cada 20 minutos | 1 |
-| Residência contemporânea | 4x4-1 | 1.800 de Ouro | 30 | 400 de Ouro a cada 4 horas | 3 |
-| Sobrado | 4x3-1 | 3.000 de Ouro | 40 | 600 de Ouro a cada 6 horas | 5 |
+| Residência contemporânea | 4x4-1 | 1.800 de Ouro | 30 | 400 de Ouro a cada 4 horas | 5 |
+| Sobrado | 4x3-1 | 3.000 de Ouro | 40 | 600 de Ouro a cada 6 horas | 8 |
 | Casa de chácara | 4x4-1 | 6.000 de Ouro | 60 | 1.000 de Ouro a cada 12 horas | Bloqueada na loja até cumprir uma meta (qual meta: EM ABERTO) |
-| Edifício simples | 3x3-2 | 7.500 de Ouro | 70 | 1.200 de Ouro a cada 1,5 dia (36 horas) | 8 |
+| Edifício simples | 3x3-2 | 7.500 de Ouro | 70 | 1.200 de Ouro a cada 1,5 dia (36 horas) | 10 |
 | Casa do subúrbio | 4x3-1 | 12.500 de Ouro | 65 | 280 de Ouro a cada 20 minutos | 12 e cumprir uma meta (qual meta: EM ABERTO) |
 | Edifício de bairro | 4x4-2 | 15.000 de Ouro | 90 | 1.000 de Ouro a cada 24 horas | 16 |
 
@@ -117,10 +119,10 @@ As imagens de referência são prints do MegaCity enviados pelo Thiago e estão 
 | Casa Brooklyn | 3x3-2 | Prédio estreito de tijolo, janelas com peitoril branco, grafite no térreo |
 | Casa Manhattan | 3x3 provisório, altura EM ABERTO | Prédio de tijolo escuro com sacadas de grade. Gera em torno de **800 de Ouro**; custo, população e tempo EM ABERTO |
 | A definir (torre com piscina) | 3x3 provisório, altura EM ABERTO | Torre fina com sacadas e piscina no topo (par no CityVille: Midtown Apartments) |
-| Casa de palafita | 3x3-1 | Cabana de madeira sobre estacas, com deque, na areia |
+| Casa de palafita | 3x3-1 | Cabana de madeira sobre estacas, com deque, na areia. **Pela fonte (acervo, 2026-12-07):** 130 de população e 900 de Ouro a cada 6 horas; custo e desbloqueio EM ABERTO |
 | Casa de praia | 4x4 provisório, altura EM ABERTO | Casa de madeira e vidro com deque (par no CityVille: Coastal House, escolhida por ser a mais parecida; a Eco House tem telhado verde e outro estilo) |
 | Condomínio à beira-mar | 5x4, altura EM ABERTO | Torre branca de cantos curvos, com coqueiro no topo (par no CityVille: Beachfront Condo) |
-| Hotel L'Amour | 5x3, altura EM ABERTO | Hotel de duas torres, telhado azul, tema de Dia dos Namorados. **Item de evento sazonal** (tempo limitado), fica bloqueado para os eventos (`event` em `data/shop.json`) |
+| Hotel L'Amour | 5x3, altura EM ABERTO | Hotel de duas torres, telhado azul, tema de Dia dos Namorados. **Só no evento de Dia dos Namorados** (DECIDIDO 2026-12-07): custa **2.500 de Ouro** e libera ao completar as metas do evento. População, coleta e as metas: EM ABERTO |
 | Hotel | 6x3 provisório (no CityVille é 3x6), altura EM ABERTO | Duas alas e um bloco central, telhado vermelho (par no CityVille: Hotel Suites) |
 
 **Residências de fim de jogo (DECIDIDO 2026-12-07):** versões próprias do Old City, inspiradas em prédios do CityVille, liberadas em nível alto (qual nível: EM ABERTO).
@@ -144,7 +146,7 @@ EM ABERTO:
 | Metas que liberam a Casa de chácara e a Casa do subúrbio | EM ABERTO |
 | Para que servem os habitantes (ex.: mínimo para os negócios) | EM ABERTO |
 | O Ouro pronto espera para sempre ou estraga? (No MegaCity esperava, a confirmar) | EM ABERTO |
-| Grana pode acelerar o cronômetro? | EM ABERTO |
+| Grana pode acelerar o cronômetro? | **Pela fonte (pesquisa, 2026-12-07):** acelerar era feito com itens: **Relógios Mágicos** aceleravam o aluguel das casas e **Sementes Mágicas** as plantações. Vinham de metas e de vizinhos, ou compradas. Quanto e como no Old City: EM ABERTO |
 
 ### Negócios
 
@@ -190,6 +192,7 @@ mais moradores atendem mais rápido; moradores felizes compram mais; turistas va
 | Padaria | 2.000 | 70 | 350 | *70* | *Nível 6* + meta | Bakery |
 | Loja de esportes | 8.500 | 100 | 800 | *100* | *Nível 9* + meta | Sporting Store |
 | Sorveteria | 10.000 | 120 | 900 | *120* | *Nível 11* + meta | Ice Cream Parlor (também por meta) |
+| Loja de bebê | 15.000 | 100 | 1.100 | 100 | Nível 13 | sem par direto (pedido do Thiago; custo e nível estimados pelo Claude e aprovados em 2026-12-07) |
 | Loja de chocolate a granel | 1.500 | 50 | 300 | *50* | Só no Natal (evento), *nível 4* | Chocolate Kiosk |
 | Loja de sapatos | 12.000 | 200 | 1.600 | *200* | Nível 15 | Shoe Store |
 | Pet shop | 14.000 | *240* | *1.800* | *240* | *Nível 16* + meta | Song Bird Pet Shop |
@@ -238,7 +241,7 @@ o que falta para ficar igual é ligar os moradores andando aos clientes dos neg�
 **Decorações da loja (DECIDIDO 2026-12-07):** o Thiago passou a primeira leva, nesta ordem. O resto da lista (fontes maiores, áreas de parque e outras árvores) fica para depois.
 **Rua, Calçada e Trilha ligam as casas e os negócios** à rede de ruas; sem essa ligação eles não funcionam.
 
-**PROPOSTA do Claude (aguarda o OK do Thiago):** valores em *itálico* foram ajustados ou inferidos a partir da página Decorations da wiki do CityVille.
+**DECIDIDO (2026-12-07, o Thiago aprovou a proposta do Claude):** valores em *itálico* foram ajustados ou inferidos a partir da página Decorations da wiki do CityVille.
 - No CityVille, a decoração comprada com moedas dá **1% por quadrado que ocupa** (2x1 = 2%, 4x4 = 16%) e a comprada com dinheiro do jogo dá **o dobro** (2% por quadrado).
 - No CityVille o alcance era sempre 3 quadrados. Como no Old City cada decoração tem o seu alcance, a proposta é: pequena (1x1, 2x1, 1x2) **2**, média (2x2, 3x1) **3**, grande (3x3) **4**, muito grande (4x3, 4x4) **5** quadrados em volta dela.
 - Onde o Thiago disse "não dá nada", ficou 0%.
@@ -273,6 +276,33 @@ o que falta para ficar igual é ligar os moradores andando aos clientes dos neg�
 | Lago com fonte | 4x3 | 7.500 | *12%* | *5* | Frog Pond (3x3, 12%) |
 | Praça arborizada | 4x4 | *10.000* | *16%* | *5* | Arboretum / St. Patrick's Park (4x4, 16%) |
 
+**Segunda leva (pedido do Thiago em 2026-12-07). DECIDIDO (2026-12-07, o Thiago aprovou):** tamanho e custo são do Thiago; bônus e alcance em *itálico* foram inferidos pela mesma regra da tabela acima (1% por quadrado, um pouco mais para as decorações caras de 1x1, como o carrinho de água de coco).
+
+| Decoração | Tamanho | Custo | Bônus | Alcance | Desbloqueio |
+|---|---|---|---|---|---|
+| Feirinha | 2x1 | 2.500 | *3%* | *2* | — |
+| Carrinho de cachorro-quente | 1x1 | 2.000 | *3%* | *2* | — |
+| Torre de salva-vidas | 1x1 | 6.000 | *5%* | *3* | Uma meta |
+| Araucária | 1x1 | 1.000 | *2%* | *2* | — |
+| Palmeira | 1x1 | 1.000 | *2%* | *2* | — |
+| Arbusto | 1x1 | 500 | *2%* | *2* | — |
+| Salgueiro | 1x1 | 1.000 | *2%* | *2* | — |
+| Canteiro de flores | 3x3 | 6.000 | *9%* | *4* | — |
+| Gazebo | 3x3 | 7.500 | *10%* | *4* | — |
+| Cascatas e pedras | 4x4 | 15.000 | *18%* | *5* | — |
+
+**Animais decorativos (DECIDIDO 2026-12-07):** não aumentam o Ouro das casas e negócios.
+Em vez disso, as **plantações** dentro do alcance rendem **mais Produtos** na colheita, e o alcance é um pouco maior que o das decorações do mesmo tamanho, para cobrir os terrenos arados.
+Bônus e alcance abaixo foram estimados pelo Claude e aprovados pelo Thiago (DECIDIDO 2026-12-07).
+
+| Animal | Tamanho | Custo | + Produtos nas colheitas | Alcance |
+|---|---|---|---|---|
+| Cavalo | 2x1 | 100 | *2%* | *3* |
+| Vaca | 2x1 | 500 | *3%* | *3* |
+| Caranguejo | 1x1 | 2.500 | *3%* | *3* |
+| Pelicano | 1x1 | 25.000 | *6%* | *4* |
+| Galinha | 1x1 | 500 | *2%* | *3* |
+
 Nível para liberar cada decoração: EM ABERTO (por enquanto todas no nível 0).
 
 EM ABERTO:
@@ -284,6 +314,19 @@ EM ABERTO:
 | Um prédio conta se só parte dele está dentro da área? | EM ABERTO |
 | O bônus vale também para o XP da coleta? | EM ABERTO |
 | Nível para desbloquear cada decoração | EM ABERTO |
+
+### Árvores-obstáculo
+
+DECIDIDO (Thiago, 2026-12-07): árvores espalhadas pelo mapa desde o começo, tanto na área liberada quanto nas bloqueadas.
+
+| Tema | Decisão |
+|---|---|
+| O que são | Obstáculos: o jogador não pode movê-las, elas não dão nada e ocupam o quadrado onde o tronco toca o chão, impedindo construir ali |
+| Remover | Gasta Energia e dá XP. Só dá para remover as que estão em área liberada (as da área bloqueada esperam a expansão). Clique na árvore sem nenhuma ferramenta escolhida |
+| Energia e XP | DECIDIDO: 1 de Energia e +1 XP por árvore (`data/obstacles.json`) |
+| Onde e quantas | Pelas imagens do MegaCity do Thiago: espalhadas sem padrão, sozinhas (nunca coladas umas nas outras), longe das ruas e construções e nunca na areia ou na água. Cerca de 2% dos quadrados livres da área liberada e mais nas áreas bloqueadas (cerca de 4 a 5%). No mapa atual: 43 na área liberada e 204 nas bloqueadas |
+| Tipos | Três desenhos originais, sorteados por peso: pinheiro (45%), árvore de copa redonda amarelada (35%) e árvore fina tipo cipreste (20%), na mesma proporção das imagens |
+| Sorteio | Sempre o mesmo mapa (semente em `data/obstacles.json`), feito uma vez no jogo novo e guardado no save; na fase online o servidor sorteia |
 
 ### Agricultura
 
@@ -298,7 +341,7 @@ EM ABERTO:
 - Depois da colheita, o espaço de plantio fica **limpo**, pronto para plantar de novo.
 - Quando a planta fica pronta, começa **outro cronômetro**; se ele acabar antes da colheita, a planta **estraga** (murcha).
 - **Tempo para estragar = 2x o tempo de crescimento.** Ex.: cresce em 4 horas, estraga 8 horas depois de ficar pronta.
-- **Exceção:** a planta inicial rápida (ex.: morango, 5 minutos para crescer) **nunca estraga**; serve para jogadores novos e para quem entra pouco no jogo.
+- **Exceção:** o **tomate** (planta inicial, 5 minutos para crescer) **nunca estraga**; serve para jogadores novos e para quem entra pouco no jogo (no CityVille era o morango). O café, comprado com Grana e pronto em 1 minuto, também não estraga.
 - **Planta estragada:** a colheita de Produtos se perde. O jogador gasta **Energia para limpar** o espaço (arar de novo) antes de plantar outra coisa e recebe de volta **metade do Ouro** gasto na planta.
 - **Salvar a planta estragada:** gastando **Grana**, a colheita é restaurada na hora.
   No MegaCity um vizinho também podia reviver a plantação ao visitar a cidade; no Old City isso depende do que vai substituir os amigos (ver [interacao-e-eventos.md](interacao-e-eventos.md)), **EM ABERTO**.
@@ -309,15 +352,50 @@ EM ABERTO:
 
 - Aumentam a **quantidade máxima de Produtos** que a cidade pode armazenar.
 
+**Aba Agricultura da loja (DECIDIDO 2026-12-07).**
+Valores sem marca são do Thiago (loja do MegaCity); **(est.)** = estimado pelo Claude a partir da wiki do CityVille ou balanceado, e aprovado pelo Thiago.
+Ordem da loja como no MegaCity; as plantas novas entram perto do nível delas.
+
+| Item | Preço | Produtos | Tempo | Desbloqueio | Origem da estimativa |
+|---|---|---|---|---|---|
+| Terreno arado (2x2) | 100 | — | — | — | |
+| Tomate | 20 | 12 | 5 min | — (nunca estraga) | |
+| Melão | 40 | 35 | 20 min | — | |
+| Abacaxi | 60 | 65 | 4 h | Uma meta | |
+| Batata | 80 | 120 | 8 h | Uma meta | |
+| Cacau | 60 | 65 | 6 h | — | |
+| Soja | 150 | 175 | 24 h | — | |
+| Milho | 200 | 225 | 1,5 dia | — | |
+| Rosas | 40 (Thiago) | 45 (est.) | **2 h (fonte: acervo, 2026-12-07; antes 14 h estimado)** | Só no evento de Dia dos Namorados; bloqueada por enquanto (Thiago, 2026-12-07) | Pink Roses: 50, 84 Produtos, 14 h, nível 14 |
+| Cenoura | 80 | 65 | 35 min | Nível 19 | |
+| Cogumelos | 90 (est.) | 110 (est.) | 12 h (Thiago) | Nível 24 (est.) | Mushrooms: 52, 90 Produtos, 18 h |
+| Pimenta (no lugar do 2º "tomate", escolha do Thiago) | 150 | 170 (est.) | 18 h (est.) | Nível 29 | Pumpkin: 52, 90 Produtos, 18 h |
+| Morango | 125 | 140 | 2 h | Nível 39 | |
+| Cana-de-açúcar | 110 | 125 (est.) | 10 h (est.) | Uma meta | Sugar Cane: 47, 75 Produtos, 10 h |
+| Melancia | 500 | 600 (est.) | 24 h (est.) | Nível 49 | planta de fim de jogo, melhor por hora que soja e milho |
+| Algodão (o "?" de 500) | 500 | 575 (est.) | 16 h (est.) | Uma meta | sem par no CityVille; balanceado perto da melancia |
+| Café | 1 de Grana (Thiago) | 450 (est.) | 1 min (Thiago), nunca estraga | — | Coffee Plant: 5 Cash, 450 Produtos, instantâneo |
+
+| Armazém | Preço | Tamanho | Aumenta o limite em | Desbloqueio |
+|---|---|---|---|---|
+| Silo pequeno | 100 | 2x2 | 100 (est., Silo do CityVille) | — |
+| Silo | 500 | 2x2 | 300 | — |
+| Celeiro | 5.000 | 3x3 (Thiago, 2026-12-07) | 1.000 | — |
+| Celeiro vermelho | 25.000 | 3x3 (Thiago, 2026-12-07) | 2.000 | Nível 15 |
+| Celeiro de luxo | 15 de Grana | 4x4 (est.) | 4.000 (Thiago) | — |
+| Celeiro inicial | não é vendido | 3x3 (Thiago, 2026-12-07; antes 4x4) | 100 | já vem na cidade inicial; é o que dá o limite de 100 Produtos do começo (DECIDIDO 2026-12-07) |
+
+No protótipo as sementes ficam na loja só para ver; plantar num terreno arado ainda não funciona.
+
 EM ABERTO:
 
 | Assunto | Status |
 |---|---|
-| Custo e tamanho do espaço de plantio | EM ABERTO |
+| Custo e tamanho do espaço de plantio | **DECIDIDO (2026-12-07):** Terreno arado 2x2, 100 de Ouro |
 | Quanta Energia custa limpar e quanta Grana custa restaurar | EM ABERTO |
-| Tipos de planta: preço, tempo, Produtos, XP e nível de cada um | EM ABERTO |
+| Tipos de planta: preço, tempo, Produtos e nível de cada um | **DECIDIDO (2026-12-07)** (tabela acima); XP EM ABERTO |
 | Plantar também gasta Energia? | EM ABERTO |
-| Quanto cada silo aumenta o limite e quanto custa | EM ABERTO |
+| Quanto cada silo aumenta o limite e quanto custa | **DECIDIDO (2026-12-07)** (tabela acima) |
 
 ### Barcos
 
@@ -335,13 +413,43 @@ Boia = espaço de plantio; barco de pesca = planta; coletar = o barco some com a
 7. **Salvar a pesca estragada:** gastando **Grana**, ela é restaurada na hora. A ajuda de um vizinho depende do substituto dos amigos, **EM ABERTO** (como na Agricultura).
 8. **Armazém cheio:** mesma regra da plantação (não coleta com o armazém cheio; com pouco espaço, o excedente se perde; o cronômetro de estragar continua).
 
+**Aba Barcos da loja (pedido do Thiago em 2026-12-07).** Valores do Thiago; **(est.)** = estimado pelo Claude, aguardando o OK.
+
+- A **boia** (ponto de pesca) só pode ser colocada **na água**. Os **barcos** são postos **em cima de uma boia vazia** e ocupam o mesmo espaço dela (2x2).
+- Os três barcos precisam de uma meta para liberar (nível: nenhum além da meta).
+
+| Item | Preço | Produtos | Tempo | Desbloqueio |
+|---|---|---|---|---|
+| Boia (2x2, só na água) | 100 | — | — | — |
+| Barco Raio de Sol | 200 | 150 | 25 min | Uma meta; é a pesca mais curta, então **nunca estraga** (pela regra acima) |
+| Barco Atlântida | 500 | 800 | 12 h | Uma meta |
+| Barco Rainha do Mar | 600 | 900 | 24 h | Uma meta |
+
+No protótipo a boia já pode ser colocada na água; pescar numa boia chega depois.
+
+**Água e praia (DECIDIDO 2026-12-07):** como no MegaCity, a borda da terra é feita de **linhas retas na direção da grade** (medidas em `data/terrain.json`).
+- A água fica **à esquerda e embaixo** da praia, olhando a tela, e já vem liberada desde o começo.
+- Na tela, a praia começa na **borda de cima-esquerda** do mapa e **desce reta para a direita**, faz uma **curva de 90 graus arredondada** e **sobe reta para a direita** (desenho do Thiago, 2026-12-07).
+- A praia é uma faixa larga de areia (5 quadrados), para casas e prédios de praia no futuro. Areia conta como terra para construir.
+- A faixa de areia **termina** quando encontra o resto do mapa. Dali a terra encontra a água direto, numa **encosta** sem praia, que **desce reta para a direita** até a borda de baixo do mapa.
+- Só a **boia** vai na água; todo o resto só vai em terra ou areia. A grade só aparece na terra e na areia.
+- **Cores do chão (DECIDIDO 2026-12-07)**, tiradas das imagens de referência do Thiago (só as cores e o padrão; a textura é gerada pelo jogo, em `data/terrain.json`):
+
+| Chão | Liberado (dá para construir) | Bloqueado (precisa liberar) |
+|---|---|---|
+| Terra | verde claro `#6b9e35` | verde escuro `#364f1b` |
+| Areia da praia | degradê: granulada `#ebc455` na maior parte, depois fina e clara `#fcdc62`, e uma faixa fina de areia molhada `#d5ba63` onde encontra a água | cor sólida `#79652c` |
+| Água | azul `#025481` | azul escuro `#012a40` |
+- A cidade inicial foi deslocada 10 quadrados no mapa para ficar longe da água (`origin` de `data/start_city.json`), sem mudar o layout dela.
+
 EM ABERTO:
 
 | Assunto | Status |
 |---|---|
-| Tipos de pesca: preço, tempo, Produtos, XP e nível de cada um (os nomes do MegaCity são só exemplo) | EM ABERTO |
+| Tipos de pesca: preço, tempo, Produtos e nível | **DECIDIDO (2026-12-07):** os 3 barcos da tabela acima. XP EM ABERTO |
 | Quanta Energia custa limpar e quanta Grana custa restaurar | EM ABERTO |
-| Custo da boia; onde há água no mapa e como ela é desbloqueada (o protótipo ainda não tem água) | EM ABERTO |
+| Custo da boia | **DECIDIDO (2026-12-07):** 100 de Ouro, 2x2 |
+| Onde há água no mapa e como ela é desbloqueada | **DECIDIDO (2026-12-07):** à esquerda e embaixo, já liberada (ver acima) |
 
 ### Edifícios públicos
 
@@ -364,6 +472,25 @@ EM ABERTO:
 - Alguns edifícios maiores (ex.: parque temático, estádio, monumento) têm **área de influência** que aumenta o Ouro das construções vizinhas, como uma superdecoração.
 - Alguns (ex.: prefeitura, banco) dão um **bônus diário** para coletar (Ouro, Energia ou itens colecionáveis).
 - **Não estragam e não consomem Produtos:** depois de inaugurados (e ligados a uma rua), ficam ativos para sempre, sem manutenção.
+- **Impostos (pela fonte (pesquisa, 2026-12-07)):** no MegaCity o jogador também **arrecadava impostos** dos edifícios públicos (ex.: Maternidade e Pronto-socorro), como coleta de Ouro com cronômetro. Valores e tempos: EM ABERTO.
+- **Inauguração (pela fonte (pesquisa, 2026-12-07)):** a Prefeitura era inaugurada contratando um vizinho (ou pagando 10 de Grana); o Corpo de Bombeiros pedia materiais. Isso confirma a regra "funcionários **ou** materiais" de [materiais.md](materiais.md).
+
+**Aba Edifícios públicos da loja (pedido do Thiago em 2026-12-07).** Valores do Thiago; **(est.)** = estimado pelo Claude, aguardando o OK.
+O desbloqueio por meta do Correio e da Delegacia vem da imagem da loja do MegaCity que o Thiago mandou.
+
+| Edifício | Preço | Tamanho | + População máxima | Desbloqueio |
+|---|---|---|---|---|
+| Prefeitura | 1.500 | 4x3 | 100 | — |
+| Fonte de chocolate | 2.000 | 4x4 | 200 | Só em eventos de Natal |
+| Correio | 3.000 | 3x3 | 300 | Uma meta |
+| Corpo de bombeiros | 6.000 | 4x3 | 550 | — |
+| Pronto-socorro | 10.500 | 3x3 | 700 | Nível 15 |
+| Escola | 16.500 | 4x4 | 800 | Uma meta |
+| Rádio | 27.000 | 3x3, altura 2 | 1.000 | Uma meta |
+| Delegacia | 39.000 | 3x2 | 1.250 (est.) | Uma meta |
+
+A Prefeitura da loja é outro prédio, diferente de "Sua casa" (antes Casa do prefeito), única da cidade inicial.
+No protótipo o aumento de população ainda não é aplicado: os edifícios só são colocados no mapa.
 
 EM ABERTO:
 
@@ -385,6 +512,6 @@ Ainda em aberto:
 | Rua: obrigatória para conectar (**DECIDIDO 2026-12-06**). É construção da loja? Quanto custa? | EM ABERTO |
 | Tamanho em tiles de cada prédio | EM ABERTO |
 | Construção leva tempo ou é instantânea | EM ABERTO |
-| Melhorias (upgrade) de prédios | EM ABERTO |
+| Melhorias (upgrade) de prédios | **Pela fonte (acervo):** no MegaCity os prédios especiais (praça, shopping, condomínio, arena, estação de trem) subiam de nível com uma sequência de **3 metas** e depois **3 funcionários contratados**; cada nível muda o desenho e aumenta o rendimento. Números do Old City: EM ABERTO (ver [roadmap-atualizacoes.md](roadmap-atualizacoes.md)) |
 | Prédios especiais / marcos | EM ABERTO |
 | O protótipo atual pinta zonas R/C/I; será trocado pelos prédios da loja | Protótipo |

@@ -43,14 +43,14 @@ Os botões sem função mostram um aviso "em breve" na tela.
 - Cartão bloqueado: preço cinza e o aviso "Necessário" com o que falta (ex.: "Nível 5").
 
 As abas e as construções de cada uma ficam em `data/shop.json`. **EM ABERTO:** o Thiago vai definir quais são as abas e as construções de cada uma.
-Por enquanto estão as 6 abas de [construcoes.md](construcoes.md) e as construções da tabela abaixo, mais a boia (100). A casa simples custa 300 de Ouro (DECIDIDO, ver [construcoes.md](construcoes.md#residências)) e o campo arado usa o preço do espaço de plantio (a confirmar).
+Por enquanto estão as 6 abas de [construcoes.md](construcoes.md), mais a aba Expansões (compra de seções do mapa, ver [progressao-e-expansao.md](progressao-e-expansao.md#expansões)), e as construções da tabela abaixo, mais a boia (100). A casa simples custa 300 de Ouro (DECIDIDO, ver [construcoes.md](construcoes.md#residências)) e o campo arado usa o preço do espaço de plantio (a confirmar).
 **Protótipo de construção (DECIDIDO 2026-12-06):** por enquanto as construções são colocadas direto no mapa:
 escolher a construção na loja fecha a loja, e clicar no mapa coloca a construção com o mouse no meio da área dela.
 Arrastar coloca várias lado a lado (ex.: uma rua comprida). Botão direito ou Esc param.
 A prévia fica vermelha quando a construção não cabe: **duas construções nunca ocupam o mesmo quadrado**.
 **Mover** (menu da seta): a construção sob o mouse fica destacada em amarelo; um clique a pega e outro a põe onde couber (botão direito ou Esc devolvem ao lugar).
 **Girar** (menu da seta): a construção sob o mouse fica em azul e o clique a gira no lugar, trocando largura e profundidade (ex.: uma construção 4x2 vira 2x4), se couber. Ao construir ou mover, a tecla R gira a prévia. No protótipo o desenho girado é o mesmo, espelhado.
-**Remover** (menu da seta): a construção sob o mouse fica em vermelho e o clique apaga a construção inteira; a Casa do prefeito aparece em cinza e não sai.
+**Remover** (menu da seta): a construção sob o mouse fica em vermelho e o clique apaga a construção inteira; "Sua casa" aparece em cinza e não sai.
 Ainda não gasta Ouro e não salva o mapa. O jogo abre com a câmera em 80% de zoom (DECIDIDO 2026-12-06), olhando para o centro da cidade, e o mapa tem 96x96 quadrados.
 
 **Tamanhos (DECIDIDO 2026-12-06),** em quadrados (largura x profundidade), no campo `size` de `data/shop.json`.
@@ -61,10 +61,10 @@ As demais residências e as alturas estão em [construcoes.md](construcoes.md#re
 |---|---|---|---|
 | Residências | Casa simples | 3x3 | 300 |
 | Negócios | Cafeteria e mais 15 negócios (lista em construcoes.md) | 3x3 | 300 a 120.000 |
-| Decorações | Rua e mais 26 decorações (lista em construcoes.md) | 1x1 a 4x4 | 2 a 10.000 (Parque da cerejeira: 25 de Grana) |
-| Agricultura | Campo arado (plantação) | 2x2 | 100 |
-| Agricultura | Celeiro | 4x4 | EM ABERTO |
-| Edifícios públicos | Casa do prefeito (não vendida, ver abaixo) | 5x6 | — |
+| Decorações | Rua, mais 36 decorações e 5 animais decorativos (lista em construcoes.md) | 1x1 a 4x4 | 2 a 25.000 (Parque da cerejeira: 25 de Grana) |
+| Agricultura | Terreno arado e 16 sementes (tabela em [construcoes.md](construcoes.md#agricultura)) | 2x2 | 100 |
+| Agricultura | Silo pequeno, Silo, Celeiro, Celeiro vermelho, Celeiro de luxo | 2x2 a 4x4 | 100 a 25.000, ou 15 de Grana |
+| Edifícios públicos | Sua casa (não vendida, ver abaixo) | 5x6 | — |
 
 Preço ainda não definido aparece como "—" no cartão.
 
@@ -77,21 +77,22 @@ Preço ainda não definido aparece como "—" no cartão.
 
 As ruas desenham a faixa no sentido das ruas vizinhas, e as duas faixas num cruzamento.
 
-**Casa do prefeito (DECIDIDO 2026-12-06):** sobrado de paredes claras e telhado vinho, pórtico com colunas brancas e jardim ao lado.
+**Sua casa (DECIDIDO 2026-12-06; chamada de "Casa do prefeito" até 2026-12-07, quando o Thiago trocou o nome):** sobrado de paredes claras e telhado vinho, pórtico com colunas brancas e jardim ao lado.
 É a residência oficial e prédio comunitário que aumenta o limite de população da cidade (quanto: **EM ABERTO**).
 É uma **construção única**: diferente das casas comuns, **não é vendida na loja** e não pode ser comprada de novo.
 Ela **já vem no mapa ao iniciar uma cidade nova** e só pode ser **movida ou girada**, nunca demolida.
 O Remover e as outras construções não a apagam; ela pode ser movida e girada.
-A aba Edifícios públicos ficou vazia até o Thiago definir as construções dela. A Boia continua na aba Barcos, mas ainda não pode ser colocada (falta a água).
+A aba Edifícios públicos tem 8 edifícios (tabela em construcoes.md).
 
 ### Cidade inicial
 
-**DECIDIDO (2026-12-06):** todo jogador novo começa com a mesma cidade, montada pelo Thiago, guardada em `data/start_city.json`:
+**DECIDIDO (2026-12-06, layout atualizado pelo Thiago em 2026-12-07):** todo jogador novo começa com a mesma cidade, montada pelo Thiago, guardada em `data/start_city.json`:
 
-- Casa do prefeito à esquerda, com uma rua saindo dela que dobra e sobe até um cruzamento.
-- Outra rua passa pelo cruzamento, com barricadas fechando a ponta de cima; na outra ponta, uma curva desce até uma casa simples.
-- Cafeteria encostada no cruzamento e outra casa simples do outro lado da rua.
-- Celeiro e uma plantação (6 campos arados de 2x2) perto da ponta das barricadas.
+- Sua casa à esquerda, com uma rua saindo dela que dobra e sobe até um cruzamento.
+- Outra rua passa pelo cruzamento: numa ponta, barricadas fecham a rua; a outra ponta segue reta e termina sem curva. Do cruzamento sai também um trecho curto para o outro lado.
+- Cafeteria encostada no cruzamento. Uma calçada sai da rua e desce até uma casa simples.
+- Celeiro inicial (guarda 100 Produtos, o limite do começo) e uma plantação (4 terrenos arados de 2x2) perto da ponta das barricadas.
+- As construções que o jogador coloca, move, gira ou remove ficam salvas no save (`buildings`).
 
 Como no MegaCity, a cidade já vem com ruas, casas, um negócio e a plantação prontos para o jogador começar a coletar.
 
@@ -125,3 +126,12 @@ Juntando os 5 itens diferentes, a coleção é trocada por um prêmio. Detalhes 
 | Lista de desejos dos bots: o que eles pedem | EM ABERTO |
 | O que fica em Configurações (som, tela cheia, idioma...) | EM ABERTO |
 | Coleções: quais existem, de onde caem e os prêmios | EM ABERTO |
+
+### Abas da loja no MegaCity (acervo, 2026-12-07)
+
+Pelas fontes do acervo, a loja tinha as abas **Residências, Negócios, Decorações, Agricultura, Barcos, Edifícios Públicos** e uma aba **Novo**, com os itens lançados na última atualização.
+O Old City já tem as seis abas (mais Expansões). **Falta a aba Novo**, que entra junto com a primeira atualização de conteúdo (ver [roadmap-atualizacoes.md](roadmap-atualizacoes.md)).
+No MegaCity, ao escolher uma decoração, o jogo já mostrava em % quanto ela aumentava os prédios próximos, como no Old City.
+
+**Pesquisa nova (2026-12-07):** a ordem das abas que o Thiago levantou é Novo, Residências, Negócios, Edifícios públicos, Decorações, Agricultura e Barcos, mas a posição dos Edifícios públicos é dedução dele.
+Por isso a ordem da loja não foi mudada. Em 2014 os barcos apareciam dentro de Agricultura, e em 2013 havia seções temáticas por país numa agência de viagens.

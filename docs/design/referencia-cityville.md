@@ -155,7 +155,7 @@ Fonte: https://cityville.fandom.com/wiki/Businesses. Números do CityVille: cust
 | Espaço de plantio | 2x2, custa **100 moedas** |
 | Plantar | Custa moedas, **sem Energia** |
 | Colher | **1 Energia**; dá produtos e XP |
-| Estragar | **2x o tempo de crescimento**; o morango (5 min) nunca estraga |
+| Estragar | **2x o tempo de crescimento**; o morango (5 min) nunca estraga (no Old City quem nunca estraga é o tomate) |
 | Limpar planta estragada | **Sem Energia**, devolve metade do custo da planta (o Thiago decidiu que no Old City **gasta Energia**) |
 | Salvar | Moeda rara, ou um vizinho revive |
 | Armazém inicial | Cerca de 300 produtos (a wiki cita 715 com o celeiro inicial) |
