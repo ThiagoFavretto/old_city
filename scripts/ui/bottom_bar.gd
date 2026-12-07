@@ -376,6 +376,8 @@ func open_shop() -> void:
 	if _shop_open:
 		return
 	_shop_open = true
+	if sim:
+		_shop.expansion_price = sim.expansion_price()
 	_shop.player_level = int(sim.resources().get("level", 0)) if sim else 0
 	_slide_bars(_panel, _shop)
 
@@ -435,6 +437,13 @@ func _on_shop_item(item: Dictionary) -> void:
 		_toast_soon("%s: chega em breve." % item.get("name", ""))
 	elif item.has("locked"):
 		_toast_soon("%s: necessário %s." % [item.get("name", ""), String(item["locked"]).to_lower()])
+	elif item.get("expansion", false):
+		close_shop()
+		tool_selected.emit("expand")
+	elif item.get("boat", false):
+		_toast_soon("%s: pescar numa boia chega em breve." % item.get("name", ""))
+	elif item.get("seed", false):
+		_toast_soon("%s: plantar num terreno arado chega em breve." % item.get("name", ""))
 	elif item.get("paint", false):
 		close_shop()
 		tool_selected.emit(String(item["id"]))
@@ -455,6 +464,11 @@ func _open_window(title: String, pages: Array) -> void:
 	_window = HudWindow.new(title, pages)
 	_window.closed.connect(func() -> void: _window = null)
 	add_child(_window)
+
+
+## Aviso rápido acima da barra de baixo (ex.: "Sem Energia").
+func toast(message: String) -> void:
+	_toast_soon(message)
 
 
 func _toast_soon(message: String) -> void:

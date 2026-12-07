@@ -42,7 +42,11 @@ func _draw() -> void:
 			_centered(font, locked_text, 13, veil.position.y + 20, HudStyle.YELLOW)
 		else:
 			_centered(font, "Necessário", 11, veil.position.y + 12, Color.WHITE)
-			_centered(font, locked_text, 12, veil.position.y + 26, HudStyle.YELLOW)
+			# Texto longo (ex.: "Dia dos Namorados") diminui até caber no aviso.
+			var fit := 12
+			while fit > 8 and font.get_string_size(locked_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fit).x > veil.size.x - 6:
+				fit -= 1
+			_centered(font, locked_text, fit, veil.position.y + 26, HudStyle.YELLOW)
 
 	# Preço em Grana (campo cash) usa pílula cinza-escura e uma nota verde; em Ouro, pílula verde e moeda.
 	var in_cash := item.has("cash")

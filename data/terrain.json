@@ -1,0 +1,19 @@
+{
+	"_nota": "Água e praia do mapa (docs/design/construcoes.md#barcos). Bordas retas, na direção da grade, como no MegaCity. Medidas em quadrados, contadas da borda do quadrado 0. Na tela: a praia começa na borda de cima-esquerda do mapa e desce para a direita até land_right, faz a curva de 90 graus arredondada (corner_radius) e sobe para a direita até cliff_bottom, onde a areia acaba; dali a terra encontra a água direto (encosta) e desce para a direita até a borda de baixo. land_right / land_bottom = onde a terra principal termina (a areia vem depois, beach_width quadrados); cliff_bottom = até onde vai a terra depois de land_right. As áreas liberadas e bloqueadas vêm das expansões (data/expansions.json); fora delas o chão aparece bloqueado (cores _locked) e não dá para construir. colors = cores de cada chão, liberado e bloqueado, tiradas das imagens de referência do Thiago; a areia liberada vai de granulada (longe da água) a fina e clara e termina numa faixa fina de areia molhada.",
+	"land_right": 68,
+	"land_bottom": 66,
+	"corner_radius": 2,
+	"beach_width": 5,
+	"cliff_bottom": 32,
+	"colors": {
+		"land": "6b9e35",
+		"land_locked": "364f1b",
+		"sand_coarse": "ebc455",
+		"sand_fine": "fcdc62",
+		"sand_wet": "d5ba63",
+		"sand_locked": "79652c",
+		"water": "025481",
+		"water_locked": "012a40",
+		"cliff": "6b4f2a"
+	}
+}

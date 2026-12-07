@@ -1,10 +1,12 @@
 extends Node2D
 ## Cena principal: liga as ferramentas (construir, mover, girar, remover) ao mapa e atualiza o HUD.
 ## PROTÓTIPO: escolher uma construção na loja e clicar/arrastar no mapa coloca a construção, sem custo.
+## Toda mudança de construção vai pela GameSim (que guarda no save); o mapa só mostra o estado dela.
 
 const TOOL_NONE := -1
 const TOOL_MOVE := -2
 const TOOL_ROTATE := -3
+const TOOL_EXPAND := -4
 const MOVE_COLOR := Color("ffd54f")
 const ROTATE_COLOR := Color("4fc3f7")
 const REMOVE_COLOR := Color("ff5252")
@@ -25,6 +27,10 @@ var _drag_start := Vector2i(-1, -1)
 var _mouse_screen := Vector2(-1e6, -1e6)
 ## Construção sendo movida: {kind, cell e rot de onde saiu}, ou {} se nenhuma.
 var _carry: Dictionary = {}
+var _confirm: ConfirmationDialog
+## Seção que espera o "Comprar" da confirmação.
+var _pending_sector := Vector2i(-1, -1)
+var _hovered_tree := false
 
 
 func _ready() -> void:
@@ -32,7 +38,27 @@ func _ready() -> void:
 	var focus := city_map.start_focus
 	camera.position = city_map.grid_to_local(focus) if focus.x >= 0.0 else city_map.map_center()
 	bottom_bar.tool_selected.connect(_on_tool_selected)
+	sim.state_changed.connect(_sync_map)
+	_sync_map()
+	# Jogo novo (ou save de antes das árvores): sorteia as árvores-obstáculo em volta da cidade.
+	if not sim.has_trees():
+		sim.execute({"action": "spawn_trees", "trees": city_map.generate_trees()})
+	_sync_map()
+	city_map.highlight_trees = true
 	_update_hud()
+
+
+## O mapa mostra o que está no estado da simulação (seções liberadas e árvores).
+func _sync_map() -> void:
+	city_map.set_buildings(sim.buildings())
+	if not _carry.is_empty():
+		# A construção que está sendo movida continua fora do mapa até ser largada.
+		city_map.pick_up(_carry["cell"])
+	city_map.set_unlocked(sim.unlocked_sectors())
+	city_map.set_trees(sim.trees())
+	city_map.expansion_buyable = sim.buyable_sectors()
+	city_map.expansion_price = sim.expansion_price()
+	city_map.queue_redraw()
 
 
 func _process(_delta: float) -> void:
@@ -52,12 +78,19 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton:
 		_mouse_screen = event.position
 		if event.button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed and not bottom_bar.is_sliding():
+				if tool_kind == TOOL_EXPAND:
+					_expand_click()
+					return
+				if tool_kind == TOOL_NONE and city_map.tree_at(_hovered_cell()) != "":
+					_clear_tree(_hovered_cell())
+					return
 			if tool_kind == TOOL_MOVE or tool_kind == TOOL_ROTATE:
 				if event.pressed and not bottom_bar.is_sliding():
 					if tool_kind == TOOL_MOVE:
 						_move_click()
 					else:
-						city_map.rotate_at(_hovered_cell())
+						_rotate(_hovered_cell())
 				return
 			_painting = event.pressed and tool_kind >= 0 and not bottom_bar.is_sliding()
 			_drag_start = Vector2i(-1, -1)
@@ -85,6 +118,8 @@ func set_tool(kind: int) -> void:
 	city_map.preview_kind = kind if kind > CityMap.EMPTY else -1
 	city_map.preview_rot = 0
 	city_map.highlight_blocks_unique = kind == CityMap.EMPTY
+	city_map.highlight_trees = kind == TOOL_NONE
+	city_map.expansion_mode = kind == TOOL_EXPAND
 	match kind:
 		TOOL_MOVE: city_map.highlight = MOVE_COLOR
 		TOOL_ROTATE: city_map.highlight = ROTATE_COLOR
@@ -98,6 +133,7 @@ func _on_tool_selected(id: String) -> void:
 		"move": set_tool(TOOL_MOVE)
 		"rotate": set_tool(TOOL_ROTATE)
 		"demolish": set_tool(CityMap.EMPTY)
+		"expand": set_tool(TOOL_EXPAND)
 		_: set_tool(city_map.kind_for_id(id))
 
 
@@ -124,8 +160,11 @@ func _move_click() -> void:
 	else:
 		var kind: int = _carry["kind"]
 		var rot: int = _carry["rot"]
-		if city_map.put_down(city_map.origin_for(cell, kind, rot), kind, rot):
+		var to := city_map.origin_for(cell, kind, rot)
+		if city_map.can_place(to, kind, rot):
+			var from: Vector2i = _carry["cell"]
 			_carry = {}
+			sim.execute({"action": "move_building", "from": [from.x, from.y], "to": [to.x, to.y], "rot": rot})
 			city_map.preview_kind = -1
 			city_map.highlight = MOVE_COLOR
 	_update_hud()
@@ -142,6 +181,83 @@ func _cancel_carry() -> void:
 		city_map.highlight = MOVE_COLOR
 
 
+## Remove a árvore-obstáculo (gasta Energia e dá XP, pela simulação).
+func _clear_tree(cell: Vector2i) -> void:
+	if city_map.is_locked(cell):
+		bottom_bar.toast("Compre a expansão desta área para remover a árvore.")
+		return
+	var result := sim.execute({"action": "clear_tree", "cell": [cell.x, cell.y]})
+	if not result["ok"]:
+		if result["error"] == "sem energia":
+			bottom_bar.toast("Sem Energia: remover uma árvore gasta %d de Energia." % sim.tree_energy())
+		return
+	city_map.float_text(cell, "+%d XP" % sim.tree_xp(), Color("ffd54f"))
+	_update_hud()
+
+
+## Modo expansão: clicar numa seção marcada pede confirmação e compra.
+func _expand_click() -> void:
+	var cell := _hovered_cell()
+	if not city_map.in_bounds(cell):
+		return
+	var sector := city_map.sector_of(cell)
+	if not city_map.is_locked(cell) or not sector in sim.buyable_sectors():
+		bottom_bar.toast("Escolha uma área marcada, encostada no seu terreno.")
+		return
+	var price := sim.expansion_price()
+	if int(sim.resources().get("gold", 0)) < price:
+		bottom_bar.toast("Ouro insuficiente: esta expansão custa %s." % ResourceBar.format_number(price))
+		return
+	_pending_sector = sector
+	if _confirm == null:
+		_confirm = ConfirmationDialog.new()
+		_confirm.title = "Expansão"
+		_confirm.ok_button_text = "Comprar"
+		_confirm.cancel_button_text = "Cancelar"
+		_confirm.confirmed.connect(_buy_pending_sector)
+		$HUD.add_child(_confirm)
+	_confirm.dialog_text = "Comprar esta área por %s de Ouro?" % ResourceBar.format_number(price)
+	_confirm.popup_centered()
+
+
+func _buy_pending_sector() -> void:
+	var result := sim.execute({"action": "buy_expansion", "sector": [_pending_sector.x, _pending_sector.y]})
+	if result["ok"]:
+		bottom_bar.toast("Terreno expandido!")
+		set_tool(TOOL_NONE)
+	else:
+		bottom_bar.toast("Não deu para comprar: %s." % result["error"])
+
+
+## Pede à GameSim para colocar a construção, se o mapa tiver lugar.
+func _place(origin: Vector2i, kind: int, rot: int) -> bool:
+	if city_map.is_unique(kind) or not city_map.can_place(origin, kind, rot):
+		return false
+	return sim.execute({"action": "place_building", "id": city_map.kinds[kind]["id"], "cell": [origin.x, origin.y], "rot": rot})["ok"]
+
+
+## Remove a construção inteira que ocupa o quadrado (as únicas não saem).
+func _remove(cell: Vector2i) -> bool:
+	var id := city_map.building_id_at(cell)
+	if id == CityMap.NO_BUILDING or city_map.is_unique(city_map.buildings[id]["kind"]):
+		return false
+	var origin: Vector2i = city_map.buildings[id]["cell"]
+	return sim.execute({"action": "remove_building", "cell": [origin.x, origin.y]})["ok"]
+
+
+## Gira a construção do quadrado no mesmo lugar, se a área girada couber.
+func _rotate(cell: Vector2i) -> bool:
+	var id := city_map.building_id_at(cell)
+	if id == CityMap.NO_BUILDING:
+		return false
+	var b: Dictionary = city_map.buildings[id]
+	var rot := 1 - int(b["rot"])
+	if not city_map.can_place(b["cell"], b["kind"], rot, id):
+		return false
+	var origin: Vector2i = b["cell"]
+	return sim.execute({"action": "rotate_building", "cell": [origin.x, origin.y], "rot": rot})["ok"]
+
+
 func _hovered_cell() -> Vector2i:
 	var local: Vector2 = city_map.get_global_transform_with_canvas().affine_inverse() * _mouse_screen
 	return city_map.local_to_cell(local)
@@ -150,10 +266,14 @@ func _hovered_cell() -> Vector2i:
 func _update_cursor() -> void:
 	var cell := _hovered_cell()
 	city_map.set_hovered(cell)
+	var on_tree := tool_kind == TOOL_NONE and city_map.tree_at(cell) != ""
+	if on_tree != _hovered_tree:
+		_hovered_tree = on_tree
+		_update_hud()
 	if not _painting:
 		return
 	if tool_kind == CityMap.EMPTY:
-		city_map.remove_at(cell)
+		_remove(cell)
 		return
 	# Arrastando, as construções encaixam lado a lado a partir da primeira (ex.: ruas em sequência).
 	var origin := city_map.origin_for(cell, tool_kind, _rot)
@@ -162,12 +282,19 @@ func _update_cursor() -> void:
 		_drag_start = origin
 	var d := origin - _drag_start
 	origin = _drag_start + Vector2i(floori(float(d.x) / s.x) * s.x, floori(float(d.y) / s.y) * s.y)
-	city_map.place(origin, tool_kind, _rot)
+	_place(origin, tool_kind, _rot)
 
 
 func _update_hud() -> void:
 	var line := "Escolha uma construção na Loja"
-	if tool_kind == TOOL_MOVE:
+	if _hovered_tree and tool_kind == TOOL_NONE:
+		if city_map.is_locked(_hovered_cell()):
+			line = "Árvore em área bloqueada: compre a expansão para remover"
+		else:
+			line = "Árvore: clique para remover (%d de Energia, +%d XP)" % [sim.tree_energy(), sim.tree_xp()]
+	elif tool_kind == TOOL_EXPAND:
+		line = "Expansão: clique numa área marcada para comprar (%s de Ouro)" % ResourceBar.format_number(sim.expansion_price())
+	elif tool_kind == TOOL_MOVE:
 		if _carry.is_empty():
 			line = "Mover: clique na construção que quer mover"
 		else:
@@ -199,7 +326,7 @@ func bridge_state() -> Dictionary:
 	for b: Dictionary in city_map.buildings.values():
 		counts[city_map.kind_name(b["kind"])] += 1
 		placed.append({"cell": [b["cell"].x, b["cell"].y], "size": [b["size"].x, b["size"].y], "rot": b["rot"], "kind": city_map.kinds[b["kind"]]["id"]})
-	return {"tool": city_map.kinds[tool_kind]["id"] if tool_kind > 0 else {TOOL_MOVE: "move", TOOL_ROTATE: "rotate", CityMap.EMPTY: "demolish"}.get(tool_kind, ""), "carrying": city_map.kind_name(_carry["kind"]) if not _carry.is_empty() else "", "counts": counts, "buildings": placed, "camera": [camera.position.x, camera.position.y], "zoom": camera.zoom.x, "resources": sim.resources(), "xp_needed": sim.xp_needed(), "population": sim.population(), "neighbors": sim.neighbors()}
+	return {"tool": city_map.kinds[tool_kind]["id"] if tool_kind > 0 else {TOOL_MOVE: "move", TOOL_ROTATE: "rotate", TOOL_EXPAND: "expand", CityMap.EMPTY: "demolish"}.get(tool_kind, ""), "carrying": city_map.kind_name(_carry["kind"]) if not _carry.is_empty() else "", "counts": counts, "buildings": placed, "camera": [camera.position.x, camera.position.y], "zoom": camera.zoom.x, "resources": sim.resources(), "xp_needed": sim.xp_needed(), "population": sim.population(), "neighbors": sim.neighbors()}
 
 
 ## Muda um recurso para testar o HUD (gold, cash, energy, energy_max, products, products_max, xp, level).
@@ -212,7 +339,7 @@ func bridge_set_resource(key: String, value: int) -> Dictionary:
 
 ## Coloca uma construção da loja com o canto de cima no lote (x, y), para testar sem passar pela loja.
 func bridge_place(id: String, x: int, y: int) -> bool:
-	return city_map.place(Vector2i(x, y), city_map.kind_for_id(id))
+	return _place(Vector2i(x, y), city_map.kind_for_id(id), 0)
 
 
 ## Centro na tela dos controles do HUD de baixo (vizinhos, loja, baú...), para clicar.
@@ -235,6 +362,44 @@ func bridge_zoom(value: float) -> float:
 	return value
 
 
+## Centraliza a câmera no lote x,y.
+func bridge_focus(x: int, y: int) -> Array:
+	camera.position = city_map.cell_to_local(Vector2i(x, y))
+	return [camera.position.x, camera.position.y]
+
+
 ## Moradores andando nas calçadas: entidades, pessoas que representam e se estão em grupos.
 func bridge_pedestrians() -> Dictionary:
 	return ($CityMap/Pedestrians as Pedestrians).debug_state()
+
+
+## Árvores-obstáculo: quantas há na área liberada e na bloqueada, e as da área liberada ([x, y, tipo]).
+func bridge_trees() -> Dictionary:
+	var open := []
+	for t: Array in sim.trees():
+		if not city_map.is_locked(Vector2i(t[0], t[1])):
+			open.append(t)
+	return {"count": city_map.tree_count(), "total": sim.trees().size(), "open": open}
+
+
+## Remove a árvore do lote x,y como o clique faria (gasta Energia e dá XP).
+func bridge_clear_tree(x: int, y: int) -> Dictionary:
+	var result := sim.execute({"action": "clear_tree", "cell": [x, y]})
+	result["resources"] = sim.resources()
+	return result
+
+
+## Expansões: seções liberadas, as que dá para comprar agora, o preço da próxima e o lado da seção.
+func bridge_expansions() -> Dictionary:
+	var buyable := []
+	for s in sim.buyable_sectors():
+		buyable.append([s.x, s.y])
+	var r := sim.start_rect()
+	return {"start_area": [r.position.x, r.position.y, r.size.x, r.size.y], "unlocked": sim.unlocked_sectors(), "buyable": buyable, "price": sim.expansion_price(), "sector_size": sim.sector_size()}
+
+
+## Compra a expansão da seção sx,sy sem a confirmação (para testar).
+func bridge_buy_expansion(sx: int, sy: int) -> Dictionary:
+	var result := sim.execute({"action": "buy_expansion", "sector": [sx, sy]})
+	result["gold"] = sim.resources().get("gold", 0)
+	return result

@@ -1,0 +1,11 @@
+{
+	"_nota": "Árvores-obstáculo espalhadas pelo mapa no começo do jogo (docs/design/construcoes.md#árvores-obstáculo). Ocupam 1 quadrado (onde o tronco toca o chão), não podem ser movidas, não dão nada e bloqueiam construções. Remover custa energy de Energia e dá xp de XP, e só dá para remover nas seções liberadas. Sorteio: cada quadrado de terra livre recebe uma árvore com a chance density_open (área liberada no começo) ou density_locked (áreas bloqueadas), desde que fique a pelo menos min_gap quadrados de outra árvore e building_gap quadrados de uma construção (ruas incluídas). variants = peso de cada tipo de árvore no sorteio. Densidade tirada das imagens do MegaCity do Thiago (cerca de 2% dos quadrados livres na área liberada e 5 a 6% na bloqueada). seed = semente do sorteio (o mesmo mapa sempre). DECIDIDO (Thiago, 2026-12-07).",
+	"seed": 2011,
+	"density_open": 0.024,
+	"density_locked": 0.1,
+	"min_gap": 2,
+	"building_gap": 1,
+	"energy": 1,
+	"xp": 1,
+	"variants": {"tree_pine": 45, "tree_round": 35, "tree_slim": 20}
+}

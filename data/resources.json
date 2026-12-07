@@ -1,10 +1,10 @@
 {
-	"_nota": "Valores PROVISÓRIOS só para o HUD ter o que mostrar. Balanceamento EM ABERTO (docs/design/recursos.md). O jogador começa no nível 0; xp_to_next_level[n] = XP para sair do nível n (o do nível 0 é o tutorial).",
+	"_nota": "Valores do começo do jogo. DECIDIDO (2026-12-07): Energia máxima 10 e limite de Produtos 100 (vem do Celeiro inicial da cidade). Ouro 5.000 e Grana 15 vêm das fontes do MegaCity (2026-12-07). Os outros valores ainda são PROVISÓRIOS (docs/design/recursos.md). O jogador começa no nível 0; xp_to_next_level[n] = XP para sair do nível n (o do nível 0 é o tutorial).",
 	"start": {
-		"gold": 1500,
-		"cash": 5,
-		"energy": 12,
-		"energy_max": 12,
+		"gold": 5000,
+		"cash": 15,
+		"energy": 10,
+		"energy_max": 10,
 		"products": 0,
 		"products_max": 100,
 		"xp": 0,

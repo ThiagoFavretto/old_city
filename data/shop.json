@@ -1,23 +1,23 @@
 {
-	"_nota": "Abas e construções da loja (docs/design/interface.md). PROVISÓRIO: o Thiago ainda vai definir as abas e as construções. Preço ausente = ainda não definido. paint = pode ser colocado no mapa (protótipo); color = cor do chão da construção; size = [largura, profundidade] em quadrados; height = altura relativa (1 < 2 < 3...), só referência para os sprites futuros, não entra no jogo ainda; population = custo em população da residência: moradores que ela ocupa no limite de população da cidade (só constrói se couber); gold e time = Ouro que ela gera a cada time segundos; lock = texto de bloqueio na loja (ex.: Uma meta = precisa cumprir uma meta, ainda a definir; Em breve = casa guardada na loja sem números ainda); event = construção de evento sazonal (tempo limitado); cash = preço em Grana em vez de Ouro; bonus = % a mais de Ouro nas coletas das casas e negócios dentro do alcance; radius = alcance do bônus em quadrados ao redor da decoração; connects = liga casas e negócios à rede de ruas (rua, calçada, trilha); season = época do ano em que aparece na loja (ex.: natal); products = Produtos que o negócio pede para abastecer; customers = clientes que o negócio precisa atender para fechar e ficar pronto para coletar (negócio não tem cronômetro, como no CityVille); gold = Ouro da coleta; unique = construção única da cidade: não aparece na loja, só vem no layout inicial (data/start_city.json) e não pode ser removida.",
+	"_nota": "Abas e construções da loja (docs/design/interface.md). PROVISÓRIO: o Thiago ainda vai definir as abas e as construções. Preço ausente = ainda não definido. paint = pode ser colocado no mapa (protótipo); color = cor do chão da construção; size = [largura, profundidade] em quadrados; height = altura relativa (1 < 2 < 3...), só referência para os sprites futuros, não entra no jogo ainda; population = custo em população da residência: moradores que ela ocupa no limite de população da cidade (só constrói se couber); gold e time = Ouro que ela gera a cada time segundos; lock = texto de bloqueio na loja (ex.: Uma meta = precisa cumprir uma meta, ainda a definir; Em breve = casa guardada na loja sem números ainda); event = construção de evento sazonal (tempo limitado); cash = preço em Grana em vez de Ouro; bonus = % a mais de Ouro nas coletas das casas e negócios dentro do alcance; crop_bonus = % a mais de Produtos nas colheitas das plantações dentro do alcance (animais decorativos; não dão Ouro); radius = alcance do bônus em quadrados ao redor da decoração; connects = liga casas e negócios à rede de ruas (rua, calçada, trilha); season = época do ano em que aparece na loja (ex.: natal); products = Produtos que o negócio pede para abastecer; customers = clientes que o negócio precisa atender para fechar e ficar pronto para coletar (negócio não tem cronômetro, como no CityVille); gold = Ouro da coleta; seed = semente: comprada na loja e plantada num terreno arado (não vai para o mapa sozinha); products e time da semente = Produtos da colheita e segundos para crescer (time 0 = colheita na hora); never_spoils = a planta nunca estraga; water_only = só pode ser colocada na água (boia); boat = barco de pesca: comprado na loja e posto numa boia vazia (como a semente no terreno arado), products e time como na semente; adds_population = quanto o edifício público aumenta o limite de população da cidade; expansion = cartão da aba Expansões: abre o modo de compra de uma seção do mapa; o preço vem de data/expansions.json (sobe a cada compra); storage = quanto o armazém aumenta o limite de Produtos da cidade; unique = construção única da cidade: não aparece na loja, só vem no layout inicial (data/start_city.json) e não pode ser removida.",
 	"tabs": [
 		{"id": "residences", "name": "Residências", "art": "house", "items": [
 			{"id": "simple_house", "name": "Casa simples", "price": 300, "level": 0, "art": "house", "paint": true, "color": "e8a87c", "size": [3, 3], "height": 1, "population": 10, "gold": 100, "time": 300},
 			{"id": "family_house", "name": "Casa de família", "price": 500, "level": 1, "art": "family_house", "paint": true, "color": "b0bec5", "size": [4, 3], "height": 1, "population": 30, "gold": 200, "time": 1200},
-			{"id": "contemporary_house", "name": "Residência contemporânea", "price": 1800, "level": 3, "art": "contemporary_house", "paint": true, "color": "eceff1", "size": [4, 4], "height": 1, "population": 30, "gold": 400, "time": 14400},
-			{"id": "townhouse", "name": "Sobrado", "price": 3000, "level": 5, "art": "townhouse", "paint": true, "color": "d7ccc8", "size": [4, 3], "height": 1, "population": 40, "gold": 600, "time": 21600},
+			{"id": "contemporary_house", "name": "Residência contemporânea", "price": 1800, "level": 5, "art": "contemporary_house", "paint": true, "color": "eceff1", "size": [4, 4], "height": 1, "population": 30, "gold": 400, "time": 14400},
+			{"id": "townhouse", "name": "Sobrado", "price": 3000, "level": 8, "art": "townhouse", "paint": true, "color": "d7ccc8", "size": [4, 3], "height": 1, "population": 40, "gold": 600, "time": 21600},
 			{"id": "country_house", "name": "Casa de chácara", "price": 6000, "level": 1, "art": "country_house", "paint": true, "color": "c5e1a5", "size": [4, 4], "height": 1, "population": 60, "gold": 1000, "time": 43200, "lock": "Uma meta"},
-			{"id": "simple_building", "name": "Edifício simples", "price": 7500, "level": 8, "art": "simple_building", "paint": true, "color": "cfd8dc", "size": [3, 3], "height": 2, "population": 70, "gold": 1200, "time": 129600},
+			{"id": "simple_building", "name": "Edifício simples", "price": 7500, "level": 10, "art": "simple_building", "paint": true, "color": "cfd8dc", "size": [3, 3], "height": 2, "population": 70, "gold": 1200, "time": 129600},
 			{"id": "suburb_house", "name": "Casa do subúrbio", "price": 12500, "level": 12, "art": "suburb_house", "paint": true, "color": "aed581", "size": [4, 3], "height": 1, "population": 65, "gold": 280, "time": 1200, "lock": "Uma meta"},
 			{"id": "neighborhood_building", "name": "Edifício de bairro", "price": 15000, "level": 16, "art": "neighborhood_building", "paint": true, "color": "bdbdbd", "size": [4, 4], "height": 2, "population": 90, "gold": 1000, "time": 86400},
 			{"id": "summer_house", "name": "Casa de veraneio", "level": 0, "art": "summer_house", "paint": true, "color": "ffe0b2", "size": [4, 4], "height": 1, "lock": "Em breve"},
 			{"id": "brooklyn_house", "name": "Casa Brooklyn", "level": 0, "art": "brooklyn_house", "paint": true, "color": "bcaaa4", "size": [3, 3], "height": 2, "lock": "Em breve"},
 			{"id": "balcony_building", "name": "Casa Manhattan", "level": 0, "art": "balcony_building", "paint": true, "color": "d7ccc8", "size": [3, 3], "gold": 800, "lock": "Em breve"},
 			{"id": "pool_tower", "name": "A definir (torre com piscina)", "level": 0, "art": "pool_tower", "paint": true, "color": "cfd8dc", "size": [3, 3], "lock": "Em breve"},
-			{"id": "stilt_house", "name": "Casa de palafita", "level": 0, "art": "stilt_house", "paint": true, "color": "ffecb3", "size": [3, 3], "height": 1, "lock": "Em breve"},
+			{"id": "stilt_house", "name": "Casa de palafita", "level": 0, "art": "stilt_house", "paint": true, "color": "ffecb3", "size": [3, 3], "height": 1, "population": 130, "gold": 900, "time": 21600, "lock": "Em breve"},
 			{"id": "beach_house", "name": "Casa de praia", "level": 0, "art": "beach_house", "paint": true, "color": "d7ccc8", "size": [4, 4], "lock": "Em breve"},
 			{"id": "beachfront_condo", "name": "Condomínio à beira-mar", "level": 0, "art": "beachfront_condo", "paint": true, "color": "b3e5fc", "size": [5, 4], "lock": "Em breve"},
-			{"id": "love_hotel", "name": "Hotel L'Amour", "level": 0, "art": "love_hotel", "paint": true, "color": "f8bbd0", "size": [5, 3], "event": true, "lock": "Em breve"},
+			{"id": "love_hotel", "name": "Hotel L'Amour", "price": 2500, "level": 0, "art": "love_hotel", "paint": true, "color": "f8bbd0", "size": [5, 3], "event": true, "season": "namorados", "lock": "Dia dos Namorados"},
 			{"id": "hotel", "name": "Hotel", "level": 0, "art": "hotel", "paint": true, "color": "ffccbc", "size": [6, 3], "lock": "Em breve"},
 			{"id": "garden_tower", "name": "Torre dos Jardins", "level": 0, "art": "garden_tower", "paint": true, "color": "c8e6c9", "size": [5, 5], "height": 5, "lock": "Em breve"},
 			{"id": "lookout_residential", "name": "Residencial Mirante", "level": 0, "art": "lookout_residential", "paint": true, "color": "ffe0b2", "size": [4, 4], "height": 4, "lock": "Em breve"},
@@ -31,6 +31,7 @@
 			{"id": "bakery", "name": "Padaria", "price": 2000, "level": 6, "art": "bakery", "paint": true, "color": "d7ccc8", "size": [3, 3], "height": 1, "products": 70, "gold": 350, "customers": 70, "lock": "Uma meta"},
 			{"id": "sports_store", "name": "Loja de esportes", "price": 8500, "level": 9, "art": "sports_store", "paint": true, "color": "b2dfdb", "size": [3, 3], "height": 1, "products": 100, "gold": 800, "customers": 100, "lock": "Uma meta"},
 			{"id": "ice_cream_shop", "name": "Sorveteria", "price": 10000, "level": 11, "art": "ice_cream_shop", "paint": true, "color": "f8bbd0", "size": [3, 3], "height": 1, "products": 120, "gold": 900, "customers": 120, "lock": "Uma meta"},
+			{"id": "baby_store", "name": "Loja de bebê", "price": 15000, "level": 13, "art": "baby_store", "paint": true, "color": "b3e5fc", "size": [3, 3], "height": 1, "products": 100, "gold": 1100, "customers": 100},
 			{"id": "chocolate_shop", "name": "Loja de chocolate a granel", "price": 1500, "level": 4, "art": "chocolate_shop", "paint": true, "color": "bcaaa4", "size": [3, 3], "height": 1, "products": 50, "gold": 300, "customers": 50, "event": true, "season": "natal", "lock": "Época de Natal"},
 			{"id": "shoe_store", "name": "Loja de sapatos", "price": 12000, "level": 15, "art": "shoe_store", "paint": true, "color": "e1bee7", "size": [3, 3], "height": 1, "products": 200, "gold": 1600, "customers": 200},
 			{"id": "pet_shop", "name": "Pet shop", "price": 14000, "level": 16, "art": "pet_shop", "paint": true, "color": "f8bbd0", "size": [3, 3], "height": 1, "products": 240, "gold": 1800, "customers": 240, "lock": "Uma meta"},
@@ -69,17 +70,67 @@
 			{"id": "square_fountain", "name": "Fonte de praça", "price": 2500, "level": 0, "art": "square_fountain", "paint": true, "color": "cfd8dc", "size": [2, 2], "height": 1, "bonus": 4, "radius": 3},
 			{"id": "rocks_palms", "name": "Pedras e coqueiros", "price": 3000, "level": 0, "art": "rocks_palms", "paint": true, "color": "fff59d", "size": [3, 1], "height": 1, "bonus": 3, "radius": 3},
 			{"id": "fountain_lake", "name": "Lago com fonte", "price": 7500, "level": 0, "art": "fountain_lake", "paint": true, "color": "a5d6a7", "size": [4, 3], "height": 1, "bonus": 12, "radius": 5},
-			{"id": "tree_plaza", "name": "Praça arborizada", "price": 10000, "level": 0, "art": "tree_plaza", "paint": true, "color": "a5d6a7", "size": [4, 4], "height": 1, "bonus": 16, "radius": 5}
+			{"id": "tree_plaza", "name": "Praça arborizada", "price": 10000, "level": 0, "art": "tree_plaza", "paint": true, "color": "a5d6a7", "size": [4, 4], "height": 1, "bonus": 16, "radius": 5},
+			{"id": "street_market", "name": "Feirinha", "price": 2500, "level": 0, "art": "street_market", "paint": true, "color": "c8b99a", "size": [2, 1], "height": 1, "bonus": 3, "radius": 2},
+			{"id": "hot_dog_cart", "name": "Carrinho de cachorro-quente", "price": 2000, "level": 0, "art": "hot_dog_cart", "paint": true, "color": "c8b99a", "size": [1, 1], "height": 1, "bonus": 3, "radius": 2},
+			{"id": "lifeguard_tower", "name": "Torre de salva-vidas", "price": 6000, "level": 0, "art": "lifeguard_tower", "paint": true, "color": "f0dca0", "size": [1, 1], "height": 1, "bonus": 5, "radius": 3, "lock": "Uma meta"},
+			{"id": "araucaria", "name": "Araucária", "price": 1000, "level": 0, "art": "araucaria", "paint": true, "color": "7cb342", "size": [1, 1], "height": 1, "bonus": 2, "radius": 2},
+			{"id": "palm_tree", "name": "Palmeira", "price": 1000, "level": 0, "art": "palm_tree", "paint": true, "color": "e6d7a3", "size": [1, 1], "height": 1, "bonus": 2, "radius": 2},
+			{"id": "shrub", "name": "Arbusto", "price": 500, "level": 0, "art": "shrub", "paint": true, "color": "7cb342", "size": [1, 1], "height": 1, "bonus": 2, "radius": 2},
+			{"id": "willow", "name": "Salgueiro", "price": 1000, "level": 0, "art": "willow", "paint": true, "color": "7cb342", "size": [1, 1], "height": 1, "bonus": 2, "radius": 2},
+			{"id": "flower_bed", "name": "Canteiro de flores", "price": 6000, "level": 0, "art": "flower_bed", "paint": true, "color": "7cb342", "size": [3, 3], "height": 1, "bonus": 9, "radius": 4},
+			{"id": "gazebo", "name": "Gazebo", "price": 7500, "level": 0, "art": "gazebo", "paint": true, "color": "a5d6a7", "size": [3, 3], "height": 1, "bonus": 10, "radius": 4},
+			{"id": "waterfall_rocks", "name": "Cascatas e pedras", "price": 15000, "level": 0, "art": "waterfall_rocks", "paint": true, "color": "8bc34a", "size": [4, 4], "height": 1, "bonus": 18, "radius": 5},
+			{"id": "horse", "name": "Cavalo", "price": 100, "level": 0, "art": "horse", "paint": true, "color": "9ccc65", "size": [2, 1], "height": 1, "crop_bonus": 2, "radius": 3},
+			{"id": "cow", "name": "Vaca", "price": 500, "level": 0, "art": "cow", "paint": true, "color": "9ccc65", "size": [2, 1], "height": 1, "crop_bonus": 3, "radius": 3},
+			{"id": "crab", "name": "Caranguejo", "price": 2500, "level": 0, "art": "crab", "paint": true, "color": "e6d7a3", "size": [1, 1], "height": 1, "crop_bonus": 3, "radius": 3},
+			{"id": "pelican", "name": "Pelicano", "price": 25000, "level": 0, "art": "pelican", "paint": true, "color": "e6d7a3", "size": [1, 1], "height": 1, "crop_bonus": 6, "radius": 4},
+			{"id": "chicken", "name": "Galinha", "price": 500, "level": 0, "art": "chicken", "paint": true, "color": "9ccc65", "size": [1, 1], "height": 1, "crop_bonus": 2, "radius": 3}
 		]},
 		{"id": "farming", "name": "Agricultura", "art": "farm", "items": [
-			{"id": "plowed_field", "name": "Campo arado", "price": 100, "level": 0, "art": "plot", "paint": true, "color": "8d6e63", "size": [2, 2]},
-			{"id": "barn", "name": "Celeiro", "level": 0, "art": "barn", "paint": true, "color": "a1887f", "size": [4, 4]}
+			{"id": "plowed_field", "name": "Terreno arado", "price": 100, "level": 0, "art": "plot", "paint": true, "color": "8d6e63", "size": [2, 2]},
+			{"id": "tomato", "name": "Tomate", "price": 20, "level": 0, "art": "tomato", "seed": true, "products": 12, "time": 300, "never_spoils": true},
+			{"id": "melon", "name": "Melão", "price": 40, "level": 0, "art": "melon", "seed": true, "products": 35, "time": 1200},
+			{"id": "pineapple", "name": "Abacaxi", "price": 60, "level": 0, "art": "pineapple", "seed": true, "products": 65, "time": 14400, "lock": "Uma meta"},
+			{"id": "potato", "name": "Batata", "price": 80, "level": 0, "art": "potato", "seed": true, "products": 120, "time": 28800, "lock": "Uma meta"},
+			{"id": "cocoa", "name": "Cacau", "price": 60, "level": 0, "art": "cocoa", "seed": true, "products": 65, "time": 21600},
+			{"id": "soy", "name": "Soja", "price": 150, "level": 0, "art": "soy", "seed": true, "products": 175, "time": 86400},
+			{"id": "corn", "name": "Milho", "price": 200, "level": 0, "art": "corn", "seed": true, "products": 225, "time": 129600},
+			{"id": "roses", "name": "Rosas", "price": 40, "level": 0, "art": "roses", "seed": true, "products": 45, "time": 7200, "event": true, "season": "namorados", "lock": "Dia dos Namorados"},
+			{"id": "carrot", "name": "Cenoura", "price": 80, "level": 19, "art": "carrot", "seed": true, "products": 65, "time": 2100},
+			{"id": "mushrooms", "name": "Cogumelos", "price": 90, "level": 24, "art": "mushrooms", "seed": true, "products": 110, "time": 43200},
+			{"id": "pepper", "name": "Pimenta", "price": 150, "level": 29, "art": "pepper", "seed": true, "products": 170, "time": 64800},
+			{"id": "strawberry", "name": "Morango", "price": 125, "level": 39, "art": "strawberry", "seed": true, "products": 140, "time": 7200},
+			{"id": "sugar_cane", "name": "Cana-de-açúcar", "price": 110, "level": 0, "art": "sugar_cane", "seed": true, "products": 125, "time": 36000, "lock": "Uma meta"},
+			{"id": "watermelon", "name": "Melancia", "price": 500, "level": 49, "art": "watermelon", "seed": true, "products": 600, "time": 86400},
+			{"id": "cotton", "name": "Algodão", "price": 500, "level": 0, "art": "cotton", "seed": true, "products": 575, "time": 57600, "lock": "Uma meta"},
+			{"id": "coffee", "name": "Café", "cash": 1, "level": 0, "art": "coffee", "seed": true, "products": 450, "time": 60, "never_spoils": true},
+			{"id": "small_silo", "name": "Silo pequeno", "price": 100, "level": 0, "art": "small_silo", "paint": true, "color": "b0bec5", "size": [2, 2], "storage": 100},
+			{"id": "silo", "name": "Silo", "price": 500, "level": 0, "art": "silo", "paint": true, "color": "cfd8dc", "size": [2, 2], "storage": 300},
+			{"id": "barn", "name": "Celeiro", "price": 5000, "level": 0, "art": "wood_barn", "paint": true, "color": "a1887f", "size": [3, 3], "storage": 1000},
+			{"id": "red_barn", "name": "Celeiro vermelho", "price": 25000, "level": 15, "art": "barn", "paint": true, "color": "c62828", "size": [3, 3], "storage": 2000},
+			{"id": "luxury_barn", "name": "Celeiro de luxo", "cash": 15, "level": 0, "art": "luxury_barn", "paint": true, "color": "1e88e5", "size": [4, 4], "storage": 4000},
+			{"id": "starter_barn", "name": "Celeiro inicial", "level": 0, "art": "wood_barn", "paint": true, "color": "a1887f", "size": [3, 3], "storage": 100, "unique": true}
 		]},
 		{"id": "boats", "name": "Barcos", "art": "boat", "items": [
-			{"id": "buoy", "name": "Boia", "price": 100, "level": 0, "art": "buoy"}
+			{"id": "buoy", "name": "Boia", "price": 100, "level": 0, "art": "buoy", "paint": true, "color": "4fc3f7", "size": [2, 2], "water_only": true},
+			{"id": "sun_ray_boat", "name": "Barco Raio de Sol", "price": 200, "level": 0, "art": "sun_ray_boat", "boat": true, "products": 150, "time": 1500, "never_spoils": true, "lock": "Uma meta"},
+			{"id": "atlantis_boat", "name": "Barco Atlântida", "price": 500, "level": 0, "art": "atlantis_boat", "boat": true, "products": 800, "time": 43200, "lock": "Uma meta"},
+			{"id": "sea_queen_boat", "name": "Barco Rainha do Mar", "price": 600, "level": 0, "art": "sea_queen_boat", "boat": true, "products": 900, "time": 86400, "lock": "Uma meta"}
 		]},
 		{"id": "public", "name": "Edifícios públicos", "art": "public", "items": [
-			{"id": "mayor_house", "name": "Casa do prefeito", "level": 1, "art": "mayor_house", "paint": true, "color": "c9b8a6", "size": [5, 6], "unique": true}
+			{"id": "mayor_house", "name": "Sua casa", "level": 1, "art": "mayor_house", "paint": true, "color": "c9b8a6", "size": [5, 6], "unique": true},
+			{"id": "city_hall", "name": "Prefeitura", "price": 1500, "level": 0, "art": "city_hall", "paint": true, "color": "d7ccc8", "size": [4, 3], "height": 2, "adds_population": 100},
+			{"id": "chocolate_fountain", "name": "Fonte de chocolate", "price": 2000, "level": 0, "art": "chocolate_fountain", "paint": true, "color": "f8bbd0", "size": [4, 4], "height": 1, "adds_population": 200, "event": true, "season": "natal", "lock": "Época de Natal"},
+			{"id": "post_office", "name": "Correio", "price": 3000, "level": 0, "art": "post_office", "paint": true, "color": "cfd8dc", "size": [3, 3], "height": 1, "adds_population": 300, "lock": "Uma meta"},
+			{"id": "fire_station", "name": "Corpo de bombeiros", "price": 6000, "level": 0, "art": "fire_station", "paint": true, "color": "cfd8dc", "size": [4, 3], "height": 2, "adds_population": 550},
+			{"id": "emergency_room", "name": "Pronto-socorro", "price": 10500, "level": 15, "art": "emergency_room", "paint": true, "color": "cfd8dc", "size": [3, 3], "height": 1, "adds_population": 700},
+			{"id": "school", "name": "Escola", "price": 16500, "level": 0, "art": "school", "paint": true, "color": "d7ccc8", "size": [4, 4], "height": 2, "adds_population": 800, "lock": "Uma meta"},
+			{"id": "radio_station", "name": "Rádio", "price": 27000, "level": 0, "art": "radio_station", "paint": true, "color": "cfd8dc", "size": [3, 3], "height": 2, "adds_population": 1000, "lock": "Uma meta"},
+			{"id": "police_station", "name": "Delegacia", "price": 39000, "level": 0, "art": "police_station", "paint": true, "color": "cfd8dc", "size": [3, 2], "height": 2, "adds_population": 1250, "lock": "Uma meta"}
+		]},
+		{"id": "expansions", "name": "Expansões", "art": "expansion", "items": [
+			{"id": "expansion", "name": "Expansão de terreno", "level": 0, "art": "expansion", "expansion": true}
 		]}
 	]
 }

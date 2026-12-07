@@ -14,6 +14,8 @@ const TAB_SIZE := Vector2(80, 66)
 const PAGE_BUTTON := Vector2(40, 44)
 
 var panel_height := 142.0
+## Preço da próxima expansão (muda a cada compra), mostrado no cartão da aba Expansões.
+var expansion_price := 0
 var player_level := 0:
 	set(value):
 		player_level = value
@@ -181,7 +183,7 @@ func _refresh_cards() -> void:
 	for key: String in _controls.keys():
 		if key.begins_with("card_"):
 			_controls.erase(key)
-	# Construções únicas (ex.: Casa do prefeito) já vêm no mapa e não são vendidas.
+	# Construções únicas (ex.: Sua casa) já vêm no mapa e não são vendidas.
 	var items: Array = _tabs_data[_current].get("items", []).filter(
 		func(it: Dictionary) -> bool: return not it.get("unique", false))
 	var per_page := _cards_per_page()
@@ -202,6 +204,9 @@ func _refresh_cards() -> void:
 		return
 	for i in range(_page * per_page, mini(items.size(), (_page + 1) * per_page)):
 		var item: Dictionary = items[i]
+		if item.get("expansion", false):
+			item = item.duplicate()
+			item["price"] = expansion_price
 		var card := ShopCard.new()
 		var level := int(item.get("level", 1))
 		var lock: String = str(item.get("lock", "")) if player_level >= level else "Nível %d" % level
