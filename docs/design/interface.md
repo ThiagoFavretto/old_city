@@ -43,7 +43,7 @@ Os botões sem função mostram um aviso "em breve" na tela.
 - Cartão bloqueado: preço cinza e o aviso "Necessário" com o que falta (ex.: "Nível 5").
 
 As abas e as construções de cada uma ficam em `data/shop.json`. **EM ABERTO:** o Thiago vai definir quais são as abas e as construções de cada uma.
-Por enquanto estão as 6 abas de [construcoes.md](construcoes.md) e as construções da tabela abaixo, mais a boia (100). A casa simples usa o preço da casa inicial e o campo arado o do espaço de plantio (a confirmar).
+Por enquanto estão as 6 abas de [construcoes.md](construcoes.md) e as construções da tabela abaixo, mais a boia (100). A casa simples custa 300 de Ouro (DECIDIDO, ver [construcoes.md](construcoes.md#residências)) e o campo arado usa o preço do espaço de plantio (a confirmar).
 **Protótipo de construção (DECIDIDO 2026-12-06):** por enquanto as construções são colocadas direto no mapa:
 escolher a construção na loja fecha a loja, e clicar no mapa coloca a construção com o mouse no meio da área dela.
 Arrastar coloca várias lado a lado (ex.: uma rua comprida). Botão direito ou Esc param.
@@ -53,19 +53,28 @@ A prévia fica vermelha quando a construção não cabe: **duas construções nu
 **Remover** (menu da seta): a construção sob o mouse fica em vermelho e o clique apaga a construção inteira; a Casa do prefeito aparece em cinza e não sai.
 Ainda não gasta Ouro e não salva o mapa. O jogo abre com a câmera em 80% de zoom (DECIDIDO 2026-12-06), olhando para o centro da cidade, e o mapa tem 96x96 quadrados.
 
-**Tamanhos (DECIDIDO 2026-12-06),** em quadrados (largura x profundidade), no campo `size` de `data/shop.json`:
+**Tamanhos (DECIDIDO 2026-12-06),** em quadrados (largura x profundidade), no campo `size` de `data/shop.json`.
+O Thiago passa os tamanhos como LxP-altura (ex.: 4x3-1): a altura é só uma escala relativa para os sprites futuros (campo `height`), e no jogo vale só o 2D.
+As demais residências e as alturas estão em [construcoes.md](construcoes.md#residências).
 
 | Aba | Construção | Tamanho | Preço |
 |---|---|---|---|
 | Residências | Casa simples | 3x3 | 300 |
-| Negócios | Cafeteria | 3x3 | EM ABERTO |
-| Decorações | Rua | 3x3 | EM ABERTO |
-| Decorações | Barricada | 1x1 | EM ABERTO |
+| Negócios | Cafeteria e mais 15 negócios (lista em construcoes.md) | 3x3 | 300 a 120.000 |
+| Decorações | Rua e mais 26 decorações (lista em construcoes.md) | 1x1 a 4x4 | 2 a 10.000 (Parque da cerejeira: 25 de Grana) |
 | Agricultura | Campo arado (plantação) | 2x2 | 100 |
 | Agricultura | Celeiro | 4x4 | EM ABERTO |
 | Edifícios públicos | Casa do prefeito (não vendida, ver abaixo) | 5x6 | — |
 
 Preço ainda não definido aparece como "—" no cartão.
+
+### Calçada da rua e escala da arte (DECIDIDO 2026-12-07)
+
+- A rua tem calçada de ladrilhos como parte do próprio segmento, **por dentro** dos 3x3: o tamanho da rua não muda.
+- A calçada corre nas bordas sem rua vizinha; onde outra rua encosta, o asfalto continua, e os cantos sempre têm ladrilho (as esquinas de um cruzamento).
+- **Escala:** cada ladrilho tem meio quadrado de lado. 2 ladrilhos = 1 de distância, então 4 ladrilhos (2x2) formam 1 quadrado 1x1 do jogo.
+- Essa medida é a régua das proporções dos pixels da arte: uma rua 3x3 tem 6 ladrilhos de lado, com 1 ladrilho de calçada de cada lado e 4 de asfalto. Em pixels, no zoom 100%: o quadrado é 64x32 e o ladrilho 32x16.
+
 As ruas desenham a faixa no sentido das ruas vizinhas, e as duas faixas num cruzamento.
 
 **Casa do prefeito (DECIDIDO 2026-12-06):** sobrado de paredes claras e telhado vinho, pórtico com colunas brancas e jardim ao lado.

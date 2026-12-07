@@ -65,6 +65,34 @@ Geram aluguel em moedas a cada X tempo e somam população ao ficarem prontas. N
 Padrão: **intervalos curtos pagam menos por coleta, intervalos longos pagam mais por coleta**, mas rendem menos por hora.
 Quem joga muito prefere casas rápidas; quem entra pouco, casas lentas.
 
+### Nossas residências x Housing do CityVille (comparação de 2026-12-07)
+
+Lida em https://cityville.fandom.com/wiki/Housing. Só referência: nenhum número nosso mudou por causa dela.
+No CityVille a população da casa é somada (faixa mín.-máx.); no Old City ela é um custo no limite.
+
+| Old City | Contraparte no CityVille | Custo | População | Aluguel | Tamanho | Requisito |
+|---|---|---|---|---|---|---|
+| Casa simples | Cozy Cottage | 200 | 10-20 | 50 / 1 h | 3x3 | nenhum |
+| Casa de família | Family Townhouse | 400 | 20-30 | 100 / 4 h | 4x4 | nível 3 |
+| Residência contemporânea | Stylish Contemporary | 3.500 | 80-140 | 240 / 3,1 dias | 3x3 | 8 vizinhos |
+| Sobrado | Townhouse (sem números na wiki); o mais perto com números é o Terraced Brownstone | 2.500 | 70-130 | 150 / 8 h | 3x3 | nível 10 |
+| Casa de chácara | Ranch House (Country Home tem o nome, mas é barata e de 5 min) | 6.000 | 100-200 | 189 / 18 h | 4x4 | 10 vizinhos |
+| Edifício simples | Loft Apartments | 1.000 | 50-80 | 220 / 2,1 dias | 4x4 | nível 5 |
+| Casa do subúrbio | TV Terrace (Suburban House tem o nome, mas é barata e de 18 h) | 10.500 | 190-350 | 11 / 5 min | 4x4 | missão |
+| Edifício de bairro | Apartment Complex | 4.500 | 90-170 | 210 / 1 dia | 4x4 | nível 15 |
+| Casa de veraneio (antes Casa de praia) | Sem par definido (a Coastal House passou para a nova Casa de praia) | — | — | — | — | — |
+| Casa Brooklyn | Terraced Brownstone / Brownstone 3 | 2.500 | 70-130 | 150 / 8 h | 3x3 | nível 10 |
+| Casa Manhattan (antes "prédio de sacadas") | Coastal Rowhouse (fileira de prédios de tijolo com escadinhas; Apartment Complex também lembra) | 120 zCoins | 100-200 | 173 / 30 min | 3x3 | zLevel 60 |
+| A definir (torre com piscina) | Midtown Apartments (torre com sacadas e piscina no topo; apontado pelo Thiago) | 1.100.000 | 800-1.280 | 84 / 2 h | 4x4 | nível 53 |
+| Casa de palafita | Sem par claro; parecido: Breezy Cabin (casa de férias) | 20.000 | 130-250 | 303 / 3,1 dias | 3x3 | nível 37 |
+| Casa de praia (nova) | Coastal House (madeira e deque; a Eco House tem telhado verde) | 35.000 | 210-420 | 600 / 2,1 dias | 4x4 | — |
+| Condomínio à beira-mar | Beachfront Condo | 50.000 | 240-480 | 325 / 18 h | 3x3 | — |
+| Hotel | Hotel Suites | 12.500 | 130-250 | 231 / 2,1 dias | 3x6 | nível 35 |
+| Torre dos Jardins | Stepped Skyscraper | 200 zCoins | 220-460 | 57 / 1 h | 5x5 | zLevel 70 |
+| Residencial Mirante | Skyrise Heights | 160 zCoins | 140-280 | 253 / 2 dias | 4x4 | zLevel 60 |
+| Edifício Centro | Downtown Flat | 140 zCoins | 120-240 | 260 / 4 h | 3x3 | zLevel 60 |
+| Torre Vela | Penthouse Tower | 130.000 | 200-400 | 230 / 1 dia | 3x3 | bônus diário |
+
 ## Negócios
 
 Pedem uma quantidade de produtos para abrir; quando os clientes compram tudo, ficam prontos para coletar.
@@ -85,6 +113,29 @@ Cada negócio exige uma **população mínima** para ser comprado. A relação t
 | Lavanderia | 5.000 | 115 | 515 | 1.000 | ? |
 
 Negócios podiam subir de nível depois de muitas coletas (ex.: 200 coletas), pedindo mais produtos e pagando mais.
+
+### Nossos negócios x Businesses do CityVille (comparação de 2026-12-07)
+
+Fonte: https://cityville.fandom.com/wiki/Businesses. Números do CityVille: custo / moedas na coleta / produtos / requisito.
+
+| Nosso negócio | Par no CityVille | Números do CityVille |
+|---|---|---|
+| Cafeteria | Coffee Shop | 600 / 320 / 100 / 50 de população |
+| Lanchonete | Burger Joint | 1.000 / 240 / 75 / 150 de população |
+| Hortifrúti | Produce Paradise | 12.500 / 1.413 / 253 / nível 40 (5x5) |
+| Padaria | Bakery | 200 / 40 / 10 / 10 de população |
+| Loja de esportes | Sporting Store | não comprável / 555 / 100 / meta "Sporting News!" |
+| Sorveteria | Ice Cream Parlor | 2.200 / 308 / 70 / meta "Fourth Of July Fever!" |
+| Loja de chocolate a granel | Chocolate Kiosk (e Swiss Chocolate Shop, de evento) | não comprável / 610 / 130 (2x2) |
+| Loja de sapatos | Shoe Store | 3.500 / 572 / 130 / 700 de população |
+| Pet shop | Song Bird Pet Shop | 150.000 / 1.719 / 320 / nível 50 |
+| Restaurante de sushi | Sushi Bar | 12.500 / 605 / 110 / 2.300 de população |
+| Bar de sucos | Juice Bar | 8.000 / 675 / 150 |
+| Bar de coquetel | Tonga Room | 35 de Grana / 999 / 165 |
+| Salão de sinuca | Pool Hall | 2.200 / 420 / 100 / 450 de população (4x4) |
+| Joalheria | Jewelry Store | 500.000 / 830 / 155 / nível 60 |
+| Loja de chinelos | sem par direto (Swimwear Shop é o mais perto) | 30 de Grana / 530 / 100 (4x4) |
+| Cinema | Cinema | 100.000 / 749 / 140 / meta "Cinema Investment" (4x4) |
 
 ## Decorações
 
@@ -172,3 +223,11 @@ descarregar gasta 1 Energia. Os cultivos na água eram liberados com o píer no 
 | Hospital | 40.000 | +1.300 | 8x4 | 45 |
 
 Custo típico: **~20 a 40 moedas por +1 de limite** nos primeiros níveis.
+
+## Decorações: regra de bônus (consulta de 2026-12-07)
+
+Fonte: https://cityville.fandom.com/wiki/Decorations.
+- Bônus vale para casas e negócios num raio de **3 quadrados** da decoração.
+- Decoração comprada com moedas: bônus = área (ex.: 3x1 = 3%, 4x4 = 16%). Com dinheiro do jogo: geralmente o dobro da área.
+- Ruas e calçadas não dão bônus. Rua 3x3 custava 10; calçada 1x1, 20.
+- A comparação item a item com as nossas decorações está em [construcoes.md](construcoes.md#decorações).

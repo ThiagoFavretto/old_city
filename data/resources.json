@@ -1,5 +1,5 @@
 {
-	"_nota": "Valores PROVISÓRIOS só para o HUD ter o que mostrar. Balanceamento EM ABERTO (docs/design/recursos.md).",
+	"_nota": "Valores PROVISÓRIOS só para o HUD ter o que mostrar. Balanceamento EM ABERTO (docs/design/recursos.md). O jogador começa no nível 0; xp_to_next_level[n] = XP para sair do nível n (o do nível 0 é o tutorial).",
 	"start": {
 		"gold": 1500,
 		"cash": 5,
@@ -8,9 +8,10 @@
 		"products": 0,
 		"products_max": 100,
 		"xp": 0,
-		"level": 1
+		"level": 0
 	},
 	"xp_to_next_level": [
+		5,
 		10,
 		25,
 		50,

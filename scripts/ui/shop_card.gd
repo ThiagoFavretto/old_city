@@ -5,6 +5,7 @@ extends Button
 
 const CARD_SIZE := Vector2(104, 84)
 const ART_HEIGHT := 58.0
+const SOON_TEXT := "Em breve"  # Bloqueio de item que ainda não tem números definidos.
 
 var item: Dictionary = {}
 var locked_text := ""
@@ -37,17 +38,28 @@ func _draw() -> void:
 	if locked_text != "":
 		var veil := Rect2(art.position + Vector2(8, 4), Vector2(art.size.x - 16, 30))
 		HudStyle.box(Color(0.15, 0.18, 0.24, 0.85), 6).draw(get_canvas_item(), veil)
-		_centered(font, "Necessário", 11, veil.position.y + 12, Color.WHITE)
-		_centered(font, locked_text, 12, veil.position.y + 26, HudStyle.YELLOW)
+		if locked_text == SOON_TEXT:
+			_centered(font, locked_text, 13, veil.position.y + 20, HudStyle.YELLOW)
+		else:
+			_centered(font, "Necessário", 11, veil.position.y + 12, Color.WHITE)
+			_centered(font, locked_text, 12, veil.position.y + 26, HudStyle.YELLOW)
 
+	# Preço em Grana (campo cash) usa pílula cinza-escura e uma nota verde; em Ouro, pílula verde e moeda.
+	var in_cash := item.has("cash")
 	var pill := Rect2(4, ART_HEIGHT + 3, size.x - 8, 22)
-	var col := Color("9e9e9e") if locked_text != "" else Color("43a047")
+	var col := Color("9e9e9e") if locked_text != "" else (Color("607d8b") if in_cash else Color("43a047"))
 	HudStyle.box(col, 12, 2, Color.WHITE).draw(get_canvas_item(), pill)
-	var coin := pill.position + Vector2(14, 11)
-	draw_circle(coin, 8.0, Color("7a4b00"))
-	draw_circle(coin, 6.5, Color("ffc107"))
+	var icon := pill.position + Vector2(14, 11)
+	if in_cash:
+		draw_rect(Rect2(icon - Vector2(9, 5), Vector2(18, 10)), Color("1b5e20"))
+		draw_rect(Rect2(icon - Vector2(8, 4), Vector2(16, 8)), Color("66bb6a"))
+		draw_circle(icon, 2.5, Color("1b5e20"))
+	else:
+		draw_circle(icon, 8.0, Color("7a4b00"))
+		draw_circle(icon, 6.5, Color("ffc107"))
 	# Sem preço no data/shop.json = ainda não definido.
-	var price := ResourceBar.format_number(int(item["price"])) if item.has("price") else "—"
+	var value: Variant = item.get("cash", item.get("price", null))
+	var price := ResourceBar.format_number(int(value)) if value != null else "—"
 	var w := font.get_string_size(price, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 	var pos := Vector2(pill.position.x + 24 + (pill.size.x - 24 - w) * 0.5, pill.position.y + 17)
 	draw_string_outline(font, pos, price, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 4, HudStyle.OUTLINE)

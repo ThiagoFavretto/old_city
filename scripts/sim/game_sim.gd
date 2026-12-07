@@ -103,8 +103,9 @@ func resources() -> Dictionary:
 
 
 ## XP que falta acumular no nível atual para subir (0 = nível máximo da tabela).
+## O jogo começa no nível 0, então a posição na tabela é o próprio nível.
 func xp_needed() -> int:
-	var i: int = int(resources().get("level", 1)) - 1
+	var i: int = int(resources().get("level", 0))
 	return _xp_to_next_level[i] if i >= 0 and i < _xp_to_next_level.size() else 0
 
 

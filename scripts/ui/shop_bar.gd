@@ -11,9 +11,10 @@ const SHOP_DATA := "res://data/shop.json"
 ## Quanto os ícones das abas sobem acima da barra.
 const TAB_RISE := 34.0
 const TAB_SIZE := Vector2(80, 66)
+const PAGE_BUTTON := Vector2(40, 44)
 
 var panel_height := 142.0
-var player_level := 1:
+var player_level := 0:
 	set(value):
 		player_level = value
 		_refresh_cards()
@@ -101,23 +102,39 @@ func _build() -> void:
 	add_child(close)
 	_controls["close"] = close
 
-	var row := HBoxContainer.new()
-	row.set_anchors_preset(Control.PRESET_FULL_RECT)
-	row.offset_left = 14
-	row.offset_right = -14
-	row.offset_top = TAB_RISE + 53
-	row.offset_bottom = -4
-	row.add_theme_constant_override("separation", 10)
-	add_child(row)
+	# As setas ficam presas às bordas da barra (fora de contêiner), para a da direita nunca ser empurrada para fora.
+	var top := TAB_RISE + 53
 	_prev = _page_button(IconButton.Glyph.PREV, -1)
-	row.add_child(_prev)
+	_prev.anchor_left = 0.0
+	_prev.anchor_right = 0.0
+	_prev.anchor_top = 0.0
+	_prev.anchor_bottom = 0.0
+	_prev.offset_left = 14
+	_prev.offset_right = 14 + PAGE_BUTTON.x
+	# Centrada na altura dos cartões.
+	_prev.offset_top = top + (ShopCard.CARD_SIZE.y - PAGE_BUTTON.y) * 0.5
+	_prev.offset_bottom = _prev.offset_top + PAGE_BUTTON.y
+	add_child(_prev)
+	_next = _page_button(IconButton.Glyph.NEXT, 1)
+	_next.anchor_left = 1.0
+	_next.anchor_right = 1.0
+	_next.anchor_top = 0.0
+	_next.anchor_bottom = 0.0
+	_next.offset_left = -14 - PAGE_BUTTON.x
+	_next.offset_right = -14
+	# Centrada na altura dos cartões.
+	_next.offset_top = top + (ShopCard.CARD_SIZE.y - PAGE_BUTTON.y) * 0.5
+	_next.offset_bottom = _next.offset_top + PAGE_BUTTON.y
+	add_child(_next)
 	_cards_box = HBoxContainer.new()
-	_cards_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_cards_box.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_cards_box.offset_left = 14 + PAGE_BUTTON.x + 10
+	_cards_box.offset_right = -14 - PAGE_BUTTON.x - 10
+	_cards_box.offset_top = top
+	_cards_box.offset_bottom = -4
 	_cards_box.add_theme_constant_override("separation", 12)
 	_cards_box.alignment = BoxContainer.ALIGNMENT_BEGIN
-	row.add_child(_cards_box)
-	_next = _page_button(IconButton.Glyph.NEXT, 1)
-	row.add_child(_next)
+	add_child(_cards_box)
 	_controls["page_prev"] = _prev
 	_controls["page_next"] = _next
 	resized.connect(_refresh_cards)
@@ -125,8 +142,7 @@ func _build() -> void:
 
 func _page_button(glyph: IconButton.Glyph, delta: int) -> IconButton:
 	var b := IconButton.new(glyph)
-	b.custom_minimum_size = Vector2(40, 44)
-	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	b.custom_minimum_size = PAGE_BUTTON
 	HudStyle.style_button(b, Color("90a4ae"), Color("b0bec5"), Color("78909c"), 10)
 	b.pressed.connect(func() -> void:
 		_page += delta
@@ -150,7 +166,8 @@ func current_tab() -> int:
 
 
 func _cards_per_page() -> int:
-	var width := size.x - 28 - 2 * 40 - 20
+	# Largura entre as duas setas.
+	var width := size.x - 28 - 2 * PAGE_BUTTON.x - 20
 	return maxi(1, int((width + 12) / (ShopCard.CARD_SIZE.x + 12)))
 
 
@@ -158,6 +175,8 @@ func _refresh_cards() -> void:
 	if _cards_box == null or _tabs_data.is_empty():
 		return
 	for child in _cards_box.get_children():
+		# Tira da caixa na hora: com só queue_free os cartões velhos ainda ocupam espaço e empurram a seta da direita para fora.
+		_cards_box.remove_child(child)
 		child.queue_free()
 	for key: String in _controls.keys():
 		if key.begins_with("card_"):
@@ -185,7 +204,8 @@ func _refresh_cards() -> void:
 		var item: Dictionary = items[i]
 		var card := ShopCard.new()
 		var level := int(item.get("level", 1))
-		card.setup(item, "" if player_level >= level else "Nível %d" % level)
+		var lock: String = str(item.get("lock", "")) if player_level >= level else "Nível %d" % level
+		card.setup(item, lock)
 		card.pressed.connect(_on_card_pressed.bind(card))
 		_cards_box.add_child(card)
 		_controls["card_%s" % item.get("id", i)] = card

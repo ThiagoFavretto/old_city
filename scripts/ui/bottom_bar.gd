@@ -376,7 +376,7 @@ func open_shop() -> void:
 	if _shop_open:
 		return
 	_shop_open = true
-	_shop.player_level = int(sim.resources().get("level", 1)) if sim else 1
+	_shop.player_level = int(sim.resources().get("level", 0)) if sim else 0
 	_slide_bars(_panel, _shop)
 
 
@@ -431,7 +431,9 @@ func _build_shop() -> void:
 
 
 func _on_shop_item(item: Dictionary) -> void:
-	if item.has("locked"):
+	if item.get("locked", "") == ShopCard.SOON_TEXT:
+		_toast_soon("%s: chega em breve." % item.get("name", ""))
+	elif item.has("locked"):
 		_toast_soon("%s: necessário %s." % [item.get("name", ""), String(item["locked"]).to_lower()])
 	elif item.get("paint", false):
 		close_shop()

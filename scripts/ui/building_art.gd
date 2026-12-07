@@ -17,9 +17,69 @@ static func draw(ci: CanvasItem, kind: String) -> void:
 		"buoy": _buoy(ci)
 		"road": _road(ci)
 		"barricade": _barricade(ci)
+		"sidewalk": _sidewalk(ci)
+		"trail": _trail(ci)
+		"candy_stall": _candy_stall(ci)
+		"cherry_park": _cherry_park(ci)
+		"chicken_topiary": _chicken_topiary(ci)
+		"rabbit_topiary": _rabbit_topiary(ci)
+		"white_fence": _white_fence(ci)
+		"hedge": _hedge(ci)
+		"plant_pot": _plant_pot(ci)
+		"flower_pot": _flower_pot(ci)
+		"sun_lounger": _sun_lounger(ci)
+		"flagpole": _flagpole(ci)
+		"beach_umbrella": _beach_umbrella(ci)
+		"bench": _bench(ci)
+		"phone_booth": _phone_booth(ci)
+		"tree": _tree(ci)
+		"well": _well(ci)
+		"wood_gate": _wood_gate(ci)
+		"bus_stop": _bus_stop(ci)
+		"rock": _rock(ci)
+		"coconut_cart": _coconut_cart(ci)
+		"square_fountain": _square_fountain(ci)
+		"rocks_palms": _rocks_palms(ci)
+		"fountain_lake": _fountain_lake(ci)
+		"tree_plaza": _tree_plaza(ci)
 		"barn": _barn(ci)
 		"mayor_house": _mayor_house(ci)
 		"cafe": _cafe(ci)
+		"snack_bar": _snack_bar(ci)
+		"greengrocer": _greengrocer(ci)
+		"bakery": _bakery(ci)
+		"sports_store": _sports_store(ci)
+		"ice_cream_shop": _ice_cream_shop(ci)
+		"chocolate_shop": _chocolate_shop(ci)
+		"shoe_store": _shoe_store(ci)
+		"pet_shop": _pet_shop(ci)
+		"sushi_bar": _sushi_bar(ci)
+		"juice_bar": _juice_bar(ci)
+		"cocktail_bar": _cocktail_bar(ci)
+		"pool_hall": _pool_hall(ci)
+		"jewelry_store": _jewelry_store(ci)
+		"flip_flop_store": _flip_flop_store(ci)
+		"cinema": _cinema(ci)
+		"family_house": _family_house(ci)
+		"contemporary_house": _contemporary_house(ci)
+		"townhouse": _townhouse(ci)
+		"country_house": _country_house(ci)
+		"simple_building": _simple_building(ci)
+		"suburb_house": _suburb_house(ci)
+		"neighborhood_building": _neighborhood_building(ci)
+		"summer_house": _summer_house(ci)
+		"brooklyn_house": _brooklyn_house(ci)
+		"balcony_building": _balcony_building(ci)
+		"pool_tower": _pool_tower(ci)
+		"stilt_house": _stilt_house(ci)
+		"beach_house": _beach_house(ci)
+		"beachfront_condo": _beachfront_condo(ci)
+		"love_hotel": _love_hotel(ci)
+		"hotel": _hotel(ci)
+		"garden_tower": _garden_tower(ci)
+		"lookout_residential": _lookout_residential(ci)
+		"downtown_building": _downtown_building(ci)
+		"sail_tower": _sail_tower(ci)
 		_: _unknown(ci)
 
 
@@ -74,6 +134,262 @@ static func _mayor_house(ci: CanvasItem) -> void:
 		ci.draw_rect(Rect2(x, 7, 3, 10), Color.WHITE)
 		ci.draw_rect(Rect2(x, 7, 3, 10), Color("9e9e9e"), false, 1.0)
 	ci.draw_rect(Rect2(-12, 16, 18, 2), Color("bdbdbd"))
+
+
+static func _family_house(ci: CanvasItem) -> void:
+	# Casa maior que a simples: telhado azul com água-furtada, varanda e cerquinha branca.
+	_outline(ci, PackedVector2Array([Vector2(-18, -4), Vector2(14, -4), Vector2(14, 15), Vector2(-18, 15)]), Color("fffde7"))
+	_outline(ci, PackedVector2Array([Vector2(-21, -2), Vector2(-9, -18), Vector2(5, -18), Vector2(17, -2)]), Color("1e88e5"))
+	_outline(ci, PackedVector2Array([Vector2(-6, -9), Vector2(-2, -15), Vector2(2, -9)]), Color("90caf9"))
+	ci.draw_rect(Rect2(-4, -9, 4, 4), Color("81d4fa"))
+	ci.draw_rect(Rect2(-15, 2, 7, 6), Color("81d4fa"))
+	ci.draw_rect(Rect2(5, 2, 7, 6), Color("81d4fa"))
+	ci.draw_rect(Rect2(-5, 5, 7, 10), Color("6d4c41"))
+	ci.draw_rect(Rect2(-8, 3, 13, 2), Color("1565c0"))
+	for x in [-20.0, -15.0, 14.0, 19.0]:
+		ci.draw_rect(Rect2(x, 10, 2, 7), Color.WHITE)
+	ci.draw_line(Vector2(-21, 12), Vector2(-13, 12), Color.WHITE, 1.5)
+	ci.draw_line(Vector2(13, 12), Vector2(22, 12), Color.WHITE, 1.5)
+	ci.draw_circle(Vector2(20, 4), 4.0, Color("43a047"))
+
+
+static func _contemporary_house(ci: CanvasItem) -> void:
+	# Casa moderna: dois volumes retos, telhado plano, vidraças grandes e um deck de madeira.
+	_outline(ci, PackedVector2Array([Vector2(-18, -6), Vector2(4, -6), Vector2(4, 15), Vector2(-18, 15)]), Color("eceff1"))
+	_outline(ci, PackedVector2Array([Vector2(4, -16), Vector2(18, -16), Vector2(18, 15), Vector2(4, 15)]), Color("455a64"))
+	ci.draw_rect(Rect2(-20, -9, 26, 3), Color("263238"))
+	ci.draw_rect(Rect2(2, -19, 18, 3), Color("263238"))
+	ci.draw_rect(Rect2(-15, -1, 15, 9), Color("4fc3f7"))
+	ci.draw_line(Vector2(-7.5, -1), Vector2(-7.5, 8), Color("eceff1"), 1.0)
+	ci.draw_rect(Rect2(7, -11, 8, 12), Color("81d4fa"))
+	ci.draw_rect(Rect2(8, 5, 6, 10), Color("8d6e63"))
+	ci.draw_rect(Rect2(-18, 13, 22, 3), Color("a1887f"))
+	ci.draw_circle(Vector2(-21, 10), 3.5, Color("43a047"))
+
+
+static func _townhouse(ci: CanvasItem) -> void:
+	# Sobrado: casa de dois andares, telhado verde, sacada no andar de cima.
+	_outline(ci, PackedVector2Array([Vector2(-14, -12), Vector2(14, -12), Vector2(14, 16), Vector2(-14, 16)]), Color("ffe0b2"))
+	_outline(ci, PackedVector2Array([Vector2(-18, -10), Vector2(0, -24), Vector2(18, -10)]), Color("2e7d32"))
+	ci.draw_line(Vector2(-14, 2), Vector2(14, 2), Color("8d6e63"), 1.5)
+	ci.draw_rect(Rect2(-10, -8, 6, 7), Color("81d4fa"))
+	ci.draw_rect(Rect2(4, -8, 6, 7), Color("81d4fa"))
+	ci.draw_rect(Rect2(-12, -2, 24, 2), Color("5d4037"))
+	ci.draw_rect(Rect2(-10, 6, 6, 6), Color("81d4fa"))
+	ci.draw_rect(Rect2(2, 5, 7, 11), Color("6d4c41"))
+	ci.draw_circle(Vector2(-18, 12), 3.5, Color("43a047"))
+
+
+static func _country_house(ci: CanvasItem) -> void:
+	# Casa de chácara: casa de madeira larga e baixa, telhado de telha, varanda e árvore ao lado.
+	_outline(ci, PackedVector2Array([Vector2(-20, -2), Vector2(12, -2), Vector2(12, 15), Vector2(-20, 15)]), Color("bcaaa4"))
+	_outline(ci, PackedVector2Array([Vector2(-23, 0), Vector2(-14, -14), Vector2(6, -14), Vector2(15, 0)]), Color("d84315"))
+	for x in [-17.0, -11.0, -5.0, 1.0, 7.0]:
+		ci.draw_line(Vector2(x, -2), Vector2(x, 15), Color("8d6e63"), 1.0)
+	ci.draw_rect(Rect2(-16, 3, 7, 6), Color("81d4fa"))
+	ci.draw_rect(Rect2(1, 3, 7, 6), Color("81d4fa"))
+	ci.draw_rect(Rect2(-7, 5, 7, 10), Color("5d4037"))
+	ci.draw_rect(Rect2(-22, 13, 36, 3), Color("8d6e63"))
+	ci.draw_rect(Rect2(17, 2, 3, 13), Color("6d4c41"))
+	ci.draw_circle(Vector2(18.5, -1), 7.0, Color("388e3c"))
+
+
+static func _simple_building(ci: CanvasItem) -> void:
+	# Edifício simples: prédio baixo de apartamentos, quatro andares de janelas e caixa d água no topo.
+	_outline(ci, PackedVector2Array([Vector2(-14, -26), Vector2(14, -26), Vector2(14, 16), Vector2(-14, 16)]), Color("ffccbc"))
+	ci.draw_rect(Rect2(-16, -29, 32, 3), Color("6d4c41"))
+	ci.draw_rect(Rect2(4, -35, 7, 6), Color("90a4ae"))
+	for row in 4:
+		for col in 3:
+			ci.draw_rect(Rect2(-11 + col * 8, -22 + row * 8, 5, 5), Color("81d4fa"))
+	ci.draw_rect(Rect2(-4, 9, 8, 7), Color("5d4037"))
+	ci.draw_rect(Rect2(-6, 7, 12, 2), Color("8d6e63"))
+
+
+static func _suburb_house(ci: CanvasItem) -> void:
+	# Casa do subúrbio: casa amarela com garagem ao lado, telhado cinza e caixa de correio.
+	_outline(ci, PackedVector2Array([Vector2(-18, -2), Vector2(4, -2), Vector2(4, 15), Vector2(-18, 15)]), Color("fff176"))
+	_outline(ci, PackedVector2Array([Vector2(-21, 0), Vector2(-7, -16), Vector2(7, 0)]), Color("607d8b"))
+	_outline(ci, PackedVector2Array([Vector2(4, 2), Vector2(18, 2), Vector2(18, 15), Vector2(4, 15)]), Color("fff9c4"))
+	ci.draw_rect(Rect2(3, -1, 16, 3), Color("607d8b"))
+	ci.draw_rect(Rect2(6, 6, 10, 9), Color("cfd8dc"))
+	for y in [8.0, 10.5, 13.0]:
+		ci.draw_line(Vector2(6, y), Vector2(16, y), Color("90a4ae"), 1.0)
+	ci.draw_rect(Rect2(-15, 3, 6, 6), Color("81d4fa"))
+	ci.draw_rect(Rect2(-6, 5, 7, 10), Color("6d4c41"))
+	ci.draw_line(Vector2(22, 8), Vector2(22, 15), Color("5d4037"), 1.5)
+	ci.draw_rect(Rect2(20, 5, 5, 4), Color("e53935"))
+
+
+static func _neighborhood_building(ci: CanvasItem) -> void:
+	# Edifício de bairro: prédio largo de tijolo, cinco andares, varandinhas e toldo na entrada.
+	_outline(ci, PackedVector2Array([Vector2(-18, -30), Vector2(18, -30), Vector2(18, 16), Vector2(-18, 16)]), Color("bf6f4a"))
+	ci.draw_rect(Rect2(-20, -33, 40, 3), Color("4e342e"))
+	for row in 5:
+		for col in 4:
+			ci.draw_rect(Rect2(-15 + col * 8, -27 + row * 7, 5, 4), Color("b3e5fc"))
+		ci.draw_line(Vector2(-16, -22 + row * 7), Vector2(16, -22 + row * 7), Color("efebe9"), 1.0)
+	ci.draw_rect(Rect2(-4, 9, 8, 7), Color("3e2723"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-7, 6), Vector2(7, 6), Vector2(8, 9), Vector2(-8, 9)]), Color("1565c0"))
+
+
+static func _summer_house(ci: CanvasItem) -> void:
+	# Casa de veraneio: casa baixa e larga, terraço com guarda-sol e piscina na frente.
+	_outline(ci, PackedVector2Array([Vector2(-20, -8), Vector2(16, -8), Vector2(16, 8), Vector2(-20, 8)]), Color("ffb74d"))
+	ci.draw_rect(Rect2(-22, -11, 40, 3), Color("fafafa"))
+	ci.draw_rect(Rect2(-16, -4, 26, 6), Color("4fc3f7"))
+	ci.draw_rect(Rect2(10, 0, 5, 8), Color("6d4c41"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-8, -18), Vector2(-2, -23), Vector2(4, -18)]), Color("fff8e1"))
+	ci.draw_line(Vector2(-2, -18), Vector2(-2, -11), Color("8d6e63"), 1.2)
+	_outline(ci, PackedVector2Array([Vector2(-18, 10), Vector2(4, 10), Vector2(4, 17), Vector2(-18, 17)]), Color("29b6f6"), Color("e0e0e0"))
+	ci.draw_circle(Vector2(12, 13), 3.0, Color("43a047"))
+
+
+static func _brooklyn_house(ci: CanvasItem) -> void:
+	# Casa Brooklyn: prédio estreito de tijolo, janelas com peitoril branco e escada de incêndio.
+	_outline(ci, PackedVector2Array([Vector2(-12, -30), Vector2(12, -30), Vector2(12, 16), Vector2(-12, 16)]), Color("a1574a"))
+	ci.draw_rect(Rect2(-14, -33, 28, 3), Color("5d4037"))
+	for row in 5:
+		for col in 3:
+			ci.draw_rect(Rect2(-9 + col * 7, -26 + row * 8, 4, 5), Color("263238"))
+			ci.draw_rect(Rect2(-10 + col * 7, -21 + row * 8, 6, 1), Color.WHITE)
+	ci.draw_line(Vector2(13, -24), Vector2(13, 8), Color("37474f"), 1.5)
+	ci.draw_rect(Rect2(-4, 9, 8, 7), Color("3e2723"))
+
+
+static func _balcony_building(ci: CanvasItem) -> void:
+	# Prédio de sacadas (nome a definir): tijolo escuro, três andares, sacadas com grade.
+	_outline(ci, PackedVector2Array([Vector2(-16, -24), Vector2(16, -24), Vector2(16, 16), Vector2(-16, 16)]), Color("8d4b3c"))
+	ci.draw_rect(Rect2(-18, -27, 36, 3), Color("bdbdbd"))
+	for row in 3:
+		var y := -20 + row * 12
+		ci.draw_rect(Rect2(-12, y, 5, 7), Color("263238"))
+		ci.draw_rect(Rect2(7, y, 5, 7), Color("263238"))
+		ci.draw_rect(Rect2(-4, y, 8, 7), Color("37474f"))
+		ci.draw_line(Vector2(-6, y + 8), Vector2(6, y + 8), Color("eceff1"), 1.5)
+	ci.draw_rect(Rect2(-3, 9, 6, 7), Color("3e2723"))
+
+
+static func _pool_tower(ci: CanvasItem) -> void:
+	# Torre com piscina (nome a definir): prédio alto e fino com piscina e telhado no topo.
+	_outline(ci, PackedVector2Array([Vector2(-11, -34), Vector2(11, -34), Vector2(11, 16), Vector2(-11, 16)]), Color("ffcc80"))
+	_outline(ci, PackedVector2Array([Vector2(-15, -40), Vector2(15, -40), Vector2(15, -34), Vector2(-15, -34)]), Color("8d6e63"))
+	ci.draw_rect(Rect2(-12, -46, 13, 6), Color("4fc3f7"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(2, -40), Vector2(8, -48), Vector2(15, -40)]), Color("6d4c41"))
+	for row in 5:
+		ci.draw_rect(Rect2(-8, -29 + row * 8, 16, 4), Color("b3e5fc"))
+		ci.draw_line(Vector2(-12, -24 + row * 8), Vector2(12, -24 + row * 8), Color("e65100"), 1.2)
+	ci.draw_rect(Rect2(-3, 10, 6, 6), Color("5d4037"))
+
+
+static func _stilt_house(ci: CanvasItem) -> void:
+	# Casa de palafita: cabana de madeira sobre estacas, com deque e escadinha.
+	for x in [-14.0, -4.0, 6.0, 14.0]:
+		ci.draw_rect(Rect2(x, 4, 2, 12), Color("5d4037"))
+	ci.draw_rect(Rect2(-18, 2, 36, 3), Color("a1887f"))
+	_outline(ci, PackedVector2Array([Vector2(-13, -10), Vector2(9, -10), Vector2(9, 2), Vector2(-13, 2)]), Color("bc8f5f"))
+	_outline(ci, PackedVector2Array([Vector2(-17, -8), Vector2(-2, -21), Vector2(13, -8)]), Color("8d6e63"))
+	ci.draw_rect(Rect2(-9, -6, 6, 5), Color("81d4fa"))
+	ci.draw_rect(Rect2(1, -7, 5, 9), Color("4e342e"))
+	for i in 3:
+		ci.draw_line(Vector2(14 + i * 2, 5 + i * 4), Vector2(18 + i * 2, 5 + i * 4), Color("8d6e63"), 1.5)
+
+
+static func _beach_house(ci: CanvasItem) -> void:
+	# Casa de praia: dois andares de madeira e vidro, terraço com plantas e deque com espreguiçadeiras.
+	_outline(ci, PackedVector2Array([Vector2(-16, -6), Vector2(12, -6), Vector2(12, 12), Vector2(-16, 12)]), Color("a1887f"))
+	_outline(ci, PackedVector2Array([Vector2(-10, -22), Vector2(10, -22), Vector2(10, -6), Vector2(-10, -6)]), Color("90caf9"))
+	ci.draw_rect(Rect2(-12, -25, 24, 3), Color("6d4c41"))
+	ci.draw_rect(Rect2(-18, -8, 32, 2), Color("eceff1"))
+	ci.draw_rect(Rect2(-13, -2, 10, 10), Color("b3e5fc"))
+	ci.draw_rect(Rect2(1, 0, 6, 12), Color("5d4037"))
+	ci.draw_circle(Vector2(6, -11), 2.5, Color("43a047"))
+	ci.draw_circle(Vector2(9, -11), 2.5, Color("43a047"))
+	ci.draw_rect(Rect2(-20, 12, 36, 4), Color("bcaaa4"))
+	ci.draw_line(Vector2(-14, 11), Vector2(-6, 11), Color("fff8e1"), 2.0)
+
+
+static func _beachfront_condo(ci: CanvasItem) -> void:
+	# Condomínio à beira-mar: torre branca de cantos curvos, faixas de vidro, coqueiro no topo.
+	_outline(ci, PackedVector2Array([Vector2(-14, -40), Vector2(8, -40), Vector2(14, -34), Vector2(14, 16), Vector2(-14, 16)]), Color("fafafa"))
+	for row in 7:
+		ci.draw_rect(Rect2(-11, -35 + row * 7, 22, 4), Color("4fc3f7"))
+	ci.draw_line(Vector2(-4, -40), Vector2(-4, -48), Color("6d4c41"), 1.5)
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-10, -47), Vector2(-4, -50), Vector2(2, -47), Vector2(-4, -46)]), Color("43a047"))
+	ci.draw_rect(Rect2(-6, 9, 12, 7), Color("455a64"))
+
+
+static func _love_hotel(ci: CanvasItem) -> void:
+	# Hotel L'Amour: sobrado de pedra clara, telhado azul de mansarda, toldo vermelho e coração na fachada.
+	_outline(ci, PackedVector2Array([Vector2(-20, -10), Vector2(20, -10), Vector2(20, 16), Vector2(-20, 16)]), Color("eceff1"))
+	_outline(ci, PackedVector2Array([Vector2(-22, -10), Vector2(-16, -22), Vector2(16, -22), Vector2(22, -10)]), Color("1e5aa8"))
+	for x in [-14.0, -2.0, 10.0]:
+		ci.draw_rect(Rect2(x, -19, 5, 6), Color("90caf9"))
+		ci.draw_rect(Rect2(x, -4, 5, 6), Color("455a64"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-7, 6), Vector2(7, 6), Vector2(9, 10), Vector2(-9, 10)]), Color("c62828"))
+	ci.draw_rect(Rect2(-3, 10, 6, 6), Color("4e342e"))
+	ci.draw_circle(Vector2(-1.5, -27), 2.5, Color("e91e63"))
+	ci.draw_circle(Vector2(1.5, -27), 2.5, Color("e91e63"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-4, -26), Vector2(4, -26), Vector2(0, -21.5)]), Color("e91e63"))
+
+
+static func _hotel(ci: CanvasItem) -> void:
+	# Hotel: duas alas de tijolo com telhado vermelho e um bloco no meio com a entrada.
+	for x in [-22.0, 8.0]:
+		_outline(ci, PackedVector2Array([Vector2(x, -14), Vector2(x + 14, -14), Vector2(x + 14, 16), Vector2(x, 16)]), Color("ffab91"))
+		_outline(ci, PackedVector2Array([Vector2(x - 2, -14), Vector2(x + 7, -22), Vector2(x + 16, -14)]), Color("c62828"))
+		for row in 3:
+			ci.draw_rect(Rect2(x + 3, -10 + row * 8, 3, 4), Color("81d4fa"))
+			ci.draw_rect(Rect2(x + 8, -10 + row * 8, 3, 4), Color("81d4fa"))
+	_outline(ci, PackedVector2Array([Vector2(-8, -6), Vector2(8, -6), Vector2(8, 16), Vector2(-8, 16)]), Color("fff3e0"))
+	_outline(ci, PackedVector2Array([Vector2(-10, -6), Vector2(0, -13), Vector2(10, -6)]), Color("c62828"))
+	ci.draw_rect(Rect2(-3, 8, 6, 8), Color("5d4037"))
+	ci.draw_rect(Rect2(-6, 5, 12, 2), Color("1565c0"))
+
+
+static func _garden_tower(ci: CanvasItem) -> void:
+	# Torre dos Jardins: arranha-céu em degraus de vidro, com jardins em cada recuo e antena no alto.
+	_outline(ci, PackedVector2Array([Vector2(-18, -6), Vector2(18, -6), Vector2(18, 16), Vector2(-18, 16)]), Color("90a4ae"))
+	_outline(ci, PackedVector2Array([Vector2(-12, -26), Vector2(12, -26), Vector2(12, -6), Vector2(-12, -6)]), Color("81d4fa"))
+	_outline(ci, PackedVector2Array([Vector2(-7, -44), Vector2(7, -44), Vector2(7, -26), Vector2(-7, -26)]), Color("4fc3f7"))
+	ci.draw_line(Vector2(0, -44), Vector2(0, -54), Color("607d8b"), 1.5)
+	for p in [Vector2(-15, -7), Vector2(-9, -7), Vector2(9, -7), Vector2(15, -7), Vector2(-9, -27), Vector2(9, -27)]:
+		ci.draw_circle(p, 3.0, Color("43a047"))
+	for row in 2:
+		ci.draw_rect(Rect2(-15, -2 + row * 8, 30, 4), Color("b3e5fc"))
+	ci.draw_rect(Rect2(-3, 10, 6, 6), Color("37474f"))
+
+
+static func _lookout_residential(ci: CanvasItem) -> void:
+	# Residencial Mirante: prédio alto de concreto e laranja, sacadas em toda a fachada e mirante no topo.
+	_outline(ci, PackedVector2Array([Vector2(-12, -40), Vector2(12, -40), Vector2(12, 16), Vector2(-12, 16)]), Color("ffcc80"))
+	for row in 7:
+		ci.draw_rect(Rect2(-9, -36 + row * 7, 18, 4), Color("b3e5fc"))
+		ci.draw_line(Vector2(-13, -32 + row * 7), Vector2(13, -32 + row * 7), Color("fafafa"), 1.2)
+	_outline(ci, PackedVector2Array([Vector2(-8, -46), Vector2(8, -46), Vector2(8, -40), Vector2(-8, -40)]), Color("e64a19"))
+	ci.draw_rect(Rect2(-3, 11, 6, 5), Color("4e342e"))
+
+
+static func _downtown_building(ci: CanvasItem) -> void:
+	# Edifício Centro: prédio clássico amarelo-creme com coroamento em degraus e torrinha no topo.
+	_outline(ci, PackedVector2Array([Vector2(-12, -32), Vector2(12, -32), Vector2(12, 16), Vector2(-12, 16)]), Color("fff59d"))
+	_outline(ci, PackedVector2Array([Vector2(-8, -40), Vector2(8, -40), Vector2(8, -32), Vector2(-8, -32)]), Color("fff176"))
+	ci.draw_line(Vector2(0, -40), Vector2(0, -48), Color("8d6e63"), 1.5)
+	for row in 6:
+		for col in 3:
+			ci.draw_rect(Rect2(-9 + col * 7, -28 + row * 6, 4, 4), Color("5c6bc0"))
+	ci.draw_rect(Rect2(-4, 9, 8, 7), Color("5d4037"))
+
+
+static func _sail_tower(ci: CanvasItem) -> void:
+	# Torre Vela: torre de vidro em forma de vela, fina no topo, com fonte na entrada.
+	_outline(ci, PackedVector2Array([Vector2(-12, 14), Vector2(-6, -24), Vector2(0, -50), Vector2(6, -24), Vector2(12, 14)]), Color("4fc3f7"), Color("37474f"))
+	for i in 7:
+		var y := 8.0 - i * 7.0
+		var w := 11.0 - i * 1.3
+		ci.draw_line(Vector2(-w, y), Vector2(w, y), Color("e1f5fe"), 1.2)
+	ci.draw_line(Vector2(0, -50), Vector2(0, 14), Color("b0bec5"), 1.0)
+	ci.draw_circle(Vector2(0, 16), 4.0, Color("81d4fa"))
 
 
 static func _cafe(ci: CanvasItem) -> void:
@@ -188,3 +504,402 @@ static func _unknown(ci: CanvasItem) -> void:
 	_outline(ci, PackedVector2Array([Vector2(-14, -12), Vector2(14, -12), Vector2(14, 14), Vector2(-14, 14)]), Color("d7ccc8"))
 	ci.draw_line(Vector2(-14, -12), Vector2(14, 14), Color("a1887f"), 1.5)
 	ci.draw_line(Vector2(14, -12), Vector2(-14, 14), Color("a1887f"), 1.5)
+
+
+static func _storefront(ci: CanvasItem, wall: Color, roof: Color, awning_a: Color, awning_b: Color) -> void:
+	# Base comum das lojas: fachada, telhado reto, toldo listrado, vitrine e porta.
+	_outline(ci, PackedVector2Array([Vector2(-16, -8), Vector2(14, -8), Vector2(14, 15), Vector2(-16, 15)]), wall)
+	ci.draw_rect(Rect2(-17, -12, 32, 4), roof)
+	for i in 5:
+		var x := -17.0 + i * 6.4
+		var col := awning_a if i % 2 == 0 else awning_b
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(x, -8), Vector2(x + 6.4, -8), Vector2(x + 6.4, -1), Vector2(x + 3.2, 1), Vector2(x, -1)]), col)
+	ci.draw_rect(Rect2(-13, 2, 12, 9), Color("e1f5fe"))
+	ci.draw_rect(Rect2(-13, 2, 12, 9), Color("37474f"), false, 1.0)
+	ci.draw_rect(Rect2(4, 3, 7, 12), Color("4e342e"))
+
+
+static func _snack_bar(ci: CanvasItem) -> void:
+	# Lanchonete: fachada vermelha com toldo vermelho e branco e um hambúrguer gigante no telhado.
+	_storefront(ci, Color("ef5350"), Color("b71c1c"), Color("e53935"), Color("fafafa"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-8, -18), Vector2(-6, -24), Vector2(6, -24), Vector2(8, -18)]), Color("ffb74d"))
+	ci.draw_rect(Rect2(-9, -18, 18, 2), Color("66bb6a"))
+	ci.draw_rect(Rect2(-9, -16, 18, 2), Color("6d4c41"))
+	ci.draw_rect(Rect2(-8, -14, 16, 2), Color("ffb74d"))
+
+
+static func _greengrocer(ci: CanvasItem) -> void:
+	# Hortifrúti: toldo verde e amarelo e caixas de frutas na frente.
+	_storefront(ci, Color("fff3e0"), Color("33691e"), Color("43a047"), Color("fdd835"))
+	ci.draw_rect(Rect2(-18, 9, 16, 6), Color("8d6e63"))
+	for p in [Vector2(-15, 8), Vector2(-11, 8), Vector2(-7, 8), Vector2(-4, 8)]:
+		ci.draw_circle(p, 2.2, Color("e53935") if int(p.x) % 2 == 0 else Color("ffa000"))
+	ci.draw_circle(Vector2(0, -17), 5.0, Color("43a047"))
+	ci.draw_circle(Vector2(-1, -18), 3.0, Color("e53935"))
+
+
+static func _bakery(ci: CanvasItem) -> void:
+	# Padaria: fachada creme, toldo marrom e um pão na placa.
+	_storefront(ci, Color("ffe0b2"), Color("6d4c41"), Color("8d6e63"), Color("fff8e1"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-9, -16), Vector2(-5, -21), Vector2(5, -21), Vector2(9, -16), Vector2(5, -14), Vector2(-5, -14)]), Color("d7a35a"))
+	for x in [-4.0, 0.0, 4.0]:
+		ci.draw_line(Vector2(x - 1, -20), Vector2(x + 1, -15), Color("a1662f"), 1.2)
+
+
+static func _sports_store(ci: CanvasItem) -> void:
+	# Loja de esportes: vidro verde-água com uma bola de futebol no telhado.
+	_storefront(ci, Color("80cbc4"), Color("00695c"), Color("00897b"), Color("e0f2f1"))
+	ci.draw_circle(Vector2(4, -18), 6.0, Color("fafafa"))
+	ci.draw_arc(Vector2(4, -18), 6.0, 0, TAU, 16, Color("212121"), 1.2)
+	ci.draw_circle(Vector2(4, -18), 2.0, Color("212121"))
+	ci.draw_line(Vector2(-12, -12), Vector2(-12, -24), Color("eceff1"), 1.5)
+	ci.draw_line(Vector2(-12, -24), Vector2(-4, -24), Color("eceff1"), 1.5)
+
+
+static func _ice_cream_shop(ci: CanvasItem) -> void:
+	# Sorveteria: rosa e branco com uma casquinha gigante na frente.
+	_storefront(ci, Color("f8bbd0"), Color("ad1457"), Color("ec407a"), Color("fafafa"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-4, -16), Vector2(4, -16), Vector2(0, -6)]), Color("ffcc80"))
+	ci.draw_circle(Vector2(0, -19), 4.5, Color("f48fb1"))
+	ci.draw_circle(Vector2(0, -24), 3.0, Color("fff59d"))
+
+
+static func _chocolate_shop(ci: CanvasItem) -> void:
+	# Loja de chocolate a granel (Natal): marrom com toldo vermelho e branco e neve no telhado.
+	_storefront(ci, Color("795548"), Color("3e2723"), Color("c62828"), Color("fafafa"))
+	ci.draw_rect(Rect2(-17, -14, 32, 3), Color("fafafa"))
+	ci.draw_rect(Rect2(-6, -22, 12, 7), Color("4e342e"))
+	for x in [-4.0, 0.0, 4.0]:
+		ci.draw_line(Vector2(x, -22), Vector2(x, -15), Color("6d4c41"), 1.0)
+	ci.draw_circle(Vector2(-14, -16), 2.0, Color("43a047"))
+
+
+static func _shoe_store(ci: CanvasItem) -> void:
+	# Loja de sapatos: lilás com um sapato de salto na placa.
+	_storefront(ci, Color("e1bee7"), Color("4a148c"), Color("8e24aa"), Color("f3e5f5"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-8, -16), Vector2(-6, -22), Vector2(0, -19), Vector2(8, -17), Vector2(8, -15), Vector2(-8, -15)]), Color("d81b60"))
+	ci.draw_line(Vector2(-7, -15), Vector2(-7, -12), Color("d81b60"), 1.5)
+
+
+static func _pet_shop(ci: CanvasItem) -> void:
+	# Pet shop: rosa e lilás com ossos gigantes no telhado.
+	_storefront(ci, Color("f48fb1"), Color("6a1b9a"), Color("ba68c8"), Color("fce4ec"))
+	for y in [-17.0, -23.0]:
+		ci.draw_rect(Rect2(-6, y - 1.5, 12, 3), Color("eceff1"))
+		for x in [-7.0, 7.0]:
+			ci.draw_circle(Vector2(x, y - 1.5), 2.0, Color("eceff1"))
+			ci.draw_circle(Vector2(x, y + 1.5), 2.0, Color("eceff1"))
+
+
+static func _sushi_bar(ci: CanvasItem) -> void:
+	# Restaurante de sushi: telhado oriental vermelho com pontas curvas e lanternas.
+	_outline(ci, PackedVector2Array([Vector2(-14, -6), Vector2(12, -6), Vector2(12, 15), Vector2(-14, 15)]), Color("37474f"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-20, -8), Vector2(-14, -18), Vector2(12, -18), Vector2(18, -8), Vector2(12, -10), Vector2(-14, -10)]), Color("c62828"))
+	for i in 4:
+		ci.draw_line(Vector2(-12 + i * 7, -17), Vector2(-14 + i * 7, -10), Color("212121"), 1.0)
+	ci.draw_rect(Rect2(-11, 0, 10, 8), Color("ffecb3"))
+	ci.draw_rect(Rect2(3, 2, 6, 13), Color("212121"))
+	for x in [-16.0, 14.0]:
+		ci.draw_circle(Vector2(x, -4), 2.5, Color("ff7043"))
+
+
+static func _juice_bar(ci: CanvasItem) -> void:
+	# Bar de sucos: quiosque de madeira com telhado de palha e um copo gigante de suco.
+	_outline(ci, PackedVector2Array([Vector2(-14, -4), Vector2(12, -4), Vector2(12, 15), Vector2(-14, 15)]), Color("4fc3f7"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-18, -4), Vector2(-10, -14), Vector2(8, -14), Vector2(16, -4)]), Color("a1887f"))
+	ci.draw_rect(Rect2(-14, 4, 26, 3), Color("6d4c41"))
+	for x in [-10.0, -3.0, 4.0]:
+		ci.draw_circle(Vector2(x, 12), 2.0, Color("e53935"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-4, -26), Vector2(4, -26), Vector2(3, -14), Vector2(-3, -14)]), Color("ffb300"))
+	ci.draw_line(Vector2(2, -26), Vector2(5, -31), Color("e53935"), 1.5)
+
+
+static func _cocktail_bar(ci: CanvasItem) -> void:
+	# Bar de coquetel: fachada escura com neon roxo e uma taça na placa.
+	_storefront(ci, Color("4527a0"), Color("1a237e"), Color("7e57c2"), Color("b39ddb"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-6, -24), Vector2(6, -24), Vector2(0, -18)]), Color("f48fb1"))
+	ci.draw_line(Vector2(0, -18), Vector2(0, -14), Color("eceff1"), 1.5)
+	ci.draw_line(Vector2(-3, -14), Vector2(3, -14), Color("eceff1"), 1.5)
+	ci.draw_circle(Vector2(4, -23), 1.5, Color("aed581"))
+
+
+static func _pool_hall(ci: CanvasItem) -> void:
+	# Salão de sinuca: prédio verde de feltro com uma bola 8 gigante.
+	_storefront(ci, Color("2e7d32"), Color("5d4037"), Color("388e3c"), Color("c8e6c9"))
+	ci.draw_circle(Vector2(0, -19), 7.0, Color("212121"))
+	ci.draw_circle(Vector2(-1, -20), 3.0, Color("fafafa"))
+	ci.draw_line(Vector2(-14, -16), Vector2(14, -26), Color("d7a35a"), 1.5)
+
+
+static func _jewelry_store(ci: CanvasItem) -> void:
+	# Joalheria: prédio de mármore escuro com um anel de diamante na entrada.
+	_outline(ci, PackedVector2Array([Vector2(-14, -10), Vector2(12, -10), Vector2(12, 15), Vector2(-14, 15)]), Color("455a64"))
+	for x in [-14.0, 8.0]:
+		ci.draw_rect(Rect2(x, -10, 4, 25), Color("cfd8dc"))
+	ci.draw_rect(Rect2(-8, 2, 14, 13), Color("263238"))
+	ci.draw_arc(Vector2(-1, -16), 6.0, 0, TAU, 16, Color("fbc02d"), 2.0)
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-5, -24), Vector2(3, -24), Vector2(5, -21), Vector2(-1, -16), Vector2(-7, -21)]), Color("b3e5fc"))
+
+
+static func _flip_flop_store(ci: CanvasItem) -> void:
+	# Loja de chinelos: prédio de vidro cujo telhado é um chinelo azul gigante.
+	_outline(ci, PackedVector2Array([Vector2(-14, -6), Vector2(12, -6), Vector2(12, 15), Vector2(-14, 15)]), Color("b3e5fc"))
+	ci.draw_rect(Rect2(-11, 0, 18, 8), Color("e1f5fe"))
+	ci.draw_rect(Rect2(3, 4, 6, 11), Color("0277bd"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-18, -6), Vector2(-16, -14), Vector2(-4, -18), Vector2(12, -16), Vector2(18, -10), Vector2(16, -6)]), Color("1e88e5"))
+	ci.draw_line(Vector2(-2, -16), Vector2(-8, -10), Color("fafafa"), 2.0)
+	ci.draw_line(Vector2(-2, -16), Vector2(4, -10), Color("fafafa"), 2.0)
+
+
+static func _cinema(ci: CanvasItem) -> void:
+	# Cinema: fachada vermelha com letreiro luminoso, marquise e tapete vermelho.
+	_outline(ci, PackedVector2Array([Vector2(-16, -14), Vector2(14, -14), Vector2(14, 15), Vector2(-16, 15)]), Color("e53935"))
+	ci.draw_rect(Rect2(-12, -26, 22, 10), Color("fff59d"))
+	ci.draw_rect(Rect2(-12, -26, 22, 10), Color("212121"), false, 1.0)
+	for i in 6:
+		ci.draw_circle(Vector2(-10 + i * 3.6, -21), 1.0, Color("ff7043"))
+	ci.draw_rect(Rect2(-18, -2, 34, 4), Color("ffd54f"))
+	ci.draw_rect(Rect2(-6, 4, 10, 11), Color("4e342e"))
+	ci.draw_rect(Rect2(-4, 15, 6, 3), Color("b71c1c"))
+	for x in [-13.0, 8.0]:
+		ci.draw_rect(Rect2(x, 5, 4, 7), Color("fff8e1"))
+
+
+static func _ground(ci: CanvasItem, half_w: float, half_h: float, col: Color) -> void:
+	# Losango de chão usado como base das decorações.
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(0, -half_h), Vector2(half_w, 0), Vector2(0, half_h), Vector2(-half_w, 0)]), col)
+
+
+static func _sidewalk(ci: CanvasItem) -> void:
+	# Calçada: losango creme dividido em 4 ladrilhos.
+	_ground(ci, 20, 10, Color("e6dcc3"))
+	ci.draw_line(Vector2(-10, -5), Vector2(10, 5), Color("b9ab8c"), 1.2)
+	ci.draw_line(Vector2(10, -5), Vector2(-10, 5), Color("b9ab8c"), 1.2)
+
+
+static func _trail(ci: CanvasItem) -> void:
+	# Trilha: tábuas de madeira sobre a grama.
+	_ground(ci, 20, 10, Color("8bc34a"))
+	for i in 3:
+		var o := -6.0 + i * 6.0
+		ci.draw_line(Vector2(-8 + o, -4 + o * 0.5 + 4), Vector2(4 + o, 2 + o * 0.5 + 4), Color("6d4c41"), 3.0)
+
+
+static func _candy_stall(ci: CanvasItem) -> void:
+	# Barraca de doces: balcão rosa com toldo e doces redondos em cima.
+	_outline(ci, PackedVector2Array([Vector2(-16, -2), Vector2(16, -2), Vector2(16, 12), Vector2(-16, 12)]), Color("f48fb1"))
+	ci.draw_rect(Rect2(-16, 4, 32, 3), Color("fafafa"))
+	for i in 4:
+		var x := -12.0 + i * 8.0
+		ci.draw_circle(Vector2(x, -6), 4.0, Color("8d6e63"))
+		ci.draw_circle(Vector2(x, -8), 2.0, Color("fff8e1"))
+
+
+static func _cherry_park(ci: CanvasItem) -> void:
+	# Parque da cerejeira: gramado com uma cerejeira rosa, banquinho e flores.
+	_ground(ci, 22, 11, Color("7cb342"))
+	ci.draw_rect(Rect2(-2, -10, 4, 14), Color("5d4037"))
+	for p in [Vector2(-8, -14), Vector2(8, -14), Vector2(0, -20), Vector2(-4, -10), Vector2(5, -9)]:
+		ci.draw_circle(p, 6.0, Color("f06292"))
+	ci.draw_circle(Vector2(0, -15), 5.0, Color("f8bbd0"))
+	ci.draw_rect(Rect2(8, 4, 8, 2), Color("8d6e63"))
+	for p in [Vector2(-14, 2), Vector2(-10, 5), Vector2(12, -2)]:
+		ci.draw_circle(p, 1.6, Color("e53935"))
+
+
+static func _topiary_base(ci: CanvasItem) -> void:
+	# Canteiro redondo com borda vermelha e flores, base das esculturas de arbusto.
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(0, 0), Vector2(18, 7), Vector2(0, 14), Vector2(-18, 7)]), Color("c62828"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(0, 2), Vector2(14, 7), Vector2(0, 12), Vector2(-14, 7)]), Color("ef9a9a"))
+	for p in [Vector2(-12, 7), Vector2(12, 7), Vector2(0, 12)]:
+		ci.draw_circle(p, 1.5, Color("fdd835"))
+
+
+static func _chicken_topiary(ci: CanvasItem) -> void:
+	# Escultura de galinha feita de arbusto, sobre canteiro.
+	_topiary_base(ci)
+	ci.draw_circle(Vector2(0, -2), 9.0, Color("388e3c"))
+	ci.draw_circle(Vector2(-8, -12), 5.0, Color("388e3c"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(6, -6), Vector2(14, -16), Vector2(11, -2)]), Color("2e7d32"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-13, -12), Vector2(-17, -10), Vector2(-13, -9)]), Color("fbc02d"))
+
+
+static func _rabbit_topiary(ci: CanvasItem) -> void:
+	# Escultura de coelho feita de arbusto, sobre canteiro.
+	_topiary_base(ci)
+	ci.draw_circle(Vector2(2, -2), 9.0, Color("388e3c"))
+	ci.draw_circle(Vector2(-8, -9), 5.0, Color("388e3c"))
+	for x in [-10.0, -6.0]:
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(x - 1.5, -12), Vector2(x, -22), Vector2(x + 1.5, -12)]), Color("2e7d32"))
+	ci.draw_circle(Vector2(11, 0), 3.0, Color("66bb6a"))
+
+
+static func _white_fence(ci: CanvasItem) -> void:
+	# Cerca branca de ripas.
+	for i in 4:
+		var x := -12.0 + i * 8.0
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(x - 2, 10), Vector2(x - 2, -4), Vector2(x, -7), Vector2(x + 2, -4), Vector2(x + 2, 10)]), Color("fafafa"))
+	ci.draw_rect(Rect2(-15, -1, 30, 2), Color("eeeeee"))
+	ci.draw_rect(Rect2(-15, 5, 30, 2), Color("eeeeee"))
+
+
+static func _hedge(ci: CanvasItem) -> void:
+	# Cerca viva: bloco de arbusto aparado.
+	_outline(ci, PackedVector2Array([Vector2(-14, -6), Vector2(14, -6), Vector2(14, 10), Vector2(-14, 10)]), Color("43a047"))
+	for p in [Vector2(-8, -6), Vector2(0, -7), Vector2(8, -6)]:
+		ci.draw_circle(p, 4.0, Color("4caf50"))
+
+
+static func _pot(ci: CanvasItem) -> void:
+	# Vaso de barro usado pelos vasos de planta e de flores.
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-8, 0), Vector2(8, 0), Vector2(6, 12), Vector2(-6, 12)]), Color("bf6f4a"))
+	ci.draw_rect(Rect2(-9, -2, 18, 3), Color("a1574a"))
+
+
+static func _plant_pot(ci: CanvasItem) -> void:
+	# Vaso de planta: folhagem verde alta.
+	_pot(ci)
+	for a in [-0.6, -0.2, 0.2, 0.6]:
+		ci.draw_line(Vector2(0, -2), Vector2(sin(a) * 14, -2 - cos(a) * 16), Color("2e7d32"), 3.0)
+
+
+static func _flower_pot(ci: CanvasItem) -> void:
+	# Vaso com flores coloridas.
+	_pot(ci)
+	ci.draw_circle(Vector2(0, -6), 7.0, Color("66bb6a"))
+	for p in [Vector2(-5, -8), Vector2(4, -10), Vector2(0, -3), Vector2(5, -4), Vector2(-4, -2)]:
+		ci.draw_circle(p, 2.2, Color("e91e63") if int(p.x) % 2 == 0 else Color("fdd835"))
+
+
+static func _sun_lounger(ci: CanvasItem) -> void:
+	# Cadeira de sol listrada.
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-14, 4), Vector2(6, 4), Vector2(14, -8), Vector2(10, -10), Vector2(4, 0), Vector2(-14, 0)]), Color("29b6f6"))
+	ci.draw_line(Vector2(-6, 0), Vector2(-6, 4), Color("fafafa"), 2.0)
+	ci.draw_line(Vector2(2, 0), Vector2(2, 4), Color("fafafa"), 2.0)
+	for x in [-12.0, 4.0]:
+		ci.draw_line(Vector2(x, 4), Vector2(x, 10), Color("8d6e63"), 1.5)
+
+
+static func _flagpole(ci: CanvasItem) -> void:
+	# Mastro com a bandeira da cidade.
+	ci.draw_rect(Rect2(-5, 10, 10, 3), Color("9e9e9e"))
+	ci.draw_line(Vector2(0, 10), Vector2(0, -22), Color("cfd8dc"), 2.0)
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(1, -22), Vector2(16, -19), Vector2(14, -14), Vector2(1, -12)]), Color("1e88e5"))
+	ci.draw_circle(Vector2(8, -17), 2.5, Color("fdd835"))
+
+
+static func _beach_umbrella(ci: CanvasItem) -> void:
+	# Guarda-sol listrado.
+	ci.draw_line(Vector2(0, -10), Vector2(0, 12), Color("8d6e63"), 1.5)
+	for i in 4:
+		var x := -16.0 + i * 8.0
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(0, -16), Vector2(x, -6), Vector2(x + 8, -6)]), Color("e53935") if i % 2 == 0 else Color("fafafa"))
+
+
+static func _bench(ci: CanvasItem) -> void:
+	# Banco de praça de madeira com pés de ferro.
+	ci.draw_rect(Rect2(-14, -8, 28, 3), Color("8d6e63"))
+	ci.draw_rect(Rect2(-14, -3, 28, 3), Color("8d6e63"))
+	ci.draw_rect(Rect2(-15, 2, 30, 3), Color("a1887f"))
+	for x in [-12.0, 10.0]:
+		ci.draw_rect(Rect2(x, 2, 2, 9), Color("37474f"))
+
+
+static func _phone_booth(ci: CanvasItem) -> void:
+	# Orelhão: concha laranja num poste.
+	ci.draw_line(Vector2(0, -4), Vector2(0, 12), Color("607d8b"), 2.0)
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-9, 0), Vector2(-10, -12), Vector2(-4, -20), Vector2(4, -20), Vector2(10, -12), Vector2(9, 0)]), Color("ff8f00"))
+	ci.draw_rect(Rect2(-3, -10, 6, 7), Color("455a64"))
+
+
+static func _tree(ci: CanvasItem) -> void:
+	# Árvore redonda.
+	ci.draw_rect(Rect2(-2, -2, 4, 14), Color("6d4c41"))
+	ci.draw_circle(Vector2(0, -10), 10.0, Color("388e3c"))
+	ci.draw_circle(Vector2(-3, -13), 5.0, Color("4caf50"))
+
+
+static func _well(ci: CanvasItem) -> void:
+	# Poço de pedra com telhadinho.
+	_outline(ci, PackedVector2Array([Vector2(-10, 0), Vector2(10, 0), Vector2(10, 12), Vector2(-10, 12)]), Color("9e9e9e"))
+	for x in [-9.0, 7.0]:
+		ci.draw_rect(Rect2(x, -14, 2, 14), Color("6d4c41"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-14, -12), Vector2(0, -22), Vector2(14, -12)]), Color("c62828"))
+	ci.draw_line(Vector2(0, -12), Vector2(0, -2), Color("5d4037"), 1.0)
+	ci.draw_rect(Rect2(-2, -4, 4, 4), Color("8d6e63"))
+
+
+static func _wood_gate(ci: CanvasItem) -> void:
+	# Portão de cerca de madeira.
+	for x in [-14.0, 11.0]:
+		ci.draw_rect(Rect2(x, -12, 3, 24), Color("5d4037"))
+	for y in [-6.0, 4.0]:
+		ci.draw_rect(Rect2(-11, y, 22, 3), Color("a1887f"))
+	ci.draw_line(Vector2(-11, 7), Vector2(11, -6), Color("a1887f"), 2.5)
+
+
+static func _bus_stop(ci: CanvasItem) -> void:
+	# Ponto de ônibus: abrigo de vidro com teto e banco.
+	ci.draw_rect(Rect2(-16, -14, 32, 3), Color("1565c0"))
+	ci.draw_rect(Rect2(-14, -11, 28, 18), Color(0.7, 0.9, 1.0, 0.6))
+	for x in [-15.0, 13.0]:
+		ci.draw_rect(Rect2(x, -11, 2, 22), Color("607d8b"))
+	ci.draw_rect(Rect2(-10, 3, 20, 3), Color("8d6e63"))
+	ci.draw_circle(Vector2(18, -16), 3.0, Color("fdd835"))
+	ci.draw_line(Vector2(18, -13), Vector2(18, 11), Color("607d8b"), 1.2)
+
+
+static func _rock(ci: CanvasItem) -> void:
+	# Pedra cinza.
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-12, 8), Vector2(-10, -2), Vector2(-3, -8), Vector2(7, -6), Vector2(12, 2), Vector2(9, 9)]), Color("90a4ae"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-8, -1), Vector2(-3, -6), Vector2(4, -5), Vector2(-2, 0)]), Color("b0bec5"))
+
+
+static func _coconut_cart(ci: CanvasItem) -> void:
+	# Carrinho de água de coco: carrinho com rodas, guarda-sol e cocos verdes.
+	_outline(ci, PackedVector2Array([Vector2(-13, -2), Vector2(11, -2), Vector2(11, 8), Vector2(-13, 8)]), Color("4fc3f7"))
+	for x in [-9.0, 7.0]:
+		ci.draw_circle(Vector2(x, 10), 3.0, Color("37474f"))
+	for x in [-8.0, -2.0, 4.0]:
+		ci.draw_circle(Vector2(x, -5), 3.0, Color("7cb342"))
+	ci.draw_line(Vector2(8, -2), Vector2(8, -18), Color("8d6e63"), 1.2)
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-2, -14), Vector2(8, -22), Vector2(18, -14)]), Color("fdd835"))
+
+
+static func _square_fountain(ci: CanvasItem) -> void:
+	# Fonte de praça: bacia redonda de pedra com jato de água.
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(0, -2), Vector2(18, 6), Vector2(0, 14), Vector2(-18, 6)]), Color("b0bec5"))
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(0, 1), Vector2(13, 6), Vector2(0, 11), Vector2(-13, 6)]), Color("4fc3f7"))
+	ci.draw_rect(Rect2(-2, -8, 4, 12), Color("b0bec5"))
+	for a in [-0.8, 0.0, 0.8]:
+		ci.draw_line(Vector2(0, -10), Vector2(sin(a) * 9, -16 + absf(a) * 8), Color("b3e5fc"), 2.0)
+
+
+static func _rocks_palms(ci: CanvasItem) -> void:
+	# Pedras e coqueiros: duas palmeiras sobre pedras e areia.
+	ci.draw_colored_polygon(PackedVector2Array([Vector2(-20, 6), Vector2(-8, 0), Vector2(20, 2), Vector2(8, 10)]), Color("ffe082"))
+	for p in [Vector2(-12, 4), Vector2(2, 6), Vector2(12, 2)]:
+		ci.draw_circle(p, 4.0, Color("90a4ae"))
+	for base in [Vector2(-6, 2), Vector2(8, 0)]:
+		ci.draw_line(base, base + Vector2(2, -20), Color("8d6e63"), 2.0)
+		for a in [-1.2, -0.4, 0.4, 1.2]:
+			ci.draw_line(base + Vector2(2, -20), base + Vector2(2 + sin(a) * 10, -20 + cos(a) * 4), Color("43a047"), 2.0)
+
+
+static func _fountain_lake(ci: CanvasItem) -> void:
+	# Lago com fonte no meio, cercado de grama.
+	_ground(ci, 22, 11, Color("7cb342"))
+	_ground(ci, 16, 8, Color("29b6f6"))
+	ci.draw_rect(Rect2(-1.5, -10, 3, 8), Color("b0bec5"))
+	for a in [-0.7, 0.0, 0.7]:
+		ci.draw_line(Vector2(0, -11), Vector2(sin(a) * 8, -16 + absf(a) * 6), Color("e1f5fe"), 2.0)
+	ci.draw_circle(Vector2(-14, -2), 3.0, Color("388e3c"))
+
+
+static func _tree_plaza(ci: CanvasItem) -> void:
+	# Praça arborizada: calçada no centro e uma árvore em cada quina.
+	_ground(ci, 22, 11, Color("7cb342"))
+	_ground(ci, 12, 6, Color("e6dcc3"))
+	for p in [Vector2(0, -9), Vector2(17, 0), Vector2(0, 9), Vector2(-17, 0)]:
+		ci.draw_line(p, p + Vector2(0, -6), Color("6d4c41"), 1.5)
+		ci.draw_circle(p + Vector2(0, -9), 5.0, Color("388e3c"))
