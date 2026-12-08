@@ -22,7 +22,7 @@ Detalhes e fontes em [referencia-megacity.md](referencia-megacity.md).
 |---|---|---|---|---|
 | **Ouro** | Moeda comum (equivale ao Mega Ouro) | Coleta nas Residências e nos Negócios, com bônus em % das Decorações (outras fontes EM ABERTO) | Construções, compras comuns e plantas para plantar (detalhes EM ABERTO) | Valor (ex.: 71.873) |
 | **Grana** | Moeda rara, o "cash" do jogo | EM ABERTO (sem dinheiro real? ver [identidade.md](identidade.md)) | Acelerar construções, comprar itens exclusivos e restaurar plantas estragadas | Valor (ex.: 2) |
-| **Energia** | Limite de ações (como no MegaCity) | Recarga de **+1 a cada 3 minutos**; prédios ou mecanismos que dão Energia (ver abaixo) | Cada coleta nas Residências e nos Negócios, cada colheita e limpar planta estragada (outras ações e quanto: EM ABERTO) | Atual/máximo com barra (ex.: 10/10) |
+| **Energia** | Limite de ações (como no MegaCity) | Recarga de **+1 a cada 5 minutos**; prédios ou mecanismos que dão Energia (ver abaixo) | Cada coleta nas Residências e nos Negócios, cada colheita e limpar planta estragada (outras ações e quanto: EM ABERTO) | Atual/máximo com barra (ex.: 10/10) |
 | **Produtos** | Quantidade de comida guardada (produtos), com limite de armazenamento que os silos aumentam | Colheita das plantações (Agricultura) e pesca dos barcos (Barcos) | Os Negócios exigem Produtos para produzir Ouro | Atual/capacidade (ex.: 309/600) |
 | **XP** | Experiência; não se gasta, sobe o nível | Um pouco a cada coleta nas Residências e nos Negócios, a cada colheita e a cada clique de etapa de construção (outras fontes EM ABERTO) | — | Nível com barra de progresso (ex.: Nível 12) |
 
@@ -33,7 +33,7 @@ Consequências:
 - **População atual / máxima** existe, mas não é um dos 5 recursos: as Residências aumentam a população e os Edifícios públicos aumentam o máximo (ver [construcoes.md](construcoes.md)).
 - Os recursos são ganhos e gastos pelos prédios, que geram e consomem cada um (detalhes por tipo em [construcoes.md](construcoes.md)).
 - **Saldo inicial (pela fonte (pesquisa, 2026-12-07)):** duas fontes dizem que o jogador começava com **15 de Grana**, e uma delas com **5.000 de Ouro**. `data/resources.json` passou a usar esses valores.
-- **Valores iniciais (DECIDIDO 2026-12-07):** Energia máxima **10** e limite de Produtos **100**, que vem do **Celeiro inicial** da cidade. Os outros valores iniciais e a tabela de XP por nível: **EM ABERTO** (recarga da Energia decidida abaixo).
+- **Valores iniciais (DECIDIDO 2026-12-07):** Energia máxima **10** e limite de Produtos **100**, que vem do **Celeiro inicial** da cidade. Os outros valores iniciais: **EM ABERTO**. A tabela de XP por nível foi DECIDIDA em 2026-12-08 ([progressao-e-expansao.md](progressao-e-expansao.md#níveis-e-xp)).
   Os números atuais em `data/resources.json` são provisórios, só para o HUD ter o que mostrar.
 
 ### Energia
@@ -41,8 +41,9 @@ Consequências:
 **DECIDIDO (2026-12-06):**
 
 - A Energia **limita as ações**: o jogador precisa voltar ao jogo periodicamente. Esse limite de ações aumenta com a progressão.
-- Recarga de **+1 a cada 3 minutos** (no CityVille era a cada 5).
-- O máximo será **bem maior** que o do CityVille (12 no nível 1, até 30).
+- Recarga de **+1 a cada 5 minutos** (DECIDIDO 2026-12-08, escolha do Thiago; substitui os 3 minutos de 2026-12-06). Pela fonte o MegaCity era a cada 3 e o CityVille a cada 5.
+- Energia máxima crescendo **devagar** (DECIDIDO 2026-12-08; substitui a regra "bem maior que o do CityVille"): **10** no nível 1, +1 a cada 2 níveis até **20** (nível 21), depois +1 a cada 4 níveis até **30** (nível 61). Depois disso, só por itens.
+- Ritmo esperado: ver [Ritmo](construcoes.md#xp-e-energia-por-ação).
 - Haverá **mecanismos ou construções que dão Energia**, para o jogador não ficar preso muito tempo sem Energia.
 - As etapas de construção **não gastam Energia** por enquanto (ver [construcoes.md](construcoes.md#construção-ruas-e-primeiros-números)).
 
@@ -52,7 +53,7 @@ EM ABERTO:
 |---|---|
 | Máximo inicial e como ele cresce (por nível? por construção?) | **Pela fonte (pesquisa, 2026-12-07):** o máximo de Energia cresce **ao subir de nível**. Quanto por nível: EM ABERTO |
 | Quais mecanismos e construções dão Energia, e quanto | **Pela fonte (pesquisa, 2026-12-07):** metas davam +2, +6 ou +12 de Energia; havia prédios geradores (estação de reciclagem, torres de energia limpa que davam centenas de Energia por clique), presentes de vizinhos e compra com Grana. Um banco central e um "coletor" deixavam coletar sem gastar Energia. Números do Old City: EM ABERTO |
-| Subir de nível enche a Energia (como no CityVille)? | PROPOSTA |
+| Subir de nível enche a Energia (como no CityVille)? | DECIDIDO (Thiago, 2026-12-08): sim |
 
 ### HUD dos recursos
 

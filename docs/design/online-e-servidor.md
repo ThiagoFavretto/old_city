@@ -18,6 +18,8 @@ Detalhes em [referencia-megacity.md](referencia-megacity.md).
 | Tema | Status |
 |---|---|
 | Primeiro local, depois servidor | **DECIDIDO (2026-12-06)**: por enquanto o jogo é local, seguindo as práticas da fase local abaixo, prontas para migrar |
+| Separação cliente e servidor | **Reforçado pelo Thiago (2026-12-08):** tudo é desenvolvido já pensando em separar cliente e servidor. O jogo roda local para testar e definir o jogo, mas cada regra nova segue as práticas abaixo (só a `GameSim` muda o estado, ações validadas, cronômetros por horário, números em `data/`), para a migração não virar um desafio técnico |
+| Compras com dinheiro real (microtransações) | DECIDIDO (2026-12-08): compras pela Steam, validadas e creditadas pelo servidor, nunca pelo cliente. Ver [identidade.md](identidade.md#modelo-de-venda-microtransações) |
 | Linguagem do servidor | **DECIDIDO (2026-12-06)**: TypeScript (Node.js) |
 | Resto da arquitetura do servidor (PostgreSQL, HTTP, login Steam) | Proposta abaixo; detalhar quando chegar a fase online |
 | Jogar sem internet | EM ABERTO (proposta: não; o servidor é obrigatório) |

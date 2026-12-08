@@ -13,13 +13,66 @@ Detalhes e fontes em [referencia-megacity.md](referencia-megacity.md).
 
 | Tema | Decisão |
 |---|---|
-| Sistema de níveis por XP | EM ABERTO |
-| Missões / metas (lista, tutorial, objetivos longos) | EM ABERTO. **Pela fonte (pesquisa, 2026-12-07):** as metas vinham em sequências de 3 a 7, cada uma com 2 ou 3 tarefas (construir, coletar, colher, abastecer, conseguir itens) e um prêmio pequeno (50 a 15.000 de Ouro, 10 a 1.000 de XP, +2/+6/+12 de Energia, Habilitações ou um item); a última dava o prêmio grande. Muitas residências e prédios só eram vendidos depois de uma meta |
-| O que cada nível desbloqueia | EM ABERTO |
+| Sistema de níveis por XP | DECIDIDO (2026-12-08): ver [Níveis e XP](#níveis-e-xp) |
+| Missões / metas (lista, tutorial, objetivos longos) | PROPOSTA completa em [missoes-e-progressao.md](missoes-e-progressao.md) (2026-12-07). **Pela fonte (pesquisa, 2026-12-07):** as metas vinham em sequências de 3 a 7, cada uma com 2 ou 3 tarefas (construir, coletar, colher, abastecer, conseguir itens) e um prêmio pequeno (50 a 15.000 de Ouro, 10 a 1.000 de XP, +2/+6/+12 de Energia, Habilitações ou um item); a última dava o prêmio grande. Muitas residências e prédios só eram vendidos depois de uma meta |
+| O que cada nível desbloqueia | DECIDIDO (2026-12-08); do 31 em diante os níveis são reserva e ficam exatos quando cada atualização for detalhada): ver [O que cada nível libera](#o-que-cada-nível-libera) |
 | Limite de população e como aumentar | DECIDIDO: Edifícios públicos aumentam o teto (ver [construcoes.md](construcoes.md)) |
 | Tamanho inicial do terreno | DECIDIDO (Thiago, 2026-12-07): o mapa começa bloqueado, só com uma parte central liberada para o jogador começar a cidade. Mapa de 96x96 quadrados dividido em seções de 16x16 (6x6 seções); a parte central liberada tem **37x37 quadrados** (Thiago, 2026-12-07; antes eram 3x3 seções, 48x48), em volta da cidade inicial (`start_area` em `data/expansions.json`). Como 37 não é múltiplo de 16, a área inicial não segue as seções: as 8 seções em volta dela ficam com uma faixa bloqueada, e comprar uma delas libera a seção inteira |
 | Como expandir o terreno (custo, requisitos) | DECIDIDO (Thiago, 2026-12-07): as expansões são compradas na loja e vão liberando novas seções do mapa. Ver [Expansões](#expansões) abaixo |
-| Fim de jogo / metas de longo prazo | EM ABERTO |
+| Fim de jogo / metas de longo prazo | DECIDIDO (2026-12-08): o jogo não tem fim; ver [Níveis e XP](#níveis-e-xp) |
+
+## Níveis e XP
+
+**DECIDIDO (2026-12-08):** o Thiago aprovou a proposta abaixo (níveis, XP e o que cada nível libera) junto com a ordem do roadmap.
+
+### O que as fontes dizem
+
+- **MegaCity:** o nível máximo era **100** (julho de 2011). Depois dele o XP continuava subindo, mas o jogo não mostrava ("o XP continua subindo normalmente", Tudo de MegaCity, 23/07/2011).
+  Nos prints do Thiago os vizinhos estão nos níveis 52 a 58. Subir de nível aumentava o máximo de Energia (pesquisa de 2026-12-07).
+  A fonte não diz quanto XP pedia cada nível.
+- **CityVille** ([Levels](https://cityville.fandom.com/wiki/Levels), tabela completa em [Levels/0](https://cityville.fandom.com/wiki/Levels/0)):
+  - **XP por nível:** sobe aos poucos.
+
+    | Nível | 2 | 5 | 10 | 20 | 30 | 50 | 75 | 100 |
+    |---|---|---|---|---|---|---|---|---|
+    | XP total | 4 | 78 | 343 | 1.563 | 3.693 | 8.523 | 47.298 | 148.573 |
+
+    Do nível 2 ao 50, cada nível pede de 10 a 250 de XP a mais que o anterior; depois do 50, a diferença cresce bem mais rápido.
+  - **Energia máxima:** 12 no nível 1, +1 por nível até o 10 (21), +1 a cada 2 níveis até **30** (nível 28). Depois disso, só por itens. (No Old City cresce mais devagar: ver a tabela abaixo.)
+  - **Desbloqueios:** quase todos até o nível 60. Depois disso, aparecem só de vez em quando (85, 90). O jogo ia até o nível 250.
+
+### Proposta
+
+| Tema | Proposta | Origem |
+|---|---|---|
+| Curva de XP | A **tabela do CityVille** até o 100, igual, porque o XP por coleta também vem dele ([XP e Energia por ação](construcoes.md#xp-e-energia-por-ação)). Fica em `data/levels.json` | CityVille |
+| Nível máximo | **100**, como no MegaCity | MegaCity |
+| Depois do 100 | O XP continua contando. A cada **10.000 de XP** o jogador ganha um "nível extra" (sem número novo), com o prêmio de subir de nível | MegaCity (XP contínuo) + nosso (prêmio) |
+| Prêmio de subir de nível | **Energia cheia** (DECIDIDO 2026-12-08) e mais **Ouro** (nível × 100). **Sem Grana**: no MegaCity subir de nível não dava Grana (pesquisa de 2026-12-07). A tela mostra o que acabou de ser liberado | Energia: CityVille; Ouro: inferido |
+| Energia máxima | **DECIDIDO (2026-12-08):** **10** no nível 1, +1 a cada 2 níveis até **20** (nível 21), depois +1 a cada 4 níveis até **30** (nível 61) | Mais lento que o CityVille, a pedido do Thiago |
+| Fim de jogo | **Não tem fim.** Depois do capítulo 7 o jogador segue com: as expansões até cobrir o mapa (27), as melhorias dos prédios especiais (4 níveis cada), as atualizações do roadmap, os eventos com prazo e, no online, os vizinhos | Pedido do Thiago; igual ao MegaCity |
+
+### O que cada nível libera
+
+Os níveis da loja que já estão em `data/shop.json` ficam como estão. A proposta completa os buracos com as construções do design,
+na ordem dos capítulos de missão. Liberar por **meta** continua valendo: o nível só diz a partir de quando a missão aparece.
+
+| Faixa | O que libera | Ritmo |
+|---|---|---|
+| **1 a 10** | Loja: Casa de família, Lanchonete (missão 1.2), Hortifrúti, Residência contemporânea, Padaria, Sobrado, Loja de esportes, Edifício simples. Missões dos capítulos 1 e 2: Prefeitura, Correio, Silo. **Praça** (nível 6) e **Campinho** (nível 8, a primeira construção fixa) | 1 coisa por nível |
+| **11 a 20** | Loja: Sorveteria, Casa do subúrbio, Loja de bebê, Celeiro vermelho, Loja de sapatos, Pronto-socorro (15), Pet shop e Edifício de bairro (16), Sushi, Bar de sucos, Cenoura, Bar de coquetel, Salão de sinuca. Capítulos 3 a 5: Corpo de Bombeiros, Escola, barcos e praia. **Loja de ferragens** (17, como o Thiago lembra), **Trem** (18, logo depois do Edifício de bairro, que ele pede) e **Shopping** (20) | 1 a 2 por nível |
+| **21 a 30** | Loja: Joalheria e Cogumelos (24), Loja de chinelos (28), Cinema e Pimenta (29). Capítulo 7: Rádio (22), Delegacia (24), Cartório (26), Aeroporto (28). **Condomínio** (22), **Arena** (25, por meta) e a **praia leste com o Balneário** (30, o nível da fonte) | 1 a cada 1 ou 2 níveis |
+| **31 a 50** | Morango (39) e Melancia (49). Atualizações do roadmap 11 a 20, uma a cada 2 níveis: Festival do Rock, Rei do Mar, Cidade Verde, Festival Japonês, Armazém, Reforma da Sua casa, Banco da Cidade. **Cascata** (45, com Habilitações) | 1 a cada 2 níveis |
+| **51 a 100** | Atualizações do roadmap 21 em diante (zoológico, autódromo, distritos, metrô, mapas separados), uma a cada 2 ou 3 níveis, mais as residências altas ("Em breve") | 1 a cada 2 ou 3 níveis |
+
+Os níveis 31 a 100 (reserva, DECIDIDO 2026-12-08) dependem de conteúdo que ainda não existe. Cada atualização do roadmap, quando for feita, recebe o seu nível nesta tabela.
+Com a curva do CityVille, do 50 em diante cada nível pede bem mais XP, então dá para espaçar mais os desbloqueios sem o jogador sentir o buraco.
+
+### Notas de implementação
+
+- `data/levels.json`: lista com o XP total de cada nível, a Energia máxima e o prêmio. A `GameSim` sobe o nível quando o XP passa do valor
+  e aplica o prêmio na mesma ação que deu o XP.
+- O nível de cada item fica no `level` de `data/shop.json`, como hoje.
 
 ## Expansões
 
@@ -67,7 +120,7 @@ O Thiago lembrou (2026-12-07) que as primeiras expansões pediam **só Ouro**. O
 
 - O Ouro continua sendo o da tabela `prices`; as Habilitações se somam a ele.
 - Praia e água sempre pedem Habilitações. São as áreas "especiais", como a praia no MegaCity, e é ali que entram os itens de praia.
-- **De onde vêm as Habilitações sem vizinhos:** prêmio de metas, troca de coleções e chance ao coletar a futura loja de materiais. Também dá para comprar cada uma por **3 Granas**, como os materiais.
+- **De onde vêm as Habilitações sem vizinhos:** prêmio de metas, troca de coleções e chance ao coletar a futura loja de ferragens. Também dá para comprar cada uma por **3 Granas**, como os materiais.
 - Ficam no inventário de itens, fora dos 5 recursos e do HUD ([materiais.md](materiais.md)).
 - Nível 30 e metas como requisito (no MegaCity, algumas seções pediam isso) ficam de fora desta proposta. Podem voltar nas expansões temáticas do roadmap.
 

@@ -15,7 +15,7 @@ As datas comemorativas voltavam todo ano (Carnaval, Dia dos Namorados, Independ�
 
 ## Decisões do Old City
 
-Status: **PROPOSTA** do Claude a partir do acervo (2026-12-07), aguardando o OK do Thiago.
+Status: **DECIDIDO (2026-12-08)**: o Thiago aprovou a ordem das atualizações junto com a tabela de níveis. Proposta do Claude a partir do acervo (2026-12-07).
 Nomes, personagens e arte são do Old City: nada de marcas, pessoas reais, nomes próprios do MegaCity nem prédios reais com nome.
 Os números de cada atualização ficam EM ABERTO até a hora de fazer a atualização.
 
@@ -25,7 +25,7 @@ Sem isto as atualizações não têm onde se apoiar. Tudo existia no MegaCity de
 
 | Sistema | Por que precisa | Fonte |
 |---|---|---|
-| Níveis por XP (EM ABERTO hoje) | Libera os itens e as áreas novas | Acervo |
+| Níveis por XP (DECIDIDO 2026-12-08, ver [progressao-e-expansao.md](progressao-e-expansao.md#níveis-e-xp)) | Libera os itens e as áreas novas | Acervo |
 | Metas com história e prêmio | É o formato de toda atualização | Acervo |
 | Inventário de itens (materiais, Habilitações, coleções) | Metas, expansões e edifícios pedem itens que não são os 5 recursos | Acervo e [materiais.md](materiais.md) |
 | Coleções (itens que caem ao coletar, trocados por prêmios) | Cada tema traz uma coleção nova | Acervo |
@@ -64,18 +64,18 @@ Cada uma ocupa 2 a 4 semanas entre as datas fixas. A ordem segue a do MegaCity, 
 | 3 | **Estação Ferroviária** | Trem que traz turistas (valem 2 clientes nos negócios), estação com melhorias e passageiros com metas | Trem |
 | 4 | **Copa da Cidade** | Campo de futebol que vira estádio em 4 níveis, coleção de jogadores | Campeonato de futebol |
 | 5 | **Semana Francesa** | Casa de vinhos, restaurante de fondue, confeitaria, castelo; museu de belas-artes como edifício público | Itens da França |
-| 6 | **Shopping Central** | Guarda negócios dentro e coleta todos de uma vez; abastecer cobra a soma dos Produtos; níveis 2 a 4 | MegaShopping |
+| 6 | **Shopping Central** | Guarda negócios dentro e coleta todos de uma vez; abastecer cobra a soma dos Produtos; níveis 2 a 4 (regras DECIDIDAS em [construcoes.md](construcoes.md#prédios-que-guardam-outros-shopping-e-condomínio)) | MegaShopping |
 | 7 | **Metrópole** | Arranha-céus com níveis e uma praça de letreiros; negócios perto da praça rendem mais. Usa as Residências de fim de jogo já guardadas (Torre dos Jardins, Torre Vela...) | Itens de Nova York |
 | 8 | **Torre Executiva** | Prédio comercial grande que sobe de nível com metas | MegaFeller |
 | 9 | **Show na Ilha** | Show de uma cantora fictícia, moeda de fã trocada por cupons, ilha de casas, trem do festival, mistério com meta coletiva e uma expansão de prêmio | Campanha da cantora |
-| 10 | **Condomínio** | Guarda residências dentro e coleta todas de uma vez (1 de Energia); níveis 2 a 4 com metas ecológicas | Condomínio |
+| 10 | **Condomínio** | Guarda residências dentro e coleta todas de uma vez (1 de Energia); níveis 2 a 4 com metas ecológicas (regras DECIDIDAS em [construcoes.md](construcoes.md#prédios-que-guardam-outros-shopping-e-condomínio)) | Condomínio |
 | 11 | **Festival do Rock** | Arena de shows com 3 funcionários e níveis; decorações de festival (bungee, fãs, ônibus de turnê) | Festival de rock |
 | 12 | **Praia Leste** | Expansões temáticas de praia, Surf shop, Loja de artesanato, Restaurante de praia, Casa de palafita, vôlei de praia, barcos de pescador | Praia Leste |
 | 13 | **Rei do Mar** | Estátua que acelera a pesca (com conchas), mergulhadores, Escola de mergulho (edifício público), boias e os barcos Raio de Sol e Atlântida em metas | Netuno |
 | 14 | **Balneário** | Área de praia com atrações de areia e de mar; banhistas aparecem ao coletar casas e vão para as atrações; sócios evitam gastar Energia | Balneário |
 | 15 | **Cidade Verde** | Casas sustentáveis (com Grana) que dão Habilitações a cada coleta; itens ecológicos | Novidades ecológicas |
 | 16 | **Festival Japonês** | Casas japonesas, restaurante de sushi e hotel em metas, coleção japonesa | Coleção japonesa |
-| 17 | **Aeroporto Municipal** | Pista, torre de controle, aviões que trazem malas, achados e perdidos que troca malas por prêmios, ponto de táxi | MegaAeroporto |
+| 17 | **Aeroporto Municipal** | Pista, torre de controle, aviões que trazem malas, achados e perdidos que troca malas por prêmios e materiais ([materiais.md](materiais.md), DECIDIDO 2026-12-08), ponto de táxi | MegaAeroporto |
 | 18 | **Armazém** | Seção para guardar construções sem rendimento, para reorganizar a cidade | Armazém |
 | 19 | **Cartório** | Mudar o nome da cidade e dos negócios | Cartório |
 | 20 | **Reforma da Sua Casa** | Metas que deixam o jogador escolher 1 de 3 modelos novos para a Sua casa | Reforma da casa do jogador |
@@ -120,6 +120,6 @@ EM ABERTO:
 
 | Assunto | Status |
 |---|---|
-| Ordem e frequência das atualizações | PROPOSTA acima |
+| Ordem e frequência das atualizações | DECIDIDO (2026-12-08) |
 | Quais entram no lançamento e quais vêm depois | EM ABERTO |
 | Números de cada atualização | EM ABERTO, definidos na hora de fazer |

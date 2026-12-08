@@ -60,7 +60,7 @@ Status de cada linha: **PROPOSTA** até o Thiago confirmar.
 
 | Dúvida | Proposta |
 |---|---|
-| XP por etapa e por ação | ~1 XP por clique, como no CityVille (valor exato EM ABERTO). |
+| XP por etapa e por ação | 1 XP por clique; coletas na tabela [XP e Energia por ação](#xp-e-energia-por-ação) (DECIDIDO 2026-12-08). |
 | Intervalo das casas | Casas lentas pagam mais por coleta (a Casa simples já está decidida: 100 de Ouro a cada 5 minutos). |
 | Habitantes | A casa ocupa a população dela no limite da cidade (Casa simples: 10); os negócios exigem população mínima para serem comprados. |
 | Números dos negócios | ~4 de Ouro por Produto. Ex.: negócio inicial pede 10 Produtos, paga 40, exige 10 habitantes. |
@@ -72,6 +72,118 @@ Status de cada linha: **PROPOSTA** até o Thiago confirmar.
 | Materiais e funcionários | Cada edifício pede um ou outro. Proposta completa em [materiais.md](materiais.md). |
 | Ganhar Grana | **Corrigido pela fonte (pesquisa, 2026-12-07):** no MegaCity **não** se ganhava Grana subindo de nível. Grana vinha de compra, de algumas metas e eventos, de concursos e de prédios especiais que davam Grana por dia durante um tempo. |
 | Níveis | Tabela de XP do CityVille (nível 2 = 4 XP, nível 5 = 78, nível 10 = 343). |
+
+### XP e Energia por ação
+
+**DECIDIDO (2026-12-08):** o Thiago aprovou o ritmo com 1 a 2 XP por coleta. Thiago: "a energia era fixa em 1".
+
+**Pela fonte (CityVille, tabelas de "Collecting Bonuses" da wiki: [Private Estate](https://cityville.fandom.com/wiki/Private_Estate), [Bakery](https://cityville.fandom.com/wiki/Bakery), [Grade School](https://cityville.fandom.com/wiki/Grade_School), [Crops](https://cityville.fandom.com/wiki/Crops)):**
+- O XP da coleta **não crescia com o prédio**. Casas e negócios, do mais barato ao mais caro, davam **1 XP (85% das vezes) ou 2 XP (15%)**, na mesma tabela ("DefaultXPTable").
+  Os edifícios públicos davam 1 ou 2 XP, meio a meio.
+- O que crescia com o prédio era o **Ouro**, e o XP do jogador crescia porque ele tinha **mais prédios** e fazia missões maiores.
+- Cada coleta tinha **10% de chance de devolver 1 de Energia** (casas e negócios). Nos edifícios públicos eram 20% de +1, 6% de +2 e 3% de +4.
+- Plantar não gastava Energia; colher gastava 1 e dava XP e Produtos.
+- **No MegaCity**, a exceção eram os prédios especiais, de Grana ou de evento: as "Casas suspeitosas" davam **100 XP por coleta** (Mini Granas, 2013).
+
+| Ação | Energia | XP | Bônus de Energia |
+|---|---|---|---|
+| Coletar residência | 1 | 1 (85%) ou 2 (15%) | 10% de chance de +1 |
+| Coletar negócio | 1 | 1 (85%) ou 2 (15%) | 10% de chance de +1 |
+| Coletar imposto de edifício público | 1 | 1 ou 2 (meio a meio) | 20% de +1, 6% de +2, 3% de +4 |
+| Colher plantação ou pesca | 1 | 1 | 10% de chance de +1 |
+| Plantar | 0 (já DECIDIDO) | 0 | — |
+| Abastecer negócio | 0 (gasta Produtos) | 0 | — |
+| Remover árvore | 1 (DECIDIDO) | 1 (DECIDIDO) | — |
+| Clique de etapa de obra | 1 (DECIDIDO pela fonte, opção A) | 1 por clique | — |
+| Prédio especial (de Grana ou evento) | 1 | O valor dele, maior (ex.: 25 a 100) | — |
+
+- **Por que fixo:** o XP vem do volume de coletas, das obras e das missões. Prédio melhor paga mais Ouro, não mais XP. Assim a curva de XP do CityVille funciona igual a lá.
+- **Ritmo (revisto em 2026-12-08, a pedido do Thiago):** a conta de "horas de jogo" enganava, porque supunha o jogador jogando sem parar.
+  O que trava é a **Energia máxima**: quem volta depois que a barra encheu perde a recarga. Então o ritmo real se conta em **dias**, pelo número de vezes que o jogador abre o jogo.
+  - **No CityVille** (pela fonte): a Energia voltava +1 a cada 5 minutos, com máximo de 12 a 30. Cada ação dava 1 ou 2 XP, "não importa quanto tempo a ação leve".
+    Os jogadores diziam que a recarga ficava "glacial" depois de um tempo, e por isso precisavam dos vizinhos.
+  - **No MegaCity** (pela fonte): o nível máximo, 100, já tinha sido alcançado em julho de 2011, três meses depois do lançamento. O MegaCity era **mais rápido** que o CityVille, não mais lento.
+    A Energia voltava +1 a cada **3 minutos** (Fascinados por MegaCity, 21/02/2013: "a cada 3 minutos, ele ganha uma energia de volta"). Em junho de 2011, dois meses depois do lançamento, a primeira expansão já pedia nível 30.
+    No começo as coletas davam muito XP (o sushi dava 12 XP por coleta) e em setembro de 2011 a Vostu cortou para 1 XP (Tudo de MegaCity). Nenhuma fonte diz em quantas horas se chegava ao nível 20.
+  - **Conta para um jogador que abre o jogo 4 vezes por dia** e gasta a barra cheia em cada vez (mais a recarga durante a sessão, os 5 bônus dos bots e cerca de 50 XP por dia de missões):
+
+    | Configuração | Nível 10 | Nível 20 | Nível 30 | Nível 50 |
+    |---|---|---|---|---|
+    | A: recarga de 3 min, máximo de 10 a 30 (o que está decidido e proposto) | 3 dias | 9 dias | 3 semanas | 6 semanas |
+    | B: recarga de **5 min** e máximo **mais lento**: 10 no nível 1, +1 a cada 2 níveis até 20, depois +1 a cada 4 até 30 | 3 a 4 dias | 11 dias | 3 semanas e meia | 7 semanas |
+    | Jogador que abre o jogo só 2 vezes por dia (com a B) | 4 dias | 16 dias | 5 semanas | 10 semanas |
+
+  - Na B, a barra enche em 50 minutos no começo e em 2 h 30 no máximo. Isso obriga o jogador a voltar de tempos em tempos, mas sem compensar ficar o dia inteiro.
+  - **DECIDIDO (2026-12-08):** a **B**, com 1 a 2 XP por coleta. O Thiago escolheu a recarga de **5 minutos** ("energia carrega a cada 5 minutos"). Substitui a recarga de 3 minutos e a regra "o máximo será bem maior que o do CityVille". Nível 20 em cerca de 11 dias para quem abre o jogo 4 vezes por dia.
+- **Implementação:** as tabelas de chance ficam em `data/` (`xp_table` e `energy_table` por tipo de prédio). O sorteio é feito pela `GameSim`.
+
+### Custos de construção que faltavam
+
+**DECIDIDO (Thiago, 2026-12-08).** Usa o que já está em `data/shop.json` e completa o resto com o CityVille e o MegaCity.
+
+**1. Etapas de obra (cada uma gasta 1 de Energia, DECIDIDO pela fonte em 2026-12-07)**
+
+Pela fonte, no CityVille: Casa de campo 2, Padaria 2, Prédio de apartamentos 5, Correio 5, Polícia 5, Escola 7, Joalheria 8, Corpo de Bombeiros 9.
+No MegaCity: MegaShopping 8, Condomínio 8, Banco Central 8.
+
+| Construção | Etapas (= Energia) |
+|---|---|
+| Residência ou negócio até 1.000 de Ouro | 2 |
+| De 1.001 a 10.000 | 3 |
+| De 10.001 a 30.000 | 5 |
+| Acima de 30.000 | 7 |
+| Prefeitura | 3 |
+| Correio | 5 |
+| Corpo de Bombeiros, Pronto-socorro | 7 |
+| Escola, Rádio, Delegacia | 8 |
+| Prédios especiais (Shopping, Condomínio, Estação Central, Banco) | 8, como no MegaCity |
+| Decorações, ruas, terreno arado, boia | 0: ficam prontos ao colocar, como no CityVille |
+
+**2. Preço e população das residências "Em breve"**
+
+Segue a tendência das casas que já têm preço: o Ouro por morador sobe de 30 (Casa simples) para cerca de 170 (Edifício de bairro).
+O Ouro por coleta e o tempo de cada uma ficam para quando a casa for liberada.
+
+| Casa | Moradores | Preço |
+|---|---|---|
+| Casa de veraneio | 80 | 14.000 |
+| Casa de praia | 100 | 18.000 |
+| Casa Brooklyn | 100 | 20.000 |
+| Casa de palafita | 130 (já no shop) | 22.000 |
+| Casa Manhattan | 110 | 24.000 |
+| Torre com piscina | 150 | 35.000 |
+| Condomínio à beira-mar | 180 | 45.000 |
+| Hotel | 200 | 60.000 |
+| Torre dos Jardins | 250 | 80.000 |
+| Residencial Mirante | 300 | 100.000 |
+| Edifício Centro | 350 | 130.000 |
+| Torre Vela | 400 | 160.000 |
+
+**3. Mínimo de moradores para comprar cada negócio**
+
+O CityVille pedia uma população mínima (a Padaria pedia 10). Proposta: cerca de 1 morador para cada 80 a 100 de Ouro do preço, arredondado.
+
+| Negócio | Mínimo | Negócio | Mínimo |
+|---|---|---|---|
+| Cafeteria | 0 | Loja de bebê | 200 |
+| Lanchonete | 20 | Pet shop | 250 |
+| Hortifrúti | 40 | Restaurante de sushi | 300 |
+| Padaria | 60 | Bar de coquetel | 300 |
+| Loja de chocolate | 40 | Bar de sucos | 350 |
+| Loja de esportes | 120 | Salão de sinuca | 400 |
+| Sorveteria | 150 | Joalheria | 600 |
+| Loja de sapatos | 180 | Loja de chinelos | 800 |
+| | | Cinema | 1.200 |
+
+**4. Plantação e pesca estragadas**
+
+- **Limpar:** 1 de Energia (já está em [recursos.md](recursos.md)) e devolve metade do preço da semente, como no CityVille.
+- **Restaurar sem perder:** 1 Grana por plantação ou barco.
+- No online, um vizinho pode restaurar de graça numa visita.
+
+**5. Rua**
+
+Já está na loja (aba Decorações) por 2 de Ouro. Proposta: manter assim, porque a rua é obrigatória e não deve pesar no começo.
 
 ### Cronômetro ao passar o mouse
 
@@ -142,7 +254,7 @@ EM ABERTO:
 
 | Assunto | Status |
 |---|---|
-| XP e Energia por coleta de cada casa | EM ABERTO |
+| XP e Energia por coleta de cada casa | DECIDIDO (2026-12-08): ver [XP e Energia por ação](#xp-e-energia-por-ação) |
 | Metas que liberam a Casa de chácara e a Casa do subúrbio | EM ABERTO |
 | Para que servem os habitantes (ex.: mínimo para os negócios) | EM ABERTO |
 | O Ouro pronto espera para sempre ou estraga? (No MegaCity esperava, a confirmar) | EM ABERTO |
@@ -187,7 +299,7 @@ mais moradores atendem mais rápido; moradores felizes compram mais; turistas va
 | Negócio | Custo em Ouro | Produtos | Lucro na coleta | Clientes para fechar | Desbloqueio | Par no CityVille |
 |---|---|---|---|---|---|---|
 | Cafeteria | 300 | 10 | 100 | *10* | Nível 0 (início) | Coffee Shop |
-| Lanchonete | 500 | 20 | 200 | *20* | *Nível 2* | Burger Joint |
+| Lanchonete | 500 | 20 | 200 | *20* | *Nível 2*, ou antes pela missão Hora do lanche do nível 1 (DECIDIDO, Thiago, 2026-12-08; ver [missoes-e-progressao.md](missoes-e-progressao.md)) | Burger Joint |
 | Hortifrúti | 1.200 | 50 | 300 | *50* | *Nível 4* | Produce Paradise |
 | Padaria | 2.000 | 70 | 350 | *70* | *Nível 6* + meta | Bakery |
 | Loja de esportes | 8.500 | 100 | 800 | *100* | *Nível 9* + meta | Sporting Store |
@@ -212,7 +324,7 @@ EM ABERTO:
 | Assunto | Status |
 |---|---|
 | O que acontece sem Produtos suficientes (o negócio fica parado esperando?) | EM ABERTO |
-| XP e Energia por coleta de cada negócio (Ouro, Produtos e clientes estão na tabela acima, como proposta) | EM ABERTO |
+| XP e Energia por coleta de cada negócio | DECIDIDO (2026-12-08): ver [XP e Energia por ação](#xp-e-energia-por-ação) |
 | Metas que liberam a Padaria, Loja de esportes, Sorveteria, Pet shop, Sushi, Bar de sucos, Bar de coquetel e Joalheria | EM ABERTO |
 | O negócio novo começa pronto para coletar ou pedindo Produtos? | EM ABERTO |
 
@@ -392,9 +504,9 @@ EM ABERTO:
 | Assunto | Status |
 |---|---|
 | Custo e tamanho do espaço de plantio | **DECIDIDO (2026-12-07):** Terreno arado 2x2, 100 de Ouro |
-| Quanta Energia custa limpar e quanta Grana custa restaurar | EM ABERTO |
-| Tipos de planta: preço, tempo, Produtos e nível de cada um | **DECIDIDO (2026-12-07)** (tabela acima); XP EM ABERTO |
-| Plantar também gasta Energia? | EM ABERTO |
+| Quanta Energia custa limpar e quanta Grana custa restaurar | DECIDIDO (2026-12-08): ver [Custos de construção que faltavam](#custos-de-construção-que-faltavam) |
+| Tipos de planta: preço, tempo, Produtos e nível de cada um | **DECIDIDO (2026-12-07)** (tabela acima); XP: PROPOSTA de 1 por colheita (2026-12-08) |
+| Plantar também gasta Energia? | Não (já na tabela de propostas; o CityVille também não gastava) |
 | Quanto cada silo aumenta o limite e quanto custa | **DECIDIDO (2026-12-07)** (tabela acima) |
 
 ### Barcos
@@ -446,8 +558,8 @@ EM ABERTO:
 
 | Assunto | Status |
 |---|---|
-| Tipos de pesca: preço, tempo, Produtos e nível | **DECIDIDO (2026-12-07):** os 3 barcos da tabela acima. XP EM ABERTO |
-| Quanta Energia custa limpar e quanta Grana custa restaurar | EM ABERTO |
+| Tipos de pesca: preço, tempo, Produtos e nível | **DECIDIDO (2026-12-07):** os 3 barcos da tabela acima. XP: PROPOSTA de 1 por coleta (2026-12-08) |
+| Quanta Energia custa limpar e quanta Grana custa restaurar | DECIDIDO (2026-12-08): ver [Custos de construção que faltavam](#custos-de-construção-que-faltavam) |
 | Custo da boia | **DECIDIDO (2026-12-07):** 100 de Ouro, 2x2 |
 | Onde há água no mapa e como ela é desbloqueada | **DECIDIDO (2026-12-07):** à esquerda e embaixo, já liberada (ver acima) |
 
@@ -473,7 +585,7 @@ EM ABERTO:
 - Alguns (ex.: prefeitura, banco) dão um **bônus diário** para coletar (Ouro, Energia ou itens colecionáveis).
 - **Não estragam e não consomem Produtos:** depois de inaugurados (e ligados a uma rua), ficam ativos para sempre, sem manutenção.
 - **Impostos (pela fonte (pesquisa, 2026-12-07)):** no MegaCity o jogador também **arrecadava impostos** dos edifícios públicos (ex.: Maternidade e Pronto-socorro), como coleta de Ouro com cronômetro. Valores e tempos: EM ABERTO.
-- **Inauguração (pela fonte (pesquisa, 2026-12-07)):** a Prefeitura era inaugurada contratando um vizinho (ou pagando 10 de Grana); o Corpo de Bombeiros pedia materiais. Isso confirma a regra "funcionários **ou** materiais" de [materiais.md](materiais.md).
+- **Inauguração (pela fonte (pesquisa, 2026-12-07)):** a Prefeitura era inaugurada contratando um vizinho (ou pagando 10 de Grana); o Corpo de Bombeiros pedia materiais. Isso confirma a regra "funcionários **ou** materiais" de [materiais.md](materiais.md). Exceção: o Cartório pedia os dois (pesquisa de 2026-12-08 em [materiais.md](materiais.md)).
 
 **Aba Edifícios públicos da loja (pedido do Thiago em 2026-12-07).** Valores do Thiago; **(est.)** = estimado pelo Claude, aguardando o OK.
 O desbloqueio por meta do Correio e da Delegacia vem da imagem da loja do MegaCity que o Thiago mandou.
@@ -497,10 +609,10 @@ EM ABERTO:
 | Assunto | Status |
 |---|---|
 | Materiais de construção: existem? De onde vêm? | PROPOSTA em [materiais.md](materiais.md): itens num inventário, fora dos 5 recursos |
-| Contratar funcionários: como funciona sem amigos | PROPOSTA em [materiais.md](materiais.md): Grana ou item "Equipe extra" |
+| Contratar funcionários: como funciona sem amigos | DECIDIDO (2026-12-08) em [materiais.md](materiais.md): item Funcionários públicos (pacotes de metas) ou Grana |
 | Ruas: os prédios precisam estar ligados a uma rua para funcionar? | **DECIDIDO (2026-12-06):** sim |
-| Mínimo de moradores de cada negócio | EM ABERTO |
-| Quantos cliques cada edifício exige e quanto aumenta o teto (as etapas não gastam Energia por enquanto) | EM ABERTO |
+| Mínimo de moradores de cada negócio | DECIDIDO (2026-12-08): ver [Custos de construção que faltavam](#custos-de-construção-que-faltavam) |
+| Quantos cliques cada edifício exige (cada etapa gasta 1 de Energia, DECIDIDO) | DECIDIDO (2026-12-08): ver [Custos de construção que faltavam](#custos-de-construção-que-faltavam). O aumento do teto já está na tabela de Edifícios públicos |
 | Itens colecionáveis: existem no Old City? | PROPOSTA em [materiais.md](materiais.md): sim, como uma das fontes de materiais |
 | A população aparece no HUD? (não é um dos 5 recursos) | EM ABERTO |
 
@@ -509,9 +621,102 @@ Ainda em aberto:
 | Assunto | Status |
 |---|---|
 | O que cada tipo gera e consome, e quanto | EM ABERTO |
-| Rua: obrigatória para conectar (**DECIDIDO 2026-12-06**). É construção da loja? Quanto custa? | EM ABERTO |
+| Rua: obrigatória para conectar (**DECIDIDO 2026-12-06**). É construção da loja? Quanto custa? | DECIDIDO (2026-12-08): ver [Custos de construção que faltavam](#custos-de-construção-que-faltavam): loja, 2 de Ouro |
 | Tamanho em tiles de cada prédio | EM ABERTO |
 | Construção leva tempo ou é instantânea | EM ABERTO |
 | Melhorias (upgrade) de prédios | **Pela fonte (acervo):** no MegaCity os prédios especiais (praça, shopping, condomínio, arena, estação de trem) subiam de nível com uma sequência de **3 metas** e depois **3 funcionários contratados**; cada nível muda o desenho e aumenta o rendimento. Números do Old City: EM ABERTO (ver [roadmap-atualizacoes.md](roadmap-atualizacoes.md)) |
 | Prédios especiais / marcos | EM ABERTO |
 | O protótipo atual pinta zonas R/C/I; será trocado pelos prédios da loja | Protótipo |
+
+### Construções futuras (vindas das missões)
+
+**PARA FAZER MAIS TARDE (2026-12-07).** Construções que as missões de [missoes-e-progressao.md](missoes-e-progressao.md) dão ou liberam
+e que ainda não estão na loja. Ficam anotadas aqui para entrar no jogo junto com a missão; tamanhos, preços e números: EM ABERTO.
+
+| Construção | Tipo | Como chega | Missão | Inspiração no MegaCity |
+|---|---|---|---|---|
+| Praça da Cidade | Decoração especial com níveis (1 a 4) | Prêmio no Baú | 3.1 A praça da cidade | Grande Praça / Mega Praça |
+| Parquinho | Decoração | Loja, liberada por missão | 4.2 Primeira aula | Parquinho das metas da escola (CityVille) |
+| Campo de futebol (depois Estádio) | Edifício especial com níveis | Missão, com 3 contratações | 3.4 O campinho | MegaCampo e estádio do Brasileirão |
+| Loja de ferragens | Negócio | Liberada por meta (**DECIDIDO**, 2026-12-08) | 4.5 Loja de ferragens | Loja de ferragens do MegaCity (o Thiago lembra do nível 17; aparece em metas de 2014). Cerca de 40% de chance de soltar um material ao coletar ([materiais.md](materiais.md)) |
+| Píer | Barcos | Liberado por missão | 5.2 Ao mar | Porto do CityVille; barcos do MegaCity |
+| Estação Central | Edifício público especial com níveis | Prêmio no Baú da missão "Não perca o trem!"; inaugurada com 3 funcionários (Chefe de estação, Maquinista, Informações; 2 Grana cada sem amigo). Janela com abas Viagens, Passageiros e Melhorias; viagens de 2 h (1.000 Ouro, 1 café), 4 h (2.500, 2), 6 h (3.500, 3) e 8 h (5.500, 5), pela fonte | 6.1 e 6.2 | Estação Central do trem (prints do Thiago) |
+| Trilhos e Estações | Decoração (a Estação ficava na seção Decorações, pela fonte; precisa ser inaugurada) | Loja, depois da Estação Central; trilho precisa estar ligado à estação ou a outro trilho | 6.3 Nova parada! e 6.4 | Trem do MegaCity |
+| Cartório | Edifício público | Missão; inaugurado com materiais e funcionários | 7.4 Novo nome | Cartório (1/6/2011): renomear cidade e negócios com assinaturas |
+| Pista, Torre de controle e Achados e perdidos | Edifícios especiais | Prêmio no Baú | 7.5 Aeroporto Municipal | MegaAeroporto |
+| Casa de praia, Casa de palafita, Condomínio à beira-mar | Residências (já na loja como "Em breve") | Liberadas por missão | 5.1 e 5.5 | Praias do MegaCity |
+
+Outras construções de sistemas novos (Monumento da Colheita, Condomínio, Metrô, Estação de Reciclagem...) já estão no [roadmap](roadmap-atualizacoes.md).
+
+### Construções fixas no mapa (Balneário, Cascata, Arena e Campinho)
+
+**DECIDIDO (Thiago, 2026-12-08):** quatro construções já vêm no mapa, nas **partes bloqueadas**, como no MegaCity.
+Elas não estão na loja e não dá para mover nem vender. A pesquisa com datas e fontes está em
+[referencia-megacity.md](referencia-megacity.md#construções-fixas-no-mapa-pesquisa-de-2026-12-08).
+
+**Como funcionam (igual ao MegaCity):**
+1. Desde o começo, o jogador **vê** a construção na área escura, abandonada ou em obra, com a placa "Inauguração em breve".
+   Passar o mouse sobre ela, no modo de expansão, mostra o que falta para liberar.
+2. O jogador **compra a expansão** onde ela está. Algumas pedem uma meta ou Habilitações, além do Ouro.
+3. Com a área liberada, clicar na construção abre a primeira **meta dela** ("habilitar"). As metas restauram a construção e ela é **inaugurada**,
+   com Energia, funcionários ou materiais, conforme a construção.
+4. Depois disso, cada uma tem o seu sistema próprio, que ganha níveis em atualizações (ver o [roadmap](roadmap-atualizacoes.md)).
+
+| Construção | Onde fica (PROPOSTA) | O que pede para liberar | O que faz depois |
+|---|---|---|---|
+| **Campinho** (vira estádio) | Seção logo abaixo da área inicial, perto da cidade: é a primeira a ser liberada | Expansão comum | Metas de ampliação até virar estádio, com contratações (MegaCampo, mai/2011) |
+| **Arena** | Mata bloqueada à esquerda da área inicial | Uma meta específica, mostrada ao passar o mouse na área (como no MegaCity) | Palco de shows; níveis de melhoria com metas e funcionários |
+| **Balneário** | Na praia, numa seção própria da costa | Expansões da praia, depois "habilitar" e terminar a obra com Energia | Atrações na areia e na água, banhistas que aparecem ao coletar casas, renovação e sócios |
+| **Cascata** | No alto do mapa, no meio da mata, com o rio descendo | Expansão com Ouro e Habilitações | Clube Náutico, trechos de rio ligados à Cascata e corridas de caiaque |
+
+**Notas de implementação:**
+- Ficam num arquivo próprio, por exemplo `data/landmarks.json`, com id, tamanho e quadrado de cada uma. O estado de cada construção também é guardado:
+  bloqueada, liberada, em obra ou inaugurada.
+- A posição exata em quadrados é escolhida quando forem para o mapa. Ela precisa cair fora da área inicial (37x37) e,
+  no caso do Balneário, em cima da areia.
+- O mapa já desenha a área bloqueada escura; as construções fixas aparecem nela, também escurecidas, sem poder clicar até a expansão ser comprada.
+
+| EM ABERTO | Status |
+|---|---|
+| Posição exata e tamanho de cada uma | EM ABERTO (a tabela acima é a proposta de região) |
+| Em que nível ou meta cada uma abre | EM ABERTO |
+| Nomes e arte próprios do Old City | EM ABERTO |
+
+### Prédios que guardam outros: Shopping e Condomínio
+
+**Pesquisa (2026-12-08), a pedido do Thiago. DECIDIDO (Thiago, 2026-12-08): a proposta abaixo foi aprovada inteira.** Entram com as atualizações 6 (Shopping Central) e 10 (Condomínio) do [roadmap](roadmap-atualizacoes.md).
+
+**Como era no MegaCity** (blog Tudo de MegaCity, agosto a novembro de 2011, e acervo):
+
+| Tema | MegaShopping (negócios) | Condomínio (residências) |
+|---|---|---|
+| Como ganhava | Linha de metas: a 1ª pedia construir um negócio e dava o MegaShopping no Baú | Linha "Tenha seu Condomínio" de 5 metas; o prédio vinha no Baú na 1ª |
+| Construir | 8 de Energia e **3 amigos contratados** para inaugurar | 8 de Energia |
+| Guardar | No menu do prédio, botão de ver o interior e **Colocar**: o mapa mostra os negócios da cidade que podem entrar; escolher um e confirmar tira ele do mapa e guarda dentro | Igual: "Visualizar a planta" e **Colocar**, escolhendo uma residência da cidade |
+| Rendimento | Coleta **todos os negócios de uma vez**. Abastecer cobra a **soma dos Produtos** de todos os guardados (2 negócios de 200 = 400) | Coleta **todas as residências de uma vez**, gastando **1 de Energia** |
+| Extra | **Investidores** (vizinhos convidados) aumentam a coleta seguinte; ao coletar, os investidores saem. Vizinhos podiam **agitar** o shopping | — |
+| Níveis | Até o **nível 4**. Cada nível: **3 metas** e depois **3 contratações**; o desenho muda e cabem mais negócios | Até o **nível 4**, com metas "ecológicas" (comunidade verde, consumo consciente, orgânicos, energia renovável) e 3 contratações por nível |
+| Exemplos de metas de nível | Nível 2: ter uma loja de camisetas, coletar o shopping 2 vezes, colocar um parquinho perto. Nível 4: 3 investidores, colocar uma loja de videogames dentro, agitar o shopping de 2 vizinhos | Nível 2: ter floriculturas e colher Rosas; gastar mais de 12 mil de Ouro |
+| Vagas por nível | INCERTO (não achamos os números do MegaCity) | INCERTO |
+
+**Como era no CityVille** (base do MegaCity; wiki [Mall](https://cityville.fandom.com/wiki/Mall) e [Gated Community](https://cityville.fandom.com/wiki/Gated_Community), lidas em 2026-12-08):
+
+- **Shopping (Mall):** prêmio de missão no nível 22, 4x8, 10 de Energia para construir. Cinco andares; cada andar abre com materiais (5, 10, 15 e 20 de cada) e funcionários.
+  - Vagas: 4, 8, 12, 16 e 20 negócios.
+  - Bônus de Ouro: +5%, +10%, +15%, +20% e +25%.
+  - Abastecer cobra a soma dos Produtos; **coletar gasta 1 de Energia por negócio guardado**.
+  - O negócio que entra perde o que tinha acumulado. Coletar o shopping **não conta** para missões que pedem coletar aquele negócio.
+  - Só as decorações próprias de shopping dão bônus nele. Tirar o shopping do mapa manda ele para o inventário com os negócios dentro.
+- **Condomínio (Gated Community):** nível 30, 10.000 moedas, 8x8, 6 de Energia. Só aceita **residências de família** (cada condomínio aceita um grupo de casas).
+  - Três quadras, abertas com funcionários (ou 5 de moeda rara cada) e materiais.
+  - Vagas: 5, 10 e 15 casas. Bônus de aluguel: +5%, +10% e +15%.
+
+**Decisão do Old City (DECIDIDO, Thiago, 2026-12-08; ainda não implementado):**
+
+- **Shopping** guarda Negócios; **Condomínio** guarda Residências. Os dois vêm no Baú como prêmio de uma linha de missões ([missoes-e-progressao.md](missoes-e-progressao.md)), custam Energia para construir e são inaugurados com 3 funcionários.
+- **Guardar:** no menu do prédio, **Colocar** destaca no mapa as construções da classe certa; clicar numa e confirmar tira ela do mapa e a guarda, liberando o espaço. **Retirar** devolve ao Baú.
+- **Render:** uma coleta pega tudo o que está guardado. O Shopping cobra a soma dos Produtos para abastecer; o Condomínio gasta 1 de Energia por coleta, como no MegaCity, em vez de 1 por casa do CityVille.
+- **População:** as residências guardadas **continuam contando moradores**, como no CityVille.
+- **Níveis 1 a 4,** cada um com 3 missões e 3 contratações, como no MegaCity. Vagas (base CityVille): Shopping 4, 8, 12 e 16; Condomínio 5, 10, 15 e 20. Bônus de +5% por nível.
+- **Investidores** e **agitar** ficam para a fase online.
+- **Implementação futura:** o prédio guarda uma lista com os dados das construções dentro (`"stored": [...]`). Ações novas: `store_building` e `unstore_building`, validadas na `GameSim`.

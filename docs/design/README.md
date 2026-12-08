@@ -18,7 +18,8 @@ consulte o arquivo da mecânica antes de trabalhar nela e atualize-o quando algo
 | [recursos.md](recursos.md) | Recursos e moedas, e como ganhar e gastar cada um |
 | [construcoes.md](construcoes.md) | Os 6 tipos de construção (abas da loja) e a função de cada um |
 | [materiais.md](materiais.md) | Materiais de construção dos edifícios públicos e de onde vêm |
-| [progressao-e-expansao.md](progressao-e-expansao.md) | Níveis, missões, desbloqueios e expansão do terreno |
+| [progressao-e-expansao.md](progressao-e-expansao.md) | Níveis, desbloqueios e expansão do terreno |
+| [missoes-e-progressao.md](missoes-e-progressao.md) | Missões (metas): janela, ícones, tarefas, prêmios e a progressão do início ao fim |
 | [interface.md](interface.md) | HUD: barra de recursos, vizinhos, população, loja e baú |
 | [interacao-e-eventos.md](interacao-e-eventos.md) | O que substitui os amigos, eventos e bônus temporários |
 | [identidade.md](identidade.md) | Nome, estilo visual, idioma e modelo de venda |
