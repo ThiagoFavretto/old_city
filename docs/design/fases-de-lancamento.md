@@ -46,7 +46,7 @@ Regras da divisão:
 | Sistemas novos | **Trem** (18), **Shopping** (20), **Condomínio** (22), **Arena** (25), Rádio (22), Delegacia (24) |
 | Loja | Itens até o nível 30 (Joalheria, Cogumelos, Loja de chinelos, Cinema, Pimenta) |
 | Venda | **Grana pela Steam** e os kits ([identidade.md](identidade.md#modelo-de-venda-microtransações)) |
-| Fica para atualizações | Praia leste e Balneário (30), Aeroporto (28), Cartório (26), Coleções, eventos do calendário, fase online |
+| Fica para atualizações | Praia leste e Balneário (30), Aeroporto (28), Cartório (26), eventos do calendário, fase online |
 
 ### Fase 3: atualizações depois do lançamento
 
@@ -60,7 +60,7 @@ Os números (#) são os do [roadmap](roadmap-atualizacoes.md#atualizações-de-c
 | 2 | **Aeroporto Municipal** (#17) | Pista, torre, aviões com malas, Achados e perdidos que troca malas por prêmios e materiais; missão 7.5 | 28 |
 | 3 | **Cartório e Armazém** (#19 e #18) | Mudar o nome da cidade e dos negócios; guardar construções sem rendimento; missão 7.4 | 26 e 31 |
 | 4 | **Copa da Cidade** (#4) | O Campinho vira estádio em 4 níveis; coleção de jogadores | 8 em diante |
-| 5 | **Coleções** (sistema) e **Festival Japonês** (#16) | Itens que caem ao coletar e trocas por prêmios; casas japonesas e hotel. Depende das Coleções, hoje EM ABERTO | 32 |
+| 5 | **Coleções** (sistema) e **Festival Japonês** (#16) | Itens que caem ao coletar e trocas por prêmios; casas japonesas e hotel. O sistema de Coleções já existe (2026-12-08, [colecoes.md](colecoes.md)); o Festival traz a coleção dele | 32 |
 | 6 | **Monumento da Colheita** (#2) | Monumento que acelera as plantações; Sementes Mágicas | 34 |
 | 7 | **Festival do Rock** (#11) | Melhorias da Arena e decorações de festival | 36 |
 | 8 | **Rei do Mar** (#13) | Estátua da pesca, mergulhadores, Escola de mergulho | 38 |

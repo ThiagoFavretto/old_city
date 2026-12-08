@@ -10,6 +10,7 @@ const NAV_SIZE := Vector2(36, 32)
 
 enum NeighborAction { VISIT, GIFT }
 enum EditAction { MOVE, ROTATE, DEMOLISH }
+enum ChestAction { MATERIALS, COLLECTIONS }
 
 ## Ferramenta escolhida: id da loja (construir), "move", "rotate" ou "demolish" (remover).
 signal tool_selected(id: String)
@@ -24,6 +25,8 @@ var _nav: Dictionary = {}
 var _population: ResourcePill
 var _neighbor_menu: PopupMenu
 var _edit_menu: PopupMenu
+var _chest_menu: PopupMenu
+var _collections: CollectionWindow
 var _add_menu: PopupMenu
 var _add_ids: Array[String] = []
 var _menu_neighbor := {}
@@ -167,9 +170,10 @@ func _build_menu_box() -> PanelContainer:
 	var chest := IconButton.new(IconButton.Glyph.CHEST)
 	chest.name = "Chest"
 	chest.tooltip_text = "Baú: materiais e coleções"
+	chest.has_menu = true
 	chest.custom_minimum_size = Vector2(72, 50)
 	HudStyle.style_button(chest, HudStyle.CREAM, HudStyle.CREAM_HOVER, HudStyle.CREAM_PRESSED)
-	chest.pressed.connect(open_chest)
+	chest.pressed.connect(func() -> void: _popup_above(_chest_menu, _controls["chest"]))
 	top.add_child(chest)
 	_controls["chest"] = chest
 
@@ -241,6 +245,17 @@ func _build_menus() -> void:
 	_edit_menu.add_theme_font_size_override("font_size", 16)
 	_edit_menu.id_pressed.connect(_on_edit_action)
 	add_child(_edit_menu)
+
+	_chest_menu = PopupMenu.new()
+	_chest_menu.add_item("Materiais", ChestAction.MATERIALS)
+	_chest_menu.add_item("Coleções", ChestAction.COLLECTIONS)
+	_chest_menu.add_theme_font_size_override("font_size", 16)
+	_chest_menu.id_pressed.connect(func(id: int) -> void:
+		if id == ChestAction.COLLECTIONS:
+			open_collections()
+		else:
+			open_chest())
+	add_child(_chest_menu)
 
 
 func _build_toast() -> void:
@@ -444,11 +459,30 @@ func _on_shop_item(item: Dictionary) -> void:
 		_toast_soon("Construir %s: em breve." % item.get("name", ""))
 
 
+## Baú, opção Materiais: os itens guardados no inventário (Habilitações, Cafezinhos e materiais).
 func open_chest() -> void:
-	_open_window("Baú", [
-		{"tab": "Materiais", "subtitle": "Materiais de construção", "body": "Nenhum material ainda.\nOs materiais servem para concluir alguns edifícios públicos."},
-		{"tab": "Coleções", "subtitle": "Coleções", "body": "Em breve: ao coletar em alguns prédios podem cair itens de coleção.\nJunte os 5 itens diferentes de uma coleção para trocar por um prêmio."},
-	])
+	var lines: Array[String] = []
+	for id: String in ["permit", "coffee", "microphone", "ink_pen", "light_bulb", "bronze_plaque", "medieval_tower"]:
+		var n := sim.item_count(id) if sim else 0
+		if n > 0:
+			lines.append("%s: %d" % [sim.item_name(id, 2), n])
+	var body := "\n".join(lines) if not lines.is_empty() else "Nenhum item ainda."
+	body += "\n\nMateriais, Habilitações e Cafezinhos vêm das Coleções (Baú > Coleções)."
+	_open_window("Baú", [{"tab": "Materiais", "subtitle": "Itens guardados", "body": body}])
+
+
+## Baú, opção Coleções: a janela com 2 coleções por página.
+func open_collections() -> void:
+	if _window:
+		_window.close_window()
+	if _collections:
+		_collections.close_window()
+	_collections = CollectionWindow.new(sim)
+	_collections.closed.connect(func() -> void: _collections = null)
+	_collections.message.connect(toast)
+	add_child(_collections)
+	# O aviso de "Coleção trocada" aparece por cima da janela.
+	move_child(_toast, -1)
 
 
 func _open_window(title: String, pages: Array) -> void:
@@ -490,4 +524,7 @@ func bridge_controls() -> Dictionary:
 		out.merge(_shop.bridge_controls())
 	if _window:
 		out["window_tabs"] = _window.tabs.get_child_count()
+	out["collections_open"] = _collections != null
+	if _collections:
+		out["collections"] = _collections.bridge_controls()
 	return out

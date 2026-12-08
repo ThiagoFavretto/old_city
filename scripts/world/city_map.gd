@@ -680,6 +680,8 @@ func _draw() -> void:
 			continue
 		if b.has("tree"):
 			_draw_tree(b["cell"], b["tree"])
+		elif status.get(b["cell"], {}).get("site", false):
+			_draw_site(b)
 		else:
 			_draw_building(b["cell"], b["kind"], 1.0, b["rot"])
 			_draw_crop(b)
@@ -799,6 +801,21 @@ func _draw_bubble(tip: Vector2, icon: String, k: float) -> void:
 			draw_colored_polygon(PackedVector2Array([c + Vector2(-5 * k, -6 * k), c + Vector2(5 * k, -6 * k), c + Vector2(3 * k, -11 * k), c + Vector2(-3 * k, -11 * k)]), Color("4e9a3a"))
 			draw_line(c + Vector2(-5 * k, -6 * k), c + Vector2(5 * k, -6 * k), Color("2e6b22"), 2.0 * k)
 			_center_text(font, c + Vector2(0, 3 * k), "$", int(13 * k), Color.WHITE)
+		"build":
+			# Martelo: canteiro de obras esperando o clique da próxima etapa.
+			draw_line(c + Vector2(-8, 9) * k, c + Vector2(5, -4) * k, Color("8d6e63"), 4.0 * k)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -11) * k, c + Vector2(11, 0) * k, c + Vector2(7, 4) * k, c + Vector2(-4, -7) * k]), Color("607d8b"))
+		"ribbon":
+			# Fita de inauguração.
+			draw_line(c + Vector2(-12, 0) * k, c + Vector2(12, 0) * k, Color("e53935"), 4.0 * k)
+			draw_colored_polygon(PackedVector2Array([c, c + Vector2(-7, 10) * k, c + Vector2(-2, 10) * k]), Color("c62828"))
+			draw_colored_polygon(PackedVector2Array([c, c + Vector2(7, 10) * k, c + Vector2(2, 10) * k]), Color("c62828"))
+			draw_circle(c, 4 * k, Color("ffd54f"))
+		"road":
+			# Aviso de construção sem rua: placa vermelha com um trecho de rua.
+			draw_circle(c, 12 * k, Color("e53935"))
+			draw_rect(Rect2(c - Vector2(8, 4) * k, Vector2(16, 8) * k), Color("5a5a62"))
+			draw_line(c - Vector2(5, 0) * k, c + Vector2(5, 0) * k, Color("ffd54f"), 1.5 * k)
 		"products":
 			var box := Rect2(c - Vector2(10, 9) * k, Vector2(20, 18) * k)
 			draw_rect(box, Color("c58b4c"))
@@ -896,6 +913,29 @@ func _draw_expansions() -> void:
 
 
 ## Chão colorido da construção e o desenho dela por cima, do tamanho da área.
+## Canteiro de obras: chão de terra, o prédio apagado por trás e andaimes de madeira na frente.
+func _draw_site(b: Dictionary) -> void:
+	var s: Vector2i = b["size"]
+	var area := _area(b["cell"], s)
+	draw_colored_polygon(area, Color("a1887f"))
+	draw_polyline(_closed(area), Color("6d4c41"), 1.5)
+	_draw_building(b["cell"], b["kind"], 0.35, b["rot"])
+	var o := Vector2(b["cell"]) - Vector2(0.5, 0.5)
+	var wood := Color("8d6e63")
+	var h := 26.0 + 6.0 * maxf(s.x, s.y)
+	for corner: Vector2 in [o + Vector2(s.x, 0), o + Vector2(s), o + Vector2(0, s.y)]:
+		var p := grid_to_local(corner)
+		draw_line(p, p + Vector2(0, -h), wood, 3.0)
+	var a := grid_to_local(o + Vector2(s.x, 0))
+	var m := grid_to_local(o + Vector2(s))
+	var z := grid_to_local(o + Vector2(0, s.y))
+	for f in [0.35, 0.7]:
+		draw_line(a + Vector2(0, -h * f), m + Vector2(0, -h * f), wood, 2.5)
+		draw_line(m + Vector2(0, -h * f), z + Vector2(0, -h * f), wood, 2.5)
+	draw_line(a + Vector2(0, -h * 0.35), m + Vector2(0, -h * 0.7), Color(wood, 0.8), 1.5)
+	draw_line(m + Vector2(0, -h * 0.35), z + Vector2(0, -h * 0.7), Color(wood, 0.8), 1.5)
+
+
 func _draw_building(origin: Vector2i, kind: int, alpha: float, rot: int = 0) -> void:
 	var s := kind_size(kind, rot)
 	var area := _area(origin, s)

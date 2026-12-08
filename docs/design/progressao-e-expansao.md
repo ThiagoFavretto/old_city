@@ -83,8 +83,8 @@ DECIDIDO (Thiago, 2026-12-07): o mapa fica bloqueado e o jogador compra expansõ
 | Onde comprar | Loja, aba **Expansões** (cartão "Expansão de terreno"). Ao escolher o cartão, o mapa mostra as seções que podem ser compradas; clicar numa delas pede confirmação e compra |
 | Quais seções | Uma seção com parte bloqueada que tenha quadrados dentro da área inicial ou encoste (lado com lado) numa seção já comprada. O modo expansão marca só a parte bloqueada dela. Vale para terra, praia e água |
 | Tamanho da seção | DECIDIDO: 16x16 quadrados |
-| Preço | DECIDIDO: em Ouro, sobe a cada compra: 2.000, 5.000 (print do MegaCity, 2026-12-08), 10.500, 16.000, 22.500, 29.500... até 280.500 na última (`prices` em `data/expansions.json`) |
-| Outros requisitos | **DECIDIDO (Thiago, 2026-12-08), implementado:** só a **primeira** expansão pede só Ouro. Da segunda em diante pede Ouro **e Habilitações** (1 na segunda; a escada seguinte é PROVISÓRIA, ver [Habilitações](#habilitações-implementado-2026-12-08)). Sem nível, vizinhos nem população. Substitui a regra de "6 primeiras só com Ouro" de 2026-12-07 |
+| Preço | DECIDIDO: em Ouro, sobe a cada compra: 5.000 (print do MegaCity, 2026-12-08), 5.500, 10.500, 16.000, 22.500, 29.500... até 280.500 na última (`prices` em `data/expansions.json`). O preço de 2.000 da primeira saiu com a opção B abaixo |
+| Outros requisitos | **DECIDIDO (Thiago, 2026-12-08, opção B), implementado:** **toda** expansão pede Ouro **e Habilitações**, já a partir da primeira, como no CityVille: 1 na primeira, 2 na segunda... até 10 na décima, depois 12, 14, 16, 18 e 20 (escada do CityVille; ver [Habilitações](#habilitações-implementado-2026-12-08)). Sem nível, vizinhos nem população. Substitui a regra "só a primeira pede só Ouro", do mesmo dia |
 | Árvores na área comprada | Continuam lá; viram removíveis quando a seção é liberada (ver [construcoes.md](construcoes.md#árvores-obstáculo)) |
 
 ### O que o acervo mostra sobre as expansões (2026-12-07)
@@ -126,6 +126,10 @@ O Thiago lembrou (2026-12-07) que as primeiras expansões pediam **só Ouro**. O
 
 ### Habilitações (implementado, 2026-12-08)
 
+**Atualização (Thiago, 2026-12-08, opção B):** as Habilitações passam a ser pedidas **desde a primeira expansão** (5.000 de Ouro e 1 Habilitação), igual ao CityVille.
+`permits` em `data/expansions.json` agora é [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20] e a missão **Expandindo horizontes** voltou a abrir pelo nível (5).
+O texto abaixo explica a decisão anterior (primeira só com Ouro) e fica como histórico.
+
 **O que o Thiago viu no MegaCity:** a aba Expansões mostrava o cartão com **5.000 de Ouro** e o aviso "Necessário: Requer 1 habilitação",
 mas o jogador do vídeo já tinha uma expansão feita e ainda tinha a missão "Coloque uma Expansão 0/1" aberta.
 
@@ -151,7 +155,7 @@ só conta o que acontece **depois de aceitar** a missão. Então o jogador do v�
 - `permits` em `data/expansions.json`: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20], a escada do CityVille deslocada uma posição
   (a primeira é grátis). Só o 0 e o 1 têm fonte do MegaCity; o resto é **PROVISÓRIO**.
 - A Habilitação é um item do inventário (`inventory.permit` no estado), fora dos 5 recursos e do HUD.
-- Por enquanto a única fonte é a **Loja**, aba Expansões: 3 Granas cada (PROVISÓRIO). As outras fontes (coleções, um prédio de Grana com
+- **Fontes (2026-12-08):** a **coleção Cana-de-açúcar** ([colecoes.md](colecoes.md)), que dá 1 Habilitação a cada troca, e a **Loja**, aba Expansões, por 3 Granas cada (PROVISÓRIO). As outras fontes (coleções, um prédio de Grana com
   chance de dar Habilitação ao coletar, prêmios de missão) entram depois.
 - O cartão da expansão mostra "Necessário: Requer N Habilitação(ões)", como no MegaCity, e a compra avisa quando falta Habilitação.
 - A regra de praia e água pedirem mais Habilitações (tabela acima) continua no design, sem implementar.

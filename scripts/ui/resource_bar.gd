@@ -75,7 +75,9 @@ func _refresh() -> void:
 	var next := sim.energy_next_in()
 	if next > 0:
 		_energy.text += "  +1 em %s" % GameSim.format_time(next)
-	_energy.fill = float(energy) / energy_max if energy_max > 0 else 0.0
+	_energy.fill = minf(1.0, float(energy) / energy_max) if energy_max > 0 else 0.0
+	# Energia acima do máximo é permitida (prêmios, bônus): o texto fica verde, ex.: 14/10 (DECIDIDO 2026-12-08).
+	_energy.text_color = Color("7CFC6A") if energy > energy_max else Color.WHITE
 	_products.text = "%s/%s" % [format_number(r["products"]), format_number(r["products_max"])]
 	_xp.text = "NÍVEL %d" % r["level"]
 	_xp.fill = sim.level_progress()

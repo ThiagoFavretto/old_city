@@ -176,7 +176,7 @@ do sistema de XP (EM ABERTO em [progressao-e-expansao.md](progressao-e-expansao.
 | 2.3 | Campo | **Guardar a colheita** | Coloque 1 Silo pequeno; colha 8 vezes | 300 Ouro, 30 XP |
 | 2.4 | Comércio | **Bom apetite** (do MegaCity) | Tenha 1 Cafeteria e 1 Lanchonete; abasteça os dois; colete 5 negócios | 500 Ouro, 50 XP. Libera o **Correio** (existe, "Uma meta") |
 | 2.5 | Comércio | **Pão quentinho** | Tenha 1 Hortifrúti; plante 6 Milho | 400 Ouro, 40 XP. Libera a **Padaria** (existe, "Uma meta") |
-| 2.6 | Principal | **Expandindo horizontes** (nome do print do MegaCity) | Coloque uma Expansão. **DECIDIDO (Thiago, 2026-12-08):** aparece depois que o jogador compra a primeira expansão (que custa só Ouro); a tarefa conta só a próxima, que já pede Habilitação ([progressao-e-expansao.md](progressao-e-expansao.md#habilitações-implementado-2026-12-08)) | 500 Ouro, 50 XP |
+| 2.6 | Principal | **Expandindo horizontes** (nome do print do MegaCity) | Coloque uma Expansão. **DECIDIDO (Thiago, 2026-12-08, opção B):** volta a abrir no **nível 5**; como toda expansão pede Habilitação, a dica avisa que vai precisar de uma ([progressao-e-expansao.md](progressao-e-expansao.md#habilitações-implementado-2026-12-08)) | 500 Ouro, 50 XP |
 | 2.7 | Principal | **Cartas para todos** | Construa e inaugure o Correio | 800 Ouro, 80 XP, +2 Energia |
 
 #### Capítulo 3: Praça e futebol (níveis 6 a 12)

@@ -22,7 +22,7 @@ Detalhes e fontes em [referencia-megacity.md](referencia-megacity.md).
 |---|---|---|---|---|
 | **Ouro** | Moeda comum (equivale ao Mega Ouro) | Coleta nas Residências e nos Negócios, com bônus em % das Decorações (outras fontes EM ABERTO) | Construções, compras comuns e plantas para plantar (detalhes EM ABERTO) | Valor (ex.: 71.873) |
 | **Grana** | Moeda rara, o "cash" do jogo | EM ABERTO (sem dinheiro real? ver [identidade.md](identidade.md)) | Acelerar construções, comprar itens exclusivos e restaurar plantas estragadas | Valor (ex.: 2) |
-| **Energia** | Limite de ações (como no MegaCity) | Recarga de **+1 a cada 5 minutos**; prédios ou mecanismos que dão Energia (ver abaixo) | Cada coleta nas Residências e nos Negócios, cada colheita e limpar planta estragada (outras ações e quanto: EM ABERTO) | Atual/máximo com barra (ex.: 10/10) |
+| **Energia** | Limite de ações (como no MegaCity) | Recarga de **+1 a cada 5 minutos**; prédios ou mecanismos que dão Energia (ver abaixo) | Cada coleta nas Residências e nos Negócios, cada colheita e limpar planta estragada (outras ações e quanto: EM ABERTO) | Atual/máximo com barra (ex.: 10/10). **Acima do máximo é permitido (Thiago, 2026-12-08):** a barra fica cheia e o texto fica **verde**, ex.: 14/10 |
 | **Produtos** | Quantidade de comida guardada (produtos), com limite de armazenamento que os silos aumentam | Colheita das plantações (Agricultura) e pesca dos barcos (Barcos) | Os Negócios exigem Produtos para produzir Ouro | Atual/capacidade (ex.: 309/600) |
 | **XP** | Experiência; não se gasta, sobe o nível | Um pouco a cada coleta nas Residências e nos Negócios, a cada colheita e a cada clique de etapa de construção (outras fontes EM ABERTO) | — | Nível com barra de progresso (ex.: Nível 12) |
 

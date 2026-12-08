@@ -10,7 +10,7 @@ const TOOL_EXPAND := -4
 const TOOL_PLANT := -5
 ## Toda coleta, abastecimento ou colheita leva 3 segundos do clique até terminar, com uma barrinha (pedido do Thiago, 2026-12-08).
 const JOB_SECONDS := 3.0
-const JOB_LABELS := {"collect": "Arrecadando", "supply": "Abastecendo", "harvest": "Colhendo", "clear_crop": "Limpando"}
+const JOB_LABELS := {"collect": "Arrecadando", "supply": "Abastecendo", "harvest": "Colhendo", "clear_crop": "Limpando", "build_step": "Construindo", "inaugurate": "Inaugurando"}
 const MOVE_COLOR := Color("ffd54f")
 const ROTATE_COLOR := Color("4fc3f7")
 const REMOVE_COLOR := Color("ff5252")
@@ -54,6 +54,13 @@ func _ready() -> void:
 	city_map.bonus_target = func(id: String, crop: bool) -> bool:
 		var cat := sim.category(id)
 		return cat == "field" if crop else cat in ["residence", "business"]
+	# Moradores que nascem perto dos negócios e andam até eles (só visual): negócios que estão recebendo clientes.
+	($CityMap/Pedestrians as Pedestrians).shop_targets = func() -> Array[Rect2i]:
+		var out: Array[Rect2i] = []
+		for b: Dictionary in sim.buildings():
+			if sim.wants_customers(b):
+				out.append(sim.building_rect(b))
+		return out
 	_sync_map()
 	# Jogo novo (ou save de antes das árvores): sorteia as árvores-obstáculo em volta da cidade.
 	if not sim.has_trees():
@@ -404,6 +411,12 @@ func _finish_job(origin: Vector2i, action: String) -> void:
 		lines.append(["+%d XP" % int(result["xp"]), Color("64b5f6")])
 	if int(result.get("energy_bonus", 0)) > 0:
 		lines.append(["+%d Energia" % int(result["energy_bonus"]), Color("aed581")])
+	if result.has("collectible"):
+		lines.append(["+1 %s" % String(result["collectible"]["name"]), Color("ce93d8")])
+	if action == "build_step" and result.get("done", false):
+		lines.append(["Pronto!" if sim.category(sim.buildings()[sim.building_index_at(origin)]["id"]) != "public" else "Obra pronta! Inaugure", Color.WHITE])
+	if action == "inaugurate":
+		lines.append(["Inaugurado!", Color.WHITE])
 	if int(result.get("level_up", 0)) > 0:
 		lines.append(["Nível %d!" % int(sim.resources()["level"]), Color("ffffff")])
 		bottom_bar.toast("Subiu para o nível %d! Energia cheia e +%s de Ouro." % [int(sim.resources()["level"]), ResourceBar.format_number(int(sim.resources()["level"]) * 100)])
@@ -417,6 +430,7 @@ func _toast_error(error: String) -> void:
 		"sem produtos": bottom_bar.toast("Produtos insuficientes: plante e colha nos terrenos arados.")
 		"armazém cheio": bottom_bar.toast("Armazém cheio: use Produtos abastecendo negócios ou construa silos.")
 		"sem ouro": bottom_bar.toast("Ouro insuficiente.")
+		"sem rua": bottom_bar.toast("Sem rua: ligue a construção a uma Rua, Calçada ou Trilha (aba Decorações).")
 		"sem grana": bottom_bar.toast("Grana insuficiente.")
 		_: bottom_bar.toast(error.capitalize() + ".")
 
@@ -578,6 +592,49 @@ func bridge_focus(x: int, y: int) -> Array:
 ## Moradores andando nas calçadas: entidades, pessoas que representam e se estão em grupos.
 func bridge_pedestrians() -> Dictionary:
 	return ($CityMap/Pedestrians as Pedestrians).debug_state()
+
+
+## Coleções: id, nome, se é em breve, quantidades, prêmio e se está completa.
+func bridge_collections() -> Array:
+	var out: Array = []
+	for c: Dictionary in sim.collections_view():
+		out.append({"id": c["id"], "name": c["name"], "soon": c["soon"], "counts": c["counts"],
+			"reward": c["reward_text"], "complete": c["complete"], "sources": c["sources"].map(func(x: Dictionary) -> String: return x["id"])})
+	return out
+
+
+## Abre a janela das Coleções na página pedida (0 = primeira).
+func bridge_open_collections(page: int = 0) -> Dictionary:
+	bottom_bar.open_collections()
+	bottom_bar._collections.page = page
+	bottom_bar._collections._refresh()
+	return bottom_bar._collections.bridge_controls()
+
+
+## Só no Teste IA: muda as quantidades dos 5 itens de uma coleção, para testar a troca.
+func bridge_set_collectibles(id: String, counts: Array) -> Dictionary:
+	return sim.execute({"action": "debug_set_collectibles", "id": id, "counts": counts})
+
+
+## Troca uma coleção completa pelo prêmio, como o botão Trocar.
+func bridge_trade_collection(id: String) -> Dictionary:
+	var result := sim.execute({"action": "trade_collection", "id": id})
+	result["inventory"] = sim.state.get("inventory", {})
+	result["resources"] = sim.resources()
+	return result
+
+
+## Só visual, para ver os clientes no Teste IA (lá os negócios enchem na hora e não chamam clientes):
+## com on = true, todo negócio ligado à rua faz nascer clientes. Não muda o estado nem o save.
+func bridge_show_shoppers(on: bool) -> Dictionary:
+	var peds := $CityMap/Pedestrians as Pedestrians
+	peds.shop_targets = func() -> Array[Rect2i]:
+		var out: Array[Rect2i] = []
+		for b: Dictionary in sim.buildings():
+			if (on and sim.category(b["id"]) == "business" and sim.has_road(b)) or sim.wants_customers(b):
+				out.append(sim.building_rect(b))
+		return out
+	return peds.debug_state()
 
 
 ## Árvores-obstáculo: quantas há na área liberada e na bloqueada, e as da área liberada ([x, y, tipo]).

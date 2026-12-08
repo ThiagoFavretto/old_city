@@ -263,7 +263,7 @@ Vêm de missões, coletas com chance, presentes e Grana; na fase online, também
 | Pacotes de funcionários: linhas de metas próprias, 10 no começo e 30 a 50 depois (no MegaCity: 30 e 50) | DECIDIDO (2026-12-08) |
 | Quais edifícios pedem materiais e quais pedem funcionários | Regra DECIDIDA (igual ao MegaCity); falta a lista dos prédios sem fonte |
 | Loja de ferragens liberada por meta (DECIDIDO 2026-12-08); qual meta e em que nível | EM ABERTO (proposta: missão 4.5) |
-| Coleções: quais existem e o que cada uma dá | EM ABERTO (Thiago, 2026-12-08: fica para depois) |
+| Coleções: quais existem e o que cada uma dá | DECIDIDO e implementado em 2026-12-08: [colecoes.md](colecoes.md). Fast Food dá Microfone, Sorvetes dá Placa de Bronze, Padaria dá Lâmpada e Dia dos Namorados dá Caneta Tinteiro |
 | Itens das missões (Café, Assinatura, Mala, Habilitação, itens de evento) | PROPOSTA |
 | Funcionários e materiais por edifício: igual ao MegaCity (Cartório pede os dois) | DECIDIDO (2026-12-08) |
 | Troca de sobras: aeroporto com Achados e perdidos (malas por materiais), igual ao MegaCity, no futuro | DECIDIDO (2026-12-08) |

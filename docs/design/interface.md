@@ -28,7 +28,7 @@ Os 5 recursos, ver [recursos.md](recursos.md#hud-dos-recursos).
 | Ações do vizinho | Clique no cartão | **Visitar** e **Presentear** (DECIDIDO, Thiago, 2026-12-08, print do MegaCity) | As duas sem função por enquanto. O jogador não pode remover vizinhos |
 | Adicionar vizinho | Primeiro cartão do carrossel | Traz de volta um bot removido | Feito |
 | Mover / girar / remover | Menu de construção | Seta com submenu | Feito |
-| Baú | Menu de construção | Janela com as abas Materiais ([materiais.md](materiais.md)) e Coleções. No MegaCity o botão abria um menu pequeno com **Coleções** e **Baú**, e os materiais ficavam no Baú (print do Thiago, 2026-12-08) | Janela feita; conteúdo sem função |
+| Baú | Menu de construção | Abre um menu com **Materiais** (itens guardados: Habilitações, Cafezinhos e materiais) e **Coleções** ([colecoes.md](colecoes.md)). No MegaCity o botão abria um menu pequeno com **Coleções** e **Baú**, e os materiais ficavam no Baú (print do Thiago, 2026-12-08) | Implementado (2026-12-08) |
 | Loja | Menu de construção | Troca a barra de vizinhos pela barra da loja (ver abaixo) | Feito; abas e prédios ainda a definir |
 
 Os botões sem função mostram um aviso "em breve" na tela.
@@ -138,7 +138,7 @@ Esc no jogo (sem ferramenta escolhida) volta ao menu. No build final o Teste IA 
 | Presentes: quais itens, limite por dia, se os bots também mandam presentes | EM ABERTO |
 | Lista de desejos dos bots: o que eles pedem | EM ABERTO |
 | O que fica em Configurações (som, tela cheia, idioma...) | EM ABERTO |
-| Coleções: quais existem, de onde caem e os prêmios | EM ABERTO (Thiago, 2026-12-08: fica para depois) |
+| Coleções: quais existem, de onde caem e os prêmios | DECIDIDO e implementado em 2026-12-08: [colecoes.md](colecoes.md) |
 
 ### Abas da loja no MegaCity (acervo, 2026-12-07)
 

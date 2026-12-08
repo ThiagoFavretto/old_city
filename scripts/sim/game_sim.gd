@@ -18,6 +18,7 @@ const START_DATA := "res://data/start_city.json"
 const COLLECT_DATA := "res://data/collect.json"
 const MISSIONS_DATA := "res://data/missions.json"
 const TERRAIN_DATA := "res://data/terrain.json"
+const COLLECTIONS_DATA := "res://data/collections.json"
 const RESOURCE_KEYS: Array[String] = ["gold", "cash", "energy", "energy_max", "products", "products_max", "xp", "level"]
 
 ## Estado serializável: só tipos simples (números, textos, listas, dicionários).
@@ -40,6 +41,8 @@ var _shop_items := {}
 var _collect := {}
 var _limits := {}
 var _rng := RandomNumberGenerator.new()
+## data/collections.json: coleções, chance de queda e nomes dos itens de inventário.
+var _collections: Dictionary = {}
 ## Missões (data/missions.json): lista na ordem do arquivo e as linhas (personagem, cor).
 var _missions: Array = []
 var _mission_lines := {}
@@ -135,8 +138,18 @@ func _apply(command: Dictionary) -> Dictionary:
 	match String(command.get("action", "")):
 		"debug_set_resource":
 			result = _debug_set_resource(command)
+		"debug_set_collectibles":
+			if not test_mode:
+				result = _fail("só no Teste IA")
+			else:
+				state["collectibles"][String(command.get("id", ""))] = Array(command.get("counts", [0, 0, 0, 0, 0])).map(func(n: Variant) -> int: return int(n))
+				result = {"ok": true}
 		"buy_item":
 			result = _buy_item(command)
+		"build_step":
+			result = _build_step(command)
+		"inaugurate":
+			result = _inaugurate(command)
 		"add_neighbor":
 			result = _add_neighbor(command)
 		"spawn_trees":
@@ -167,6 +180,8 @@ func _apply(command: Dictionary) -> Dictionary:
 			result = _accept_mission(command)
 		"claim_mission":
 			result = _claim_mission(command)
+		"trade_collection":
+			result = _trade_collection(command)
 		_:
 			result = _fail("ação desconhecida: %s" % command.get("action", ""))
 	return result
@@ -304,7 +319,97 @@ func _place_building(command: Dictionary) -> Dictionary:
 		return paid
 	var b := {"id": id, "cell": [cell.x, cell.y], "rot": int(command.get("rot", 0)) % 2}
 	_init_building(b, false)
+	# Obra em etapas (DECIDIDO 2026-12-08): casas, negócios e edifícios públicos começam como canteiro de obras.
+	# O edifício público ainda precisa ser inaugurado. No Teste IA tudo fica pronto (e inaugurado) na hora.
+	if not test_mode and build_steps(id) > 0:
+		b["build"] = 0
+		if category(id) == "public":
+			b["opened"] = false
 	state["buildings"].append(b)
+	return {"ok": true}
+
+
+## Etapas de obra de um item da loja (data/collect.json, build_steps); 0 = fica pronto ao colocar.
+func build_steps(id: String) -> int:
+	var cat := category(id)
+	if not cat in ["residence", "business", "public"]:
+		return 0
+	var rule: Dictionary = _collect.get("build_steps", {})
+	var by_id: Dictionary = rule.get("by_id", {})
+	if cat == "public" and by_id.has(id):
+		return int(by_id[id])
+	var price := int(_shop_items.get(id, {}).get("price", 0))
+	for step: Array in rule.get("by_price", []):
+		if price <= int(step[0]):
+			return int(step[1])
+	return 0
+
+
+## A construção já saiu da obra.
+func is_built(b: Dictionary) -> bool:
+	return not b.has("build")
+
+
+## Construída e, se for edifício público, inaugurada (as do começo do jogo e de saves antigos já vêm prontas).
+func is_open(b: Dictionary) -> bool:
+	return is_built(b) and bool(b.get("opened", true))
+
+
+## Casas e negócios só funcionam ligados a Rua, Calçada ou Trilha (DECIDIDO 2026-12-08): pelo menos um lado da
+## construção encosta (lado com lado, sem diagonal) numa delas. As outras construções não precisam.
+## Negócio abastecido, ligado à rua e ainda sem todos os clientes: recebe clientes (e moradores andando até ele).
+func wants_customers(b: Dictionary) -> bool:
+	return category(b["id"]) == "business" and b.get("supplied", false) 		and float(b.get("served", 0.0)) < int(_shop_items.get(b["id"], {}).get("customers", 0)) and has_road(b)
+
+
+func has_road(b: Dictionary) -> bool:
+	if not category(b["id"]) in ["residence", "business"]:
+		return true
+	var r := building_rect(b)
+	var wide := r.grow_individual(1, 0, 1, 0)
+	var tall := r.grow_individual(0, 1, 0, 1)
+	for d: Dictionary in buildings():
+		if not _shop_items.get(d["id"], {}).get("connects", false):
+			continue
+		var dr := building_rect(d)
+		if dr.intersects(wide) or dr.intersects(tall):
+			return true
+	return false
+
+
+## Clique de etapa de obra, ex.: {"action": "build_step", "cell": [30, 31]}: gasta 1 de Energia e dá 1 XP.
+## Na última etapa a casa começa o cronômetro e o negócio fica esperando ser abastecido.
+func _build_step(command: Dictionary) -> Dictionary:
+	var i := building_index_at(_cell_arg(command.get("cell", [])))
+	if i < 0 or is_built(buildings()[i]):
+		return _fail("não há obra nesse lugar")
+	var b: Dictionary = buildings()[i]
+	var res := resources()
+	var cost := int(_collect.get("build_energy", 1))
+	if int(res["energy"]) < cost:
+		return _fail("sem energia")
+	res["energy"] = int(res["energy"]) - cost
+	var xp := int(_collect.get("build_xp", 1))
+	res["xp"] = int(res["xp"]) + xp
+	b["build"] = int(b["build"]) + 1
+	var done := int(b["build"]) >= build_steps(String(b["id"]))
+	if done:
+		b.erase("build")
+		_init_building(b, false)
+	return {"ok": true, "xp": xp, "done": done}
+
+
+## Inaugura um edifício público construído, ex.: {"action": "inaugurate", "cell": [30, 31]}.
+## Aumenta o limite de população e começa o cronômetro do imposto. PROVISÓRIO: ainda sem funcionários nem materiais.
+func _inaugurate(command: Dictionary) -> Dictionary:
+	var i := building_index_at(_cell_arg(command.get("cell", [])))
+	if i < 0:
+		return _fail("não há construção nesse lugar")
+	var b: Dictionary = buildings()[i]
+	if category(String(b["id"])) != "public" or not is_built(b) or is_open(b):
+		return _fail("não há edifício para inaugurar")
+	b["opened"] = true
+	b["t"] = now()
 	return {"ok": true}
 
 
@@ -388,6 +493,10 @@ func _collect_building(command: Dictionary) -> Dictionary:
 	var b: Dictionary = buildings()[i]
 	var item: Dictionary = _shop_items.get(b["id"], {})
 	var cat := category(b["id"])
+	if not is_open(b):
+		return _fail("a construção ainda não está pronta")
+	if not has_road(b):
+		return _fail("sem rua")
 	if cat == "business":
 		if not b.get("supplied", false) or float(b.get("served", 0.0)) < int(item.get("customers", 0)):
 			return _fail("ainda não está pronto")
@@ -415,7 +524,9 @@ func _collect_building(command: Dictionary) -> Dictionary:
 		b["served_at"] = now()
 	else:
 		b["t"] = now()
-	return {"ok": true, "gold": gold, "xp": xp, "energy_bonus": bonus, "bonus_pct": pct}
+	var result := {"ok": true, "gold": gold, "xp": xp, "energy_bonus": bonus, "bonus_pct": pct}
+	_drop_collectible(String(b["id"]), result)
+	return result
 
 
 ## Abastece um negócio com os Produtos do estoque, ex.: {"action": "supply", "cell": [30, 31]}. Não gasta Energia.
@@ -424,6 +535,10 @@ func _supply(command: Dictionary) -> Dictionary:
 	if i < 0 or category(buildings()[i]["id"]) != "business":
 		return _fail("não há negócio nesse lugar")
 	var b: Dictionary = buildings()[i]
+	if not is_built(b):
+		return _fail("a construção ainda não está pronta")
+	if not has_road(b):
+		return _fail("sem rua")
 	if b.get("supplied", false):
 		return _fail("já está abastecido")
 	var need := int(_shop_items[b["id"]].get("products", 0))
@@ -486,9 +601,11 @@ func _harvest(command: Dictionary) -> Dictionary:
 	res["xp"] = int(res["xp"]) + xp
 	var bonus := _roll(_collect.get("energy_bonus", {}).get("harvest", []), 0)
 	res["energy"] = int(res["energy"]) + bonus
+	var result := {"ok": true, "products": amount, "xp": xp, "energy_bonus": bonus}
+	_drop_collectible("crop:" + String(b["crop"]), result)
 	b["crop"] = ""
 	b["planted_at"] = 0
-	return {"ok": true, "products": amount, "xp": xp, "energy_bonus": bonus}
+	return result
 
 
 ## Limpa uma plantação estragada, ex.: {"action": "clear_crop", "cell": [30, 31]}.
@@ -511,6 +628,154 @@ func _clear_crop(command: Dictionary) -> Dictionary:
 	b["crop"] = ""
 	b["planted_at"] = 0
 	return {"ok": true, "gold": refund}
+
+
+# --- Coleções (docs/design/colecoes.md) ---
+# state["collectibles"] = {id da coleção: [quantos de cada um dos 5 itens]}.
+
+## Sorteia um item de coleção ao coletar (source = id da construção) ou colher (source = "crop:" + semente).
+## Caiu: soma no estado e põe "collectible" = {collection, item, name} no resultado. No Teste IA sempre cai.
+func _drop_collectible(source: String, result: Dictionary) -> void:
+	var options: Array = []
+	var anywhere: Array = []
+	for c: Dictionary in _collections.get("collections", []):
+		if source in c.get("sources", []):
+			options.append(c)
+		elif c.get("any", false):
+			anywhere.append(c)
+	var c: Dictionary = {}
+	if not options.is_empty() and (test_mode or _rng.randf() * 100.0 < float(_collections.get("drop_chance", 15))):
+		c = options[_rng.randi_range(0, options.size() - 1)]
+	else:
+		# Coleções que caem de qualquer coleta ou colheita (Cofrinho), cada uma com a chance dela.
+		for a: Dictionary in anywhere:
+			if _rng.randf() * 100.0 < float(a.get("drop_chance", 1)):
+				c = a
+				break
+	if c.is_empty():
+		return
+	var weights: Array = _collections.get("weights", [1, 1, 1, 1, 1])
+	var total := 0.0
+	for w: Variant in weights:
+		total += float(w)
+	var pick := _rng.randf() * total
+	var index := 0
+	for k in weights.size():
+		pick -= float(weights[k])
+		if pick < 0.0:
+			index = k
+			break
+	var counts := collection_counts(String(c["id"]))
+	counts[index] += 1
+	state["collectibles"][String(c["id"])] = counts
+	result["collectible"] = {"collection": String(c["id"]), "item": index, "name": String(c["items"][index])}
+
+
+## Quantos de cada item da coleção o jogador tem (sempre 5 números).
+func collection_counts(id: String) -> Array:
+	var saved: Array = state.get("collectibles", {}).get(id, [])
+	var out: Array = []
+	for k in 5:
+		out.append(int(saved[k]) if k < saved.size() else 0)
+	return out
+
+
+func _collection_def(id: String) -> Dictionary:
+	for c: Dictionary in _collections.get("collections", []):
+		if String(c["id"]) == id:
+			return c
+	return {}
+
+
+## Troca uma coleção completa pelo prêmio, ex.: {"action": "trade_collection", "id": "sugar_cane"}. Gasta 1 de cada item.
+func _trade_collection(command: Dictionary) -> Dictionary:
+	var id := String(command.get("id", ""))
+	var c := _collection_def(id)
+	if c.is_empty():
+		return _fail("coleção desconhecida: %s" % id)
+	var counts := collection_counts(id)
+	if counts.min() < 1:
+		return _fail("coleção incompleta")
+	for k in 5:
+		counts[k] -= 1
+	state["collectibles"][id] = counts
+	var reward: Dictionary = c.get("reward", {})
+	var res := resources()
+	res["gold"] = int(res["gold"]) + int(reward.get("gold", 0))
+	res["cash"] = int(res["cash"]) + int(reward.get("cash", 0))
+	res["xp"] = int(res["xp"]) + int(reward.get("xp", 0))
+	# A Energia do prêmio pode passar do máximo (DECIDIDO 2026-12-08).
+	res["energy"] = int(res["energy"]) + int(reward.get("energy", 0))
+	var items: Dictionary = reward.get("items", {})
+	for item: String in items:
+		state["inventory"][item] = item_count(item) + int(items[item])
+	return {"ok": true, "reward": reward, "text": reward_text(reward)}
+
+
+## Texto do prêmio de uma coleção, ex.: "+2 Energias", "1.000 de Ouro", "1 Habilitação".
+func reward_text(reward: Dictionary) -> String:
+	var parts: Array[String] = []
+	if int(reward.get("gold", 0)) > 0:
+		parts.append("%s de Ouro" % _thousands(int(reward["gold"])))
+	if int(reward.get("cash", 0)) > 0:
+		parts.append("%d de Grana" % int(reward["cash"]))
+	if int(reward.get("xp", 0)) > 0:
+		parts.append("%d XP" % int(reward["xp"]))
+	if int(reward.get("energy", 0)) > 0:
+		parts.append("+%d Energia%s" % [int(reward["energy"]), "s" if int(reward["energy"]) > 1 else ""])
+	var items: Dictionary = reward.get("items", {})
+	for item: String in items:
+		parts.append("%d %s" % [int(items[item]), item_name(item, int(items[item]))])
+	return ", ".join(parts)
+
+
+## Número com ponto de milhar, ex.: 1.200.
+static func _thousands(n: int) -> String:
+	var digits := str(absi(n))
+	var out := ""
+	while digits.length() > 3:
+		out = "." + digits.right(3) + out
+		digits = digits.left(digits.length() - 3)
+	return ("-" if n < 0 else "") + digits + out
+
+
+## Nome de um item de inventário (Habilitação, Cafezinho, materiais), no plural quando n > 1.
+func item_name(id: String, n: int = 1) -> String:
+	var name: String = String(_collections.get("item_names", {}).get(id, id))
+	if n <= 1:
+		return name
+	# Plural na primeira palavra: Habilitação -> Habilitações, Placa de Bronze -> Placas de Bronze.
+	var words := name.split(" ")
+	words[0] = words[0].trim_suffix("ão") + "ões" if words[0].ends_with("ão") else words[0] + "s"
+	return " ".join(words)
+
+
+## Coleções para a janela, na ordem do arquivo: [{id, name, color, soon, counts, items, reward, reward_text, complete,
+## sources: [{id, name, art, price, cash, lock}]}].
+func collections_view() -> Array:
+	var out: Array = []
+	for c: Dictionary in _collections.get("collections", []):
+		var sources: Array = []
+		for src: String in c.get("sources", []):
+			var item_id := src.trim_prefix("crop:")
+			var item: Dictionary = _shop_items.get(item_id, {})
+			if item.is_empty():
+				continue
+			var lock := ""
+			if not is_item_available(item_id):
+				lock = String(item.get("lock", ""))
+				if lock == "Uma meta":
+					lock = "Completar metas"
+				elif lock == "":
+					lock = "Nível %d" % int(item.get("level", 0))
+			sources.append({"id": item_id, "name": String(item.get("name", "")), "art": String(item.get("art", item_id)),
+				"price": int(item.get("price", 0)), "cash": int(item.get("cash", 0)), "lock": lock})
+		var counts := collection_counts(String(c["id"]))
+		out.append({"id": String(c["id"]), "name": String(c["name"]), "color": String(c.get("color", "90a4ae")),
+			"soon": bool(c.get("soon", false)), "any": bool(c.get("any", false)), "counts": counts, "items": c.get("items", []),
+			"reward": c.get("reward", {}), "reward_text": reward_text(c.get("reward", {})),
+			"complete": counts.min() >= 1, "sources": sources})
+	return out
 
 
 ## Sorteio de uma tabela [[valor, chance em %], ...]; sem tabela, devolve fallback.
@@ -561,7 +826,7 @@ func _advance() -> bool:
 	# Clientes: a cada minuto 1 cliente para cada 10 moradores, divididos entre os negócios abertos (DECIDIDO 2026-12-07).
 	var open: Array = []
 	for b: Dictionary in buildings():
-		if b.get("supplied", false) and float(b.get("served", 0.0)) < int(_shop_items.get(b["id"], {}).get("customers", 0)):
+		if wants_customers(b):
 			open.append(b)
 	if not open.is_empty():
 		var per_minute := float(state.get("population", 0)) / maxf(1.0, float(_collect.get("customers_per_residents", 10))) / open.size()
@@ -588,7 +853,8 @@ func _recalc_limits() -> void:
 		var item: Dictionary = _shop_items.get(b["id"], {})
 		if category(b["id"]) == "residence":
 			pop += int(item.get("population", 0))
-		pop_max += int(item.get("adds_population", 0))
+		if is_open(b):
+			pop_max += int(item.get("adds_population", 0))
 		storage += int(item.get("storage", 0))
 	state["population"] = pop
 	state["population_max"] = pop_max
@@ -699,10 +965,10 @@ func _task_progress(id: String, i: int) -> int:
 	var target: Variant = task.get("target", "")
 	match String(task["type"]):
 		"have", "inaugurate":
-			# PROVISÓRIO: sem obra nem inauguração, ter a construção no mapa conta como inaugurada.
+			# "Tenha" conta o que está no mapa (até em obra); "Inaugure" só o que já foi construído e inaugurado.
 			var count := 0
 			for b: Dictionary in buildings():
-				if _matches_item(String(b["id"]), target):
+				if _matches_item(String(b["id"]), target) and (String(task["type"]) == "have" or is_open(b)):
 					count += 1
 			return count
 		"population":
@@ -739,8 +1005,18 @@ func _count_mission_event(command: Dictionary, result: Dictionary) -> void:
 	var item_id := ""
 	match action:
 		"place_building":
-			types = ["place", "build"]
+			types = ["place"]
 			item_id = String(command.get("id", ""))
+			# Construção que fica pronta ao colocar (ou no Teste IA) conta também como construída.
+			var placed := building_index_at(_cell_arg(command.get("cell", [])))
+			if placed >= 0 and is_built(buildings()[placed]):
+				types.append("build")
+		"build_step":
+			if not result.get("done", false):
+				return
+			types = ["build"]
+			var i := building_index_at(_cell_arg(command.get("cell", [])))
+			item_id = String(buildings()[i]["id"]) if i >= 0 else ""
 		"collect", "supply", "harvest":
 			types = [action]
 			var i := building_index_at(_cell_arg(command.get("cell", [])))
@@ -958,7 +1234,23 @@ func crop_stage(b: Dictionary) -> String:
 ## "text": texto ao passar o mouse, "crop": semente plantada, "grown": 0..1, "withered": bool}.
 func building_status(b: Dictionary) -> Dictionary:
 	var item: Dictionary = _shop_items.get(b["id"], {})
-	var out := {"icon": "", "action": "", "text": "", "crop": "", "grown": 0.0, "withered": false}
+	var out := {"icon": "", "action": "", "text": "", "crop": "", "grown": 0.0, "withered": false, "site": false}
+	if not is_built(b):
+		var steps := build_steps(String(b["id"]))
+		out["icon"] = "build"
+		out["action"] = "build_step"
+		out["site"] = true
+		out["text"] = "Em obra: %d/%d etapas (1 de Energia cada)" % [int(b["build"]), steps]
+		return out
+	if not is_open(b):
+		out["icon"] = "ribbon"
+		out["action"] = "inaugurate"
+		out["text"] = "Pronto para inaugurar"
+		return out
+	if not has_road(b):
+		out["icon"] = "road"
+		out["text"] = "Sem rua: ligue com Rua, Calçada ou Trilha"
+		return out
 	match category(b["id"]):
 		"residence", "public":
 			if _has_timer(item):
@@ -1166,6 +1458,7 @@ func new_game() -> void:
 		"missions": {},
 		"unlocked_items": [],
 		"inventory": {},
+		"collectibles": {},
 		"neighbors": _default_neighbors(),
 		"buildings": _start_buildings(),
 		"expansions": [],
@@ -1263,6 +1556,15 @@ func _normalize(data: Dictionary) -> Dictionary:
 		for id: String in saved_inventory:
 			inventory[id] = int(saved_inventory[id])
 	data["inventory"] = inventory
+	var collectibles := {}
+	var saved_collectibles: Variant = data.get("collectibles", {})
+	if saved_collectibles is Dictionary:
+		for id: String in saved_collectibles:
+			var counts: Array = []
+			for n: Variant in saved_collectibles[id]:
+				counts.append(int(n))
+			collectibles[id] = counts
+	data["collectibles"] = collectibles
 	data["version"] = SAVE_VERSION
 	# A população e os limites são recalculados pela cidade depois de carregar (_recalc_limits).
 	for key: String in ["population", "population_max"]:
@@ -1309,6 +1611,7 @@ func _load_balance() -> void:
 	_collect = _read_json(COLLECT_DATA)
 	_limits = _read_json(RESOURCES_DATA)
 	_terrain = _read_json(TERRAIN_DATA)
+	_collections = _read_json(COLLECTIONS_DATA)
 	var mdata := _read_json(MISSIONS_DATA)
 	_missions = mdata.get("missions", [])
 	_mission_lines = mdata.get("lines", {})

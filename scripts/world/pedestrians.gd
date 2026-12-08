@@ -5,6 +5,8 @@ extends Node2D
 ## Quantos andam ao mesmo tempo depende da população das casas colocadas no mapa.
 ## Desempenho: nenhum nó por pessoa; o CityMap desenha só os que estão na tela, intercalados com as construções pela profundidade.
 ## Quando a cidade fica pesada (muita gente), cada entidade passa a valer GROUP_SIZE pessoas e aparece como um grupo andando.
+## Clientes: de tempos em tempos, cada negócio que está recebendo clientes faz nascer um morador numa calçada próxima,
+## que já nasce com o destino, anda pelas calçadas até a frente do negócio e some ao chegar (como no CityVille).
 
 ## Pessoas andando para cada morador das casas do mapa.
 const WALKERS_PER_RESIDENT := 0.5
@@ -21,15 +23,32 @@ const LANE := 0.25
 ## Tamanho do bonequinho: ~18 px de altura no zoom 100%, um pouco mais que um ladrilho da calçada.
 const FIGURE_SCALE := 1.6
 const SHIRTS: Array[Color] = [Color("e53935"), Color("1e88e5"), Color("43a047"), Color("fdd835"), Color("8e24aa"), Color("fb8c00"), Color("00acc1"), Color("f06292")]
+## Segundos entre um cliente e outro de cada negócio (sorteado entre os dois).
+const SHOP_INTERVAL := Vector2(4.0, 9.0)
+## Clientes indo ao mesmo negócio ao mesmo tempo, no máximo.
+const SHOP_MAX_EACH := 2
+## Teto de clientes andando na cidade inteira.
+const SHOP_MAX := 60
+## Distância (em trechos de calçada) de onde o cliente nasce até o negócio.
+const SHOP_HOPS := Vector2i(3, 10)
+## Distância máxima, em quadrados, da calçada até a beira do negócio para servir de entrada.
+const SHOP_REACH := 1.5
 const SKINS: Array[Color] = [Color("f5cba7"), Color("d7a17a"), Color("a5714c"), Color("6d4530")]
 
 @export var map: CityMap
+## Retângulos (na grade) dos negócios que estão recebendo clientes; a cena principal liga isso à GameSim.
+var shop_targets: Callable = func() -> Array[Rect2i]: return []
 
 ## Pontos de esquina da calçada (em quadrados do jogo) e vizinhos de cada um.
 var _nodes: PackedVector2Array = PackedVector2Array()
 var _links: Array[PackedInt32Array] = []
 ## Entidades andando: {from, to, t, life, shirt, skin, group, phase}.
+## Clientes têm ainda: shop (canto do negócio), path (esquinas que faltam), end (ponto na beira do negócio) e final (último trecho).
 var _walkers: Array[Dictionary] = []
+## Negócios recebendo clientes (relidos a cada segundo) e quanto falta para o próximo cliente de cada um.
+var _shops: Array[Rect2i] = []
+var _shop_wait: Dictionary = {}
+var _shop_refresh := 0.0
 var _target_people := 0
 var _spawn_wait := 0.0
 var _rng := RandomNumberGenerator.new()
@@ -85,6 +104,9 @@ func _rebuild() -> void:
 	# Caminho mudou: quem estava num trecho que sumiu é tirado.
 	var kept: Array[Dictionary] = []
 	for w in _walkers:
+		# Clientes têm o caminho inteiro calculado: com as calçadas mudadas, somem e nascem de novo.
+		if w.has("shop"):
+			continue
 		if w["from"] < _nodes.size() and w["to"] < _nodes.size() and _links[w["from"]].has(w["to"]):
 			kept.append(w)
 	_walkers = kept
@@ -134,24 +156,29 @@ func _process(delta: float) -> void:
 	# Ao trocar entre pessoas e grupos, os do jeito antigo não somem de uma vez: andam até acabar o tempo deles.
 	var same := 0
 	for w in _walkers:
-		if w["group"] == grouped:
+		if w["group"] == grouped and not w.has("shop"):
 			same += 1
 	_spawn_wait -= delta
 	if _spawn_wait <= 0.0 and same < _target_entities() and _walkers.size() < MAX_ENTITIES:
 		_spawn(grouped)
 		_spawn_wait = _rng.randf_range(0.2, 1.2)
+	_spawn_shoppers(delta)
 	var alive: Array[Dictionary] = []
 	for w in _walkers:
 		# Os do jeito antigo envelhecem 4x mais rápido para a troca não demorar.
 		w["life"] -= delta * (1.0 if w["group"] == grouped else 4.0)
 		w["phase"] += delta * 8.0
-		var a := _nodes[w["from"]]
-		var b := _nodes[w["to"]]
-		var length := maxf(a.distance_to(b), 0.01)
+		var leg := _leg(w)
+		var length := maxf(leg[0].distance_to(leg[1]), 0.01)
 		w["t"] += SPEED * delta / length
 		while w["t"] >= 1.0:
 			w["t"] -= 1.0
-			_next_leg(w)
+			if w.has("shop"):
+				if not _next_shop_leg(w):
+					w["life"] = 0.0
+					break
+			else:
+				_next_leg(w)
 		if w["life"] > 0.0:
 			alive.append(w)
 	_walkers = alive
@@ -169,6 +196,106 @@ func _spawn(grouped: bool) -> void:
 		"shirt": _rng.randi_range(0, SHIRTS.size() - 1), "skin": _rng.randi_range(0, SKINS.size() - 1),
 		"group": grouped, "phase": _rng.randf() * TAU,
 	})
+
+
+## Começo e fim do trecho que a entidade está andando (em quadrados do jogo).
+func _leg(w: Dictionary) -> PackedVector2Array:
+	var a := _nodes[w["from"]]
+	var b: Vector2 = w["end"] if w.get("final", false) else _nodes[w["to"]]
+	return PackedVector2Array([a, b])
+
+
+## Cliente chegou numa esquina: segue o caminho; no fim, anda até a beira do negócio. Devolve false quando chegou (some).
+func _next_shop_leg(w: Dictionary) -> bool:
+	if w["final"]:
+		return false
+	var path: Array = w["path"]
+	if path.is_empty():
+		w["from"] = w["to"]
+		w["final"] = true
+	else:
+		w["from"] = w["to"]
+		w["to"] = path.pop_front()
+	return true
+
+
+## A cada intervalo, cada negócio que recebe clientes faz nascer um cliente numa calçada próxima.
+func _spawn_shoppers(delta: float) -> void:
+	_shop_refresh -= delta
+	if _shop_refresh <= 0.0:
+		_shop_refresh = 1.0
+		_shops = shop_targets.call()
+	var going := {}
+	var total := 0
+	for w in _walkers:
+		if w.has("shop"):
+			going[w["shop"]] = int(going.get(w["shop"], 0)) + 1
+			total += 1
+	var waits := {}
+	for r in _shops:
+		var wait: float = float(_shop_wait.get(r.position, _rng.randf_range(0.5, 3.0))) - delta
+		if wait <= 0.0:
+			wait = _rng.randf_range(SHOP_INTERVAL.x, SHOP_INTERVAL.y)
+			if int(going.get(r.position, 0)) < SHOP_MAX_EACH and total < SHOP_MAX and _spawn_shopper(r):
+				total += 1
+		waits[r.position] = wait
+	_shop_wait = waits
+
+
+## Cria um cliente do negócio r: nasce numa esquina a alguns trechos da entrada e já sabe o caminho até lá.
+func _spawn_shopper(r: Rect2i) -> bool:
+	var area := Rect2(Vector2(r.position) - Vector2(0.5, 0.5), Vector2(r.size))
+	# Entrada: a esquina de calçada mais perto da beira do negócio.
+	var target := -1
+	var best := SHOP_REACH
+	for i in _nodes.size():
+		var d := _nodes[i].distance_to(_closest_in(area, _nodes[i]))
+		if d <= best and not _links[i].is_empty():
+			best = d
+			target = i
+	if target < 0:
+		return false
+	# Distância de cada esquina até a entrada, andando pelas calçadas (busca em largura a partir da entrada).
+	var dist := {target: 0}
+	var parent := {}
+	var queue: Array[int] = [target]
+	var far: Array[int] = []
+	var near: Array[int] = []
+	while not queue.is_empty():
+		var n: int = queue.pop_front()
+		var dn: int = dist[n]
+		if dn >= SHOP_HOPS.x:
+			far.append(n)
+		elif dn > 0:
+			near.append(n)
+		if dn >= SHOP_HOPS.y:
+			continue
+		for m in _links[n]:
+			if not dist.has(m):
+				dist[m] = dn + 1
+				parent[m] = n
+				queue.append(m)
+	var pool := far if not far.is_empty() else near
+	if pool.is_empty():
+		return false
+	var start: int = pool[_rng.randi_range(0, pool.size() - 1)]
+	var path: Array[int] = []
+	var n := start
+	while n != target:
+		n = parent[n]
+		path.append(n)
+	var to: int = path.pop_front()
+	_walkers.append({
+		"from": start, "to": to, "t": 0.0, "life": 300.0,
+		"shirt": _rng.randi_range(0, SHIRTS.size() - 1), "skin": _rng.randi_range(0, SKINS.size() - 1),
+		"group": false, "phase": _rng.randf() * TAU,
+		"shop": r.position, "path": path, "end": _closest_in(area, _nodes[target]), "final": false,
+	})
+	return true
+
+
+func _closest_in(area: Rect2, p: Vector2) -> Vector2:
+	return Vector2(clampf(p.x, area.position.x, area.end.x), clampf(p.y, area.position.y, area.end.y))
 
 
 ## Chegou na esquina: segue para um vizinho ao acaso, sem voltar (a não ser num beco sem saída).
@@ -189,7 +316,8 @@ func _next_leg(w: Dictionary) -> void:
 func visible_walkers(view: Rect2) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for w in _walkers:
-		var g: Vector2 = _nodes[w["from"]].lerp(_nodes[w["to"]], w["t"])
+		var leg := _leg(w)
+		var g: Vector2 = leg[0].lerp(leg[1], w["t"])
 		var p := map.grid_to_local(g)
 		if view.has_point(p):
 			out.append({"depth": g.x + g.y, "pos": p, "walker": w})
@@ -235,4 +363,6 @@ func debug_state() -> Dictionary:
 		"target_people": _target_people,
 		"grouped": grouped,
 		"sidewalk_points": _nodes.size(),
+		"shoppers": _walkers.filter(func(w: Dictionary) -> bool: return w.has("shop")).size(),
+		"shops_receiving": _shops.size(),
 	}

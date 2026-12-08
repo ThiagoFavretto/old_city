@@ -17,6 +17,7 @@ consulte o arquivo da mecânica antes de trabalhar nela e atualize-o quando algo
 | [ciclo-de-jogo.md](ciclo-de-jogo.md) | Gênero base, ciclo principal e sessões de jogo |
 | [recursos.md](recursos.md) | Recursos e moedas, e como ganhar e gastar cada um |
 | [construcoes.md](construcoes.md) | Os 6 tipos de construção (abas da loja) e a função de cada um |
+| [colecoes.md](colecoes.md) | Coleções: janela, itens, onde caem, regra de queda e prêmios |
 | [materiais.md](materiais.md) | Materiais de construção dos edifícios públicos e de onde vêm |
 | [progressao-e-expansao.md](progressao-e-expansao.md) | Níveis, desbloqueios e expansão do terreno |
 | [missoes-e-progressao.md](missoes-e-progressao.md) | Missões (metas): janela, ícones, tarefas, prêmios e a progressão do início ao fim |

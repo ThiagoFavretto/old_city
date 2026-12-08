@@ -1,0 +1,633 @@
+{
+	"_nota": "Coleções (docs/design/colecoes.md). Cada coleção tem 5 itens; ao coletar numa construção de sources (ou colher a plantação crop:id) há drop_chance % de cair 1 item, sorteado com weights (o último é o mais raro). Juntou 1 de cada: trade troca pelo reward (gold, xp, energy ou items no inventário) e gasta 1 de cada. soon = tema que ainda não existe no jogo (mostra Em breve). Nomes das coleções e dos itens: os dos prints do MegaCity que o Thiago mandou (2026-12-08); as das plantações sem print são do Old City. Números PROVISÓRIOS. any = cai de qualquer coleta de casa ou negócio e de qualquer colheita, com o drop_chance próprio da coleção (Cofrinho, a coleção difícil que dá Grana, DECIDIDA pelo Thiago em 2026-12-08); cash = Grana.",
+	"drop_chance": 15,
+	"weights": [
+		30,
+		25,
+		20,
+		15,
+		10
+	],
+	"item_names": {
+		"coffee": "Cafezinho",
+		"permit": "Habilitação",
+		"microphone": "Microfone",
+		"bronze_plaque": "Placa de Bronze",
+		"light_bulb": "Lâmpada",
+		"ink_pen": "Caneta Tinteiro",
+		"medieval_tower": "Torre Medieval"
+	},
+	"collections": [
+		{
+			"id": "medieval",
+			"name": "Coleção Medieval",
+			"items": [
+				"Picareta do Explorador",
+				"Escudo Mágico",
+				"Chave do Tesouro",
+				"Gema Preciosa",
+				"Poção Transformadora"
+			],
+			"reward": {
+				"items": {
+					"medieval_tower": 1
+				}
+			},
+			"sources": [],
+			"soon": true,
+			"color": "8d6e63"
+		},
+		{
+			"id": "airport",
+			"name": "Coleção Aeroporto",
+			"items": [
+				"Passagem Aérea",
+				"Passaporte",
+				"Painel de Voos",
+				"Buffet",
+				"Scanner"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [],
+			"soon": true,
+			"color": "42a5f5"
+		},
+		{
+			"id": "tomato",
+			"name": "Coleção Tomate",
+			"items": [
+				"Tomate Recheado",
+				"Suco de Tomate",
+				"Molho de Tomate",
+				"Ketchup",
+				"Pizza Napolitana"
+			],
+			"reward": {
+				"energy": 2
+			},
+			"sources": [
+				"crop:tomato"
+			],
+			"color": "e53935"
+		},
+		{
+			"id": "fashion",
+			"name": "Coleção Moda",
+			"items": [
+				"Revista",
+				"Manequim",
+				"Sapato",
+				"Maquiagem",
+				"Vestido"
+			],
+			"reward": {
+				"gold": 1000
+			},
+			"sources": [
+				"flip_flop_store",
+				"shoe_store"
+			],
+			"color": "ec407a"
+		},
+		{
+			"id": "family",
+			"name": "Coleção Família",
+			"items": [
+				"Álbum de Fotos",
+				"Desenho de Criança",
+				"Ventilador de Teto",
+				"Almoço de Domingo",
+				"Carro Familiar"
+			],
+			"reward": {
+				"items": {
+					"coffee": 3
+				}
+			},
+			"sources": [
+				"simple_house",
+				"family_house",
+				"contemporary_house",
+				"townhouse",
+				"country_house",
+				"suburb_house"
+			],
+			"color": "ff8a65"
+		},
+		{
+			"id": "ny",
+			"name": "Coleção NY",
+			"items": [
+				"Lembrança de NY",
+				"Pretzel",
+				"Táxi de NY",
+				"Mapa do Metrô",
+				"Placa da 5th Avenue"
+			],
+			"reward": {
+				"energy": 2
+			},
+			"sources": [
+				"brooklyn_house",
+				"balcony_building"
+			],
+			"soon": true,
+			"color": "ffca28"
+		},
+		{
+			"id": "coffee_shop",
+			"name": "Coleção Café",
+			"items": [
+				"Capuccino",
+				"Café Expresso",
+				"Bala de Café",
+				"Café Gelado",
+				"Grãos de Café"
+			],
+			"reward": {
+				"items": {
+					"coffee": 3
+				}
+			},
+			"sources": [
+				"cafe"
+			],
+			"color": "8d6e63"
+		},
+		{
+			"id": "simple",
+			"name": "Coleção Simples",
+			"items": [
+				"Cortina de Bolinhas",
+				"TV de Plasma",
+				"Abajur",
+				"Arranjo de Flor",
+				"Pufe"
+			],
+			"reward": {
+				"energy": 2
+			},
+			"sources": [
+				"simple_building",
+				"neighborhood_building"
+			],
+			"color": "78909c"
+		},
+		{
+			"id": "football",
+			"name": "Coleção Futebol",
+			"items": [
+				"Bola",
+				"Camisa",
+				"Luvas",
+				"Taça",
+				"Chuteira"
+			],
+			"reward": {
+				"gold": 1200
+			},
+			"sources": [
+				"sports_store"
+			],
+			"color": "43a047"
+		},
+		{
+			"id": "fast_food",
+			"name": "Coleção Fast Food",
+			"items": [
+				"Caixinha Feliz",
+				"Sorvete",
+				"Refrigerante",
+				"Brinde",
+				"Anel de Cebola"
+			],
+			"reward": {
+				"items": {
+					"microphone": 1
+				}
+			},
+			"sources": [
+				"snack_bar"
+			],
+			"color": "fb8c00"
+		},
+		{
+			"id": "ice_cream",
+			"name": "Coleção Sorvetes",
+			"items": [
+				"Casquinha",
+				"Sundae",
+				"Picolé",
+				"Vaca Preta",
+				"Banana Split"
+			],
+			"reward": {
+				"items": {
+					"bronze_plaque": 1
+				}
+			},
+			"sources": [
+				"ice_cream_shop"
+			],
+			"color": "f48fb1"
+		},
+		{
+			"id": "melon",
+			"name": "Coleção Melão",
+			"items": [
+				"Suco",
+				"Melão Picado",
+				"Melão Decorado",
+				"Geleia",
+				"Gelatina"
+			],
+			"reward": {
+				"energy": 2
+			},
+			"sources": [
+				"crop:melon"
+			],
+			"color": "c0ca33"
+		},
+		{
+			"id": "bakery",
+			"name": "Coleção Padaria",
+			"items": [
+				"Pão de Queijo",
+				"Leite",
+				"Bomba de Chocolate",
+				"Sonho",
+				"Pão Francês"
+			],
+			"reward": {
+				"items": {
+					"light_bulb": 1
+				}
+			},
+			"sources": [
+				"bakery"
+			],
+			"color": "d4a056"
+		},
+		{
+			"id": "valentines",
+			"name": "Coleção Dia dos Namorados",
+			"items": [
+				"Cesta de Piquenique",
+				"Rosas Vermelhas",
+				"Maçã do Amor",
+				"Cupido",
+				"Cartão Dia dos Namorados"
+			],
+			"reward": {
+				"items": {
+					"ink_pen": 1
+				}
+			},
+			"sources": [
+				"love_hotel"
+			],
+			"soon": true,
+			"color": "e91e63"
+		},
+		{
+			"id": "sugar_cane",
+			"name": "Coleção Cana-de-açúcar",
+			"items": [
+				"Etanol",
+				"Açúcar Mascavo",
+				"Rapadura",
+				"Caldo de Cana",
+				"Melado de Cana"
+			],
+			"reward": {
+				"items": {
+					"permit": 1
+				}
+			},
+			"sources": [
+				"crop:sugar_cane"
+			],
+			"color": "7cb342"
+		},
+		{
+			"id": "pineapple",
+			"name": "Coleção Abacaxi",
+			"items": [
+				"Abacaxi em Calda",
+				"Suco de Abacaxi",
+				"Bolo de Abacaxi",
+				"Espetinho de Abacaxi",
+				"Coroa de Abacaxi"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"crop:pineapple"
+			],
+			"color": "fdd835"
+		},
+		{
+			"id": "potato",
+			"name": "Coleção Batata",
+			"items": [
+				"Batata Frita",
+				"Purê",
+				"Batata Assada",
+				"Chips",
+				"Nhoque"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"crop:potato"
+			],
+			"color": "bcaaa4"
+		},
+		{
+			"id": "cocoa",
+			"name": "Coleção Cacau",
+			"items": [
+				"Fruto de Cacau",
+				"Nibs de Cacau",
+				"Barra de Chocolate",
+				"Achocolatado",
+				"Bombom"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"crop:cocoa"
+			],
+			"color": "6d4c41"
+		},
+		{
+			"id": "soy",
+			"name": "Coleção Soja",
+			"items": [
+				"Grão de Soja",
+				"Leite de Soja",
+				"Tofu",
+				"Molho Shoyu",
+				"Óleo de Soja"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"crop:soy"
+			],
+			"color": "aed581"
+		},
+		{
+			"id": "corn",
+			"name": "Coleção Milho",
+			"items": [
+				"Espiga",
+				"Pipoca",
+				"Pamonha",
+				"Curau",
+				"Fubá"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"crop:corn"
+			],
+			"color": "ffd54f"
+		},
+		{
+			"id": "roses",
+			"name": "Coleção Rosas",
+			"items": [
+				"Botão de Rosa",
+				"Buquê",
+				"Pétalas",
+				"Água de Rosas",
+				"Coroa de Flores"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"crop:roses"
+			],
+			"color": "d81b60"
+		},
+		{
+			"id": "carrot",
+			"name": "Coleção Cenoura",
+			"items": [
+				"Cenoura Ralada",
+				"Bolo de Cenoura",
+				"Suco de Cenoura",
+				"Sopa de Cenoura",
+				"Palito de Cenoura"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"crop:carrot"
+			],
+			"color": "ff7043"
+		},
+		{
+			"id": "mushrooms",
+			"name": "Coleção Cogumelos",
+			"items": [
+				"Champignon",
+				"Shiitake",
+				"Risoto",
+				"Estrogonofe",
+				"Cogumelo Recheado"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"crop:mushrooms"
+			],
+			"color": "a1887f"
+		},
+		{
+			"id": "pepper",
+			"name": "Coleção Pimenta",
+			"items": [
+				"Pimenta Dedo-de-moça",
+				"Pimenta Biquinho",
+				"Conserva de Pimenta",
+				"Geleia de Pimenta",
+				"Pimenta em Pó"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"crop:pepper"
+			],
+			"color": "c62828"
+		},
+		{
+			"id": "strawberry",
+			"name": "Coleção Morango",
+			"items": [
+				"Morango com Chocolate",
+				"Torta de Morango",
+				"Geleia de Morango",
+				"Milk-shake de Morango",
+				"Bombom de Morango"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"crop:strawberry"
+			],
+			"color": "ef5350"
+		},
+		{
+			"id": "watermelon",
+			"name": "Coleção Melancia",
+			"items": [
+				"Fatia de Melancia",
+				"Suco de Melancia",
+				"Picolé de Melancia",
+				"Salada de Frutas",
+				"Semente de Melancia"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"crop:watermelon"
+			],
+			"color": "66bb6a"
+		},
+		{
+			"id": "cotton",
+			"name": "Coleção Algodão",
+			"items": [
+				"Capulho",
+				"Fio de Algodão",
+				"Novelo",
+				"Camiseta de Algodão",
+				"Algodão-doce"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"crop:cotton"
+			],
+			"color": "b0bec5"
+		},
+		{
+			"id": "coffee",
+			"name": "Coleção Cafezal",
+			"items": [
+				"Muda de Café",
+				"Grão Verde",
+				"Saca de Café",
+				"Torrador",
+				"Moedor"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"crop:coffee"
+			],
+			"color": "795548"
+		},
+		{
+			"id": "beach",
+			"name": "Coleção Praieira",
+			"items": [
+				"Óculos de Sol",
+				"Cadeira de Praia",
+				"Guarda-Sol",
+				"Raquete de Frescobol",
+				"Concha"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"summer_house",
+				"stilt_house",
+				"beach_house",
+				"beachfront_condo"
+			],
+			"soon": true,
+			"color": "29b6f6"
+		},
+		{
+			"id": "luxury",
+			"name": "Coleção Luxo",
+			"items": [
+				"Relógio",
+				"Anel",
+				"Coroa",
+				"Medalhão",
+				"Perfume"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"garden_tower",
+				"lookout_residential",
+				"downtown_building",
+				"sail_tower"
+			],
+			"soon": true,
+			"color": "9575cd"
+		},
+		{
+			"id": "fishing",
+			"name": "Coleção Pesca",
+			"items": [
+				"Âncora",
+				"Timão",
+				"Cavalo-Marinho",
+				"Estrela-do-Mar",
+				"Salva-Vidas"
+			],
+			"reward": {
+				"xp": 20
+			},
+			"sources": [
+				"sun_ray_boat",
+				"atlantis_boat",
+				"sea_queen_boat"
+			],
+			"soon": true,
+			"color": "1e88e5"
+		},
+		{
+			"id": "piggy_bank",
+			"name": "Coleção Cofrinho",
+			"items": [
+				"Moeda Antiga",
+				"Nota Dobrada",
+				"Cofrinho de Porquinho",
+				"Bilhete Premiado",
+				"Barra de Ouro"
+			],
+			"reward": {
+				"cash": 3
+			},
+			"sources": [],
+			"any": true,
+			"drop_chance": 1,
+			"color": "f06292"
+		}
+	]
+}

@@ -35,8 +35,8 @@ O Thiago vai detalhar cada tipo a seguir: o que cada um gera, consome e custa. A
 
 | Tema | Decisão |
 |---|---|
-| Construção | Feita em **etapas** de clique. Por enquanto **não gasta Energia**. Cada clique de etapa **dá XP**, para dar a sensação de construir. Casas e negócios ficam prontos na última etapa. |
-| Ruas | **Obrigatórias:** o prédio precisa estar ligado a uma rua para funcionar. |
+| Construção | Feita em **etapas** de clique. Cada clique de etapa **dá XP**, para dar a sensação de construir. Casas e negócios ficam prontos na última etapa. (Energia por etapa: ver abaixo, opção A.) |
+| Ruas | **Obrigatórias:** o prédio precisa estar ligado a uma rua para funcionar. **Implementado (Thiago, 2026-12-08):** vale para **residências e negócios**; ligado = encostar lado com lado (não só na diagonal) numa **Rua, Calçada ou Trilha**. Sem ligação, a casa não deixa coletar, o negócio não abastece nem recebe clientes e aparece o ícone de rua com o texto "Sem rua". Edifícios públicos, decorações e plantações não precisam |
 | Casa inicial | Custa **300 de Ouro** e paga **100 de Ouro**. Os números de cada construção serão definidos depois, um por um. |
 | Decorações | Cada decoração tem **o seu próprio alcance** e **o seu próprio aumento de produção**, definidos depois, decoração por decoração. |
 | Espaço de plantio e boia | Os dois custam **100 de Ouro**. |
@@ -51,7 +51,16 @@ EM ABERTO na construção (o Thiago ainda não decidiu qual é melhor para o jog
 | C | Cronômetro entre as etapas e também um **limite de construções ao mesmo tempo** (como no Clash of Clans) |
 
 **Pela fonte (acervo, 2026-12-07):** no MegaCity construir gastava Energia (o MegaShopping pedia 8 de Energia para ser construído, o Condomínio também 8, e inaugurar o Balneário usava Energia). Isso aponta para a **opção A**; a escolha final continua com o Thiago.
-**DECIDIDO pela fonte (pesquisa, 2026-12-07):** um guia de lançamento do MegaCity (abril de 2011) diz que a Energia era usada para coletar e também para **construir** residências, negócios e edifícios públicos. Fica valendo a **opção A**: cada etapa de construção gasta 1 de Energia. Ainda não implementado (o protótipo coloca as construções prontas).
+**DECIDIDO pela fonte (pesquisa, 2026-12-07):** um guia de lançamento do MegaCity (abril de 2011) diz que a Energia era usada para coletar e também para **construir** residências, negócios e edifícios públicos. Fica valendo a **opção A**: cada etapa de construção gasta 1 de Energia.
+
+**Obras implementadas (Thiago, 2026-12-08: "igual ao MegaCity, etapas e Energia por etapa, cronômetro inicia depois de inaugurado"):**
+
+- Ao colocar, a construção vira **obra** (chão de terra, andaime e o prédio transparente). Cada clique é uma etapa (ação `build_step`), com a barrinha de 3 segundos: gasta **1 de Energia** e dá **1 XP** (`build_energy` e `build_xp` em `data/collect.json`). Quantas etapas: `build_steps` no mesmo arquivo, pela tabela de [Custos de construção que faltavam](#custos-de-construção-que-faltavam).
+- Casas e negócios ficam prontos na última etapa e o cronômetro (ou o abastecimento) começa só aí.
+- Edifícios públicos, na última etapa, ficam **prontos para inaugurar** (ícone de fita). Inaugurar (ação `inaugurate`) é um clique **grátis por enquanto**; os funcionários e materiais pedidos para inaugurar ([materiais.md](materiais.md)) entram depois. Só depois de inaugurado o prédio aumenta a população máxima e começa o cronômetro do imposto.
+- A missão "Construa" conta a obra terminada; a de inaugurar conta só os prédios inaugurados.
+- As construções que já estavam no mapa (cidade inicial e saves antigos) contam como prontas e inauguradas.
+- No Teste IA a obra é pulada: tudo já é colocado pronto e inaugurado.
 Antes disso valia: etapas grátis, sem cronômetro e sem limite. A Energia está em [recursos.md](recursos.md).
 
 ### Propostas que ainda aguardam o OK do Thiago
@@ -342,6 +351,13 @@ Nenhuma pessoa é um nó da cena; o mapa desenha só as que estão na tela, na o
 "quando você abre um negócio novo, muitos moradores vão até a loja" (wiki Businesses). Os turistas andavam pela cidade e gastavam o dobro.
 Não achamos documentado como eles escolhiam o caminho nem quantos apareciam por vez. O que o Thiago descreveu bate com isso;
 o que falta para ficar igual é ligar os moradores andando aos clientes dos negócios (pessoas indo até a loja e entrando), quando a mecânica de abastecer existir.
+
+**Moradores indo aos negócios (Thiago, 2026-12-08, implementado):** os clientes não precisam entrar de verdade (a conta dos clientes continua na GameSim, pelo horário), mas aparecem na rua, como no CityVille:
+
+- Cada negócio que está recebendo clientes (abastecido, ligado à rua e ainda sem todos os clientes) faz nascer um morador **de tempos em tempos** (a cada 4 a 9 segundos, sorteado), numa esquina de calçada a **3 a 10 trechos** de distância.
+- O morador **já nasce com o destino**: anda pelo caminho mais curto das calçadas até a frente do negócio e **some ao chegar** (entrou).
+- No máximo 2 indo ao mesmo negócio ao mesmo tempo, e 60 na cidade inteira. São pessoas sozinhas, mesmo quando os outros andam em grupos.
+- Só visual, em `scripts/world/pedestrians.gd`; os números ficam lá porque não são regra de jogo. No Teste IA os negócios enchem na hora e não chamam clientes; a ponte tem `bridge_show_shoppers(true)` para vê-los.
 
 **DECIDIDO (2026-12-06):** funcionam como no MegaCity.
 

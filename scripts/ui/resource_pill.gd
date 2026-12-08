@@ -25,6 +25,11 @@ const FONT_SIZE := 19
 	set(value):
 		fill = value
 		queue_redraw()
+## Cor do texto (ex.: verde quando a Energia passa do máximo).
+@export var text_color: Color = Color.WHITE:
+	set(value):
+		text_color = value
+		queue_redraw()
 @export var fill_color: Color = Color("f5a623"):
 	set(value):
 		fill_color = value
@@ -76,7 +81,7 @@ func _draw_text(area: Rect2) -> void:
 	var text_size := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE)
 	var pos := Vector2(area.position.x + (area.size.x - text_size.x) * 0.5, area.position.y + (area.size.y + font.get_ascent(FONT_SIZE) - font.get_descent(FONT_SIZE)) * 0.5)
 	draw_string_outline(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, 5, Color(0.05, 0.07, 0.12))
-	draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, Color.WHITE)
+	draw_string(font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, FONT_SIZE, text_color)
 
 
 func _draw_icon(at: Vector2) -> void:

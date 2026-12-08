@@ -433,13 +433,12 @@
 			"chapter": 2,
 			"line": "main",
 			"title": "Expandindo horizontes",
-			"level": 0,
-			"requires_expansions": 1,
+			"level": 5,
 			"requires": [
 				"right_place"
 			],
 			"story": "A cidade está ficando apertada. É hora de conquistar espaço novo!",
-			"hint": "Daqui em diante cada expansão pede Ouro e Habilitações. Compre a Habilitação e a Expansão na Loja (aba Expansões).",
+			"hint": "Cada expansão pede Ouro e Habilitações. Compre a Habilitação e a Expansão na Loja (aba Expansões).",
 			"tasks": [
 				{
 					"type": "expand",
