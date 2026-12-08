@@ -415,17 +415,17 @@ Bônus e alcance abaixo foram estimados pelo Claude e aprovados pelo Thiago (DEC
 | Pelicano | 1x1 | 25.000 | *6%* | *4* |
 | Galinha | 1x1 | 500 | *2%* | *3* |
 
-Nível para liberar cada decoração: EM ABERTO (por enquanto todas no nível 0).
+Nível para liberar cada decoração: DECIDIDO em 2026-12-08 (tabela abaixo).
 
 EM ABERTO:
 
 | Assunto | Status |
 |---|---|
 | Bônus e tamanho da área de cada decoração | **DECIDIDO (2026-12-06):** cada decoração tem os seus. Primeira leva na tabela acima, como proposta |
-| Existe limite para o bônus somado de um prédio? | EM ABERTO |
-| Um prédio conta se só parte dele está dentro da área? | EM ABERTO |
-| O bônus vale também para o XP da coleta? | EM ABERTO |
-| Nível para desbloquear cada decoração | EM ABERTO |
+| Existe limite para o bônus somado de um prédio? | **DECIDIDO (Thiago, 2026-12-08), implementado:** não, os bônus se somam sem teto (no CityVille chegavam a "centenas de por cento", wiki Bonus) |
+| Um prédio conta se só parte dele está dentro da área? | **DECIDIDO (Thiago, 2026-12-08), implementado:** sim, basta um quadrado dentro do alcance. Ao escolher a decoração, o jogo mostra o quadrado do alcance e contorna as construções que ganham o bônus |
+| O bônus vale também para o XP da coleta? | **DECIDIDO (Thiago, 2026-12-08), implementado:** não, só o Ouro (como no CityVille). Os animais aumentam os Produtos da colheita. O texto da construção mostra o bônus, ex.: "Pronto: 115 de Ouro (+15%)" |
+| Nível para desbloquear cada decoração | **DECIDIDO (Thiago, 2026-12-08), implementado:** pelo preço: até 500 de Ouro nível 1, até 2.500 nível 3, até 7.500 nível 6, acima nível 10. As de Grana e as de evento não pedem nível; Rua, Calçada e Trilha ficam no nível 0 |
 
 ### Árvores-obstáculo
 
@@ -584,7 +584,10 @@ EM ABERTO:
 - Alguns edifícios maiores (ex.: parque temático, estádio, monumento) têm **área de influência** que aumenta o Ouro das construções vizinhas, como uma superdecoração.
 - Alguns (ex.: prefeitura, banco) dão um **bônus diário** para coletar (Ouro, Energia ou itens colecionáveis).
 - **Não estragam e não consomem Produtos:** depois de inaugurados (e ligados a uma rua), ficam ativos para sempre, sem manutenção.
-- **Impostos (pela fonte (pesquisa, 2026-12-07)):** no MegaCity o jogador também **arrecadava impostos** dos edifícios públicos (ex.: Maternidade e Pronto-socorro), como coleta de Ouro com cronômetro. Valores e tempos: EM ABERTO.
+- **Impostos (pela fonte (pesquisa, 2026-12-07)):** no MegaCity o jogador também **arrecadava impostos** dos edifícios públicos (ex.: Maternidade e Pronto-socorro), como coleta de Ouro com cronômetro.
+  **DECIDIDO (Thiago, 2026-12-08), implementado,** como no CityVille (todo prédio comunitário pagava 250 a cada 24 h, wiki City Hall, Post Office, Grade School e Hospital):
+  **250 de Ouro a cada 24 horas em todos os edifícios públicos**, com o ícone do saco de dinheiro; as decorações não aumentam o imposto;
+  por enquanto rende assim que o prédio é colocado e, quando a inauguração existir, passa a render só depois dela. Energia, XP e chance de Energia da coleta seguem a tabela de coletas acima.
 - **Inauguração (pela fonte (pesquisa, 2026-12-07)):** a Prefeitura era inaugurada contratando um vizinho (ou pagando 10 de Grana); o Corpo de Bombeiros pedia materiais. Isso confirma a regra "funcionários **ou** materiais" de [materiais.md](materiais.md). Exceção: o Cartório pedia os dois (pesquisa de 2026-12-08 em [materiais.md](materiais.md)).
 
 **Aba Edifícios públicos da loja (pedido do Thiago em 2026-12-07).** Valores do Thiago; **(est.)** = estimado pelo Claude, aguardando o OK.
@@ -602,7 +605,7 @@ O desbloqueio por meta do Correio e da Delegacia vem da imagem da loja do MegaCi
 | Delegacia | 39.000 | 3x2 | 1.250 (est.) | Uma meta |
 
 A Prefeitura da loja é outro prédio, diferente de "Sua casa" (antes Casa do prefeito), única da cidade inicial.
-No protótipo o aumento de população ainda não é aplicado: os edifícios só são colocados no mapa.
+Implementado (2026-12-08): a população máxima é 120 mais o aumento de cada edifício público no mapa, e a população atual é a soma das residências.
 
 EM ABERTO:
 

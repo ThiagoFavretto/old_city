@@ -247,7 +247,7 @@ Vêm de missões, coletas com chance, presentes e Grana; na fase online, também
 | Café (cafezinho) | Viagens do trem: 1 café na de 2 h, 2 na de 4 h, 3 na de 6 h, 5 na de 8 h (pela fonte) | Plantação de Café, missões, presentes | O maquinista pedia café aos amigos (2011) |
 | Assinatura | Renomear a cidade ou um negócio no Cartório | Missões, presentes, vizinhos | Campanha de assinaturas do Cartório |
 | Mala | Trocar no Achados e perdidos do aeroporto por prêmios | Aviões que pousam | Malas do MegaAeroporto |
-| Habilitação | Expansões depois das 6 primeiras, praia e água | Missões, bônus diário, Grana | Habilitações das expansões ([progressao-e-expansao.md](progressao-e-expansao.md)) |
+| Habilitação | Expansões da segunda em diante, praia e água (implementado 2026-12-08) | Hoje só a Loja (3 Granas); depois missões, coleções, bônus diário e um prédio de Grana | Habilitações das expansões ([progressao-e-expansao.md](progressao-e-expansao.md)) |
 | Itens de evento | Missões do evento | Coletas durante o evento | Itens de metas de evento |
 
 ## EM ABERTO

@@ -76,8 +76,14 @@ Os números dos capítulos continuam ajustáveis no balanceamento.
 - Título, personagem (retrato), uma ou duas frases de história.
 - 1 a 3 tarefas com contador (ex.: "Coloque 2 Ruas 0/2"). Tarefa feita fica marcada.
 - Dica de onde achar cada coisa na loja. Clicar na tarefa abre a loja na aba certa e já escolhe o item.
-- Prêmio mostrado embaixo (ícones de Ouro, XP, Energia, item).
-- Botões: **Aceitar** (abertura) e **Receber prêmio** (quando tudo foi feito). Cada tarefa tem **Pular por N Grana** (a "multa" do MegaCity).
+- **O prêmio não aparece na janela da missão** (DECIDIDO, Thiago, 2026-12-08). No MegaCity a janela não dizia o que a missão dava
+  (no trem, o jogador só descobria que ganhou a Estação quando concluía). O CityVille fazia igual: a janela da meta mostrava só a tarefa e a dica,
+  e o prêmio aparecia na tela **"Meta concluída!"** (wiki do CityVille, imagens da meta Expansive Thinking).
+- As metas simples davam prêmio pequeno ao concluir: no CityVille, a Expansive Thinking dava 50 de Produtos; no MegaCity, Ouro, XP e Energia
+  pelo acervo (tabela de Prêmios abaixo). Não achamos print do MegaCity com a tela de conclusão, então os valores seguem a tabela.
+- Botões: **Aceitar** (abertura; fecha a janela) e **Fechar**. Quando tudo foi feito, clicar no ícone (que brilha) conclui a missão e abre a
+  **tela de conclusão**: "Missão concluída!", a lista do que o jogador ganhou e a subida de nível, se houver.
+  Cada tarefa tem **Pular por N Grana** (a "multa" do MegaCity, EM ABERTO).
 
 ### Ícones e caderno de missões
 
@@ -152,7 +158,8 @@ do sistema de XP (EM ABERTO em [progressao-e-expansao.md](progressao-e-expansao.
 
 | # | Linha | Missão | Tarefas | Prêmio e desbloqueio |
 |---|---|---|---|---|
-| 1.1 | Principal | **Bem-vindo, prefeito** | Dê nome à cidade; colete 1 aluguel numa casa da cidade inicial | 50 Ouro, 10 XP |
+| 1.1 | Principal | **Bem-vindo, prefeito** (tutorial) | Colete 1 aluguel numa casa e 1 lucro na Cafeteria da cidade inicial (dar nome à cidade fica para depois) | 50 Ouro, 5 XP (sobe para o nível 1) |
+| 1.1b | Principal | **O lugar certo** (continuação do tutorial, print do MegaCity) | Coloque a Prefeitura; finalize e inaugure a Prefeitura | 500 Ouro, 50 XP, +6 Energia. **DECIDIDO (Thiago, 2026-12-08):** vem logo depois do tutorial; as missões do capítulo 1 (1.2 a 1.7) só aparecem depois dela |
 | 1.2 | Comércio | **Hora do lanche** (a primeira do MegaCity) | Compre e coloque 1 Lanchonete; construa 1 Lanchonete; compre e coloque 2 Ruas | 100 Ouro, 15 XP. **DECIDIDO (Thiago, 2026-12-08):** a missão abre no **nível 1** e libera a Lanchonete na hora, antes do nível 2 da loja |
 | 1.3 | Moradores | **Chegam vizinhos** (o ícone do casal) | Coloque 2 Casas simples; colete aluguel 3 vezes | 100 Ouro, 15 XP |
 | 1.4 | Campo | **Horta da Cida** | Coloque 4 Terrenos arados; plante 4 Tomates; colha 4 | 50 Ouro, 15 XP, +2 Energia |
@@ -164,12 +171,12 @@ do sistema de XP (EM ABERTO em [progressao-e-expansao.md](progressao-e-expansao.
 
 | # | Linha | Missão | Tarefas | Prêmio e desbloqueio |
 |---|---|---|---|---|
-| 2.1 | Principal | **A bandeira da cidade** | Coloque 1 Mastro com bandeira perto da Sua casa | 200 Ouro, 25 XP. Libera a Prefeitura (existe) |
-| 2.2 | Principal | **Prefeitura de pé** | Coloque e construa a Prefeitura; inaugure (contratar 1 funcionário ou 10 Grana, como no MegaCity) | 500 Ouro, 50 XP, +6 Energia. Aumenta o limite de população |
+| 2.1 | Principal | **A bandeira da cidade** | Coloque 1 Mastro com bandeira perto da Sua casa | 200 Ouro, 25 XP (a Prefeitura já vem do tutorial) |
+| 2.2 | Principal | ~~Prefeitura de pé~~ | Virou a **O lugar certo** (1.1b) | — |
 | 2.3 | Campo | **Guardar a colheita** | Coloque 1 Silo pequeno; colha 8 vezes | 300 Ouro, 30 XP |
 | 2.4 | Comércio | **Bom apetite** (do MegaCity) | Tenha 1 Cafeteria e 1 Lanchonete; abasteça os dois; colete 5 negócios | 500 Ouro, 50 XP. Libera o **Correio** (existe, "Uma meta") |
 | 2.5 | Comércio | **Pão quentinho** | Tenha 1 Hortifrúti; plante 6 Milho | 400 Ouro, 40 XP. Libera a **Padaria** (existe, "Uma meta") |
-| 2.6 | Principal | **Mais espaço** | Compre 1 expansão de terreno | 500 Ouro, 50 XP |
+| 2.6 | Principal | **Expandindo horizontes** (nome do print do MegaCity) | Coloque uma Expansão. **DECIDIDO (Thiago, 2026-12-08):** aparece depois que o jogador compra a primeira expansão (que custa só Ouro); a tarefa conta só a próxima, que já pede Habilitação ([progressao-e-expansao.md](progressao-e-expansao.md#habilitações-implementado-2026-12-08)) | 500 Ouro, 50 XP |
 | 2.7 | Principal | **Cartas para todos** | Construa e inaugure o Correio | 800 Ouro, 80 XP, +2 Energia |
 
 #### Capítulo 3: Praça e futebol (níveis 6 a 12)

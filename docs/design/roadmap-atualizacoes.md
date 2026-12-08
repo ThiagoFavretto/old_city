@@ -121,5 +121,5 @@ EM ABERTO:
 | Assunto | Status |
 |---|---|
 | Ordem e frequência das atualizações | DECIDIDO (2026-12-08) |
-| Quais entram no lançamento e quais vêm depois | EM ABERTO |
+| Quais entram no lançamento e quais vêm depois | DECIDIDO (2026-12-08) em [fases-de-lancamento.md](fases-de-lancamento.md) |
 | Números de cada atualização | EM ABERTO, definidos na hora de fazer |

@@ -25,7 +25,7 @@ Os 5 recursos, ver [recursos.md](recursos.md#hud-dos-recursos).
 | População | Acima da barra, à esquerda | "Pop.: atual/limite" com ícone de moradores. Não é um dos 5 recursos | Feito (limite inicial 120) |
 | Configurações | Acima da barra, à direita | Engrenagem | Sem função por enquanto |
 | Carrossel de vizinhos | Barra de baixo, à esquerda | Cartão "Adicionar vizinho" e um cartão por vizinho: nome, retrato e nível. Setas: um, uma página, até o fim | Feito |
-| Ações do vizinho | Clique no cartão | Visitar, Enviar presente, Lista de desejos, Remover vizinho | Remover funciona; as outras sem função por enquanto |
+| Ações do vizinho | Clique no cartão | **Visitar** e **Presentear** (DECIDIDO, Thiago, 2026-12-08, print do MegaCity) | As duas sem função por enquanto. O jogador não pode remover vizinhos |
 | Adicionar vizinho | Primeiro cartão do carrossel | Traz de volta um bot removido | Feito |
 | Mover / girar / remover | Menu de construção | Seta com submenu | Feito |
 | Baú | Menu de construção | Janela com as abas Materiais ([materiais.md](materiais.md)) e Coleções. No MegaCity o botão abria um menu pequeno com **Coleções** e **Baú**, e os materiais ficavam no Baú (print do Thiago, 2026-12-08) | Janela feita; conteúdo sem função |
@@ -109,13 +109,26 @@ Como no MegaCity, a cidade já vem com ruas, casas, um negócio e a plantação 
 | Lista de desejos | Mostra os materiais que o amigo marcou como prioridade para terminar obras ou missões |
 | Remover vizinho | Tira o amigo da lista |
 
-**DECIDIDO (2026-12-06):** um bot removido pode voltar: o jogador clica em **Adicionar vizinho** e escolhe um dos bots removidos.
-Se todos já estão na lista, aparece o aviso de que os amigos da Steam chegam na fase online.
+**DECIDIDO (Thiago, 2026-12-08):** por enquanto o menu do vizinho tem só **Visitar** e **Presentear**, como no print do MegaCity.
+Enviar presente virou Presentear; Lista de desejos e Remover vizinho saíram, e o jogador não pode remover vizinhos
+(a regra de trazer de volta um bot removido, de 2026-12-06, deixa de valer; Adicionar vizinho fica para os amigos da Steam na fase online).
 
 ### Coleções
 
 **DECIDIDO (2026-12-06):** existem. Algumas construções específicas (ex.: um cinema) têm chance de dar um item da sua coleção ao coletar.
 Juntando os 5 itens diferentes, a coleção é trocada por um prêmio. Detalhes mais para frente.
+
+### Menu inicial
+
+**DECIDIDO (Thiago, 2026-12-08), implementado:** ao abrir, o jogo mostra três opções:
+
+| Opção | O que faz |
+|---|---|
+| **Novo jogo** | Começa do zero com a cidade inicial (`data/start_city.json`), no save do jogador. Se já existe uma cidade salva, pede confirmação antes de apagar |
+| **Continuar** | Carrega a cidade salva do jogador (mostra o nível). Fica apagado se ainda não há save. Toda a progressão é gravada a cada ação |
+| **Teste IA** | Save separado, só para os testes da IA pela ponte de depuração. Constrói qualquer coisa sem pagar nem desbloquear, sem limite de população, com Energia sempre cheia e cronômetros, plantações e clientes instantâneos (a barrinha de coleta dura 0,3 s). Uma faixa "TESTE IA" aparece no topo |
+
+Esc no jogo (sem ferramenta escolhida) volta ao menu. No build final o Teste IA pode sair do menu (EM ABERTO).
 
 ## EM ABERTO
 
