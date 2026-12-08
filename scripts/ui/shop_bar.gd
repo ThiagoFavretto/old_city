@@ -16,10 +16,16 @@ const PAGE_BUTTON := Vector2(40, 44)
 var panel_height := 142.0
 ## Preço da próxima expansão (muda a cada compra), mostrado no cartão da aba Expansões.
 var expansion_price := 0
+## Habilitações que a próxima expansão pede (data/expansions.json, permits).
+var expansion_permits := 0
+## Modo Teste IA: nada fica bloqueado na loja.
+var free := false
 var player_level := 0:
 	set(value):
 		player_level = value
 		_refresh_cards()
+## Itens liberados por missões: aparecem sem cadeado, mesmo antes do nível ou com "Uma meta".
+var unlocked: Array = []
 
 var _tabs_data: Array = []
 var _current := 0
@@ -163,6 +169,13 @@ func select_tab(index: int) -> void:
 	_refresh_cards()
 
 
+func select_tab_id(tab_id: String) -> void:
+	for i in _tabs_data.size():
+		if String(_tabs_data[i].get("id", "")) == tab_id:
+			select_tab(i)
+			return
+
+
 func current_tab() -> int:
 	return _current
 
@@ -207,9 +220,13 @@ func _refresh_cards() -> void:
 		if item.get("expansion", false):
 			item = item.duplicate()
 			item["price"] = expansion_price
+			if expansion_permits > 0:
+				item["note"] = "Requer %d Habilitaç%s" % [expansion_permits, "ão" if expansion_permits == 1 else "ões"]
 		var card := ShopCard.new()
 		var level := int(item.get("level", 1))
 		var lock: String = str(item.get("lock", "")) if player_level >= level else "Nível %d" % level
+		if free or String(item.get("id", "")) in unlocked:
+			lock = ""
 		card.setup(item, lock)
 		card.pressed.connect(_on_card_pressed.bind(card))
 		_cards_box.add_child(card)

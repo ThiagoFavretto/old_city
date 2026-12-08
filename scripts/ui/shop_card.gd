@@ -47,6 +47,16 @@ func _draw() -> void:
 			while fit > 8 and font.get_string_size(locked_text, HORIZONTAL_ALIGNMENT_LEFT, -1, fit).x > veil.size.x - 6:
 				fit -= 1
 			_centered(font, locked_text, fit, veil.position.y + 26, HudStyle.YELLOW)
+	elif String(item.get("note", "")) != "":
+		# Aviso que não bloqueia (ex.: a expansão "Requer 1 Habilitação").
+		var veil := Rect2(art.position + Vector2(8, 4), Vector2(art.size.x - 16, 30))
+		HudStyle.box(Color(0.15, 0.18, 0.24, 0.85), 6).draw(get_canvas_item(), veil)
+		_centered(font, "Necessário", 11, veil.position.y + 12, Color.WHITE)
+		var note := String(item["note"])
+		var note_size := 11
+		while note_size > 8 and font.get_string_size(note, HORIZONTAL_ALIGNMENT_LEFT, -1, note_size).x > veil.size.x - 6:
+			note_size -= 1
+		_centered(font, note, note_size, veil.position.y + 26, HudStyle.YELLOW)
 
 	# Preço em Grana (campo cash) usa pílula cinza-escura e uma nota verde; em Ouro, pílula verde e moeda.
 	var in_cash := item.has("cash")

@@ -40,6 +40,12 @@ func _ready() -> void:
 	if sim:
 		sim.state_changed.connect(_refresh)
 		_refresh()
+		# O tempo até a próxima Energia muda a cada segundo, mesmo sem ação do jogador.
+		var timer := Timer.new()
+		timer.wait_time = 1.0
+		timer.autostart = true
+		timer.timeout.connect(_refresh)
+		add_child(timer)
 
 
 func _add_pill(row: HBoxContainer, icon: ResourcePill.Icon, width: float) -> ResourcePill:
@@ -66,6 +72,9 @@ func _refresh() -> void:
 	_gold.text = format_number(r["gold"])
 	_cash.text = format_number(r["cash"])
 	_energy.text = "%d/%d" % [energy, energy_max]
+	var next := sim.energy_next_in()
+	if next > 0:
+		_energy.text += "  +1 em %s" % GameSim.format_time(next)
 	_energy.fill = float(energy) / energy_max if energy_max > 0 else 0.0
 	_products.text = "%s/%s" % [format_number(r["products"]), format_number(r["products_max"])]
 	_xp.text = "NÍVEL %d" % r["level"]

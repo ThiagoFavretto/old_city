@@ -1,0 +1,1117 @@
+{
+	"_nota": "Missões do beta, capítulos 1 a 5 até o nível 20 (docs/design/missoes-e-progressao.md e fases-de-lancamento.md). requires = missões que precisam estar concluídas; level = nível mínimo; sector = seção do mapa que precisa estar comprada (ex.: a área do Campinho). Tarefas: place/build/inaugurate (colocar; obra e inauguração ainda contam como colocar), collect (residence, business, public, any ou id), supply, plant, harvest, clear_tree, expand (any, beach ou water), have (id, lista de ids ou tab:aba), population, products, distinct_businesses; hire, materials e collect_boats ainda não contam (sistemas futuros). As de evento contam só depois de aceitar; have/population/products contam o que já existe. unlock = itens da loja liberados no prêmio; unlock_on_accept = liberados ao aceitar.",
+	"lines": {
+		"main": {
+			"name": "Principal",
+			"character": "Lia",
+			"color": "1e88e5"
+		},
+		"commerce": {
+			"name": "Comércio",
+			"character": "Seu Bento",
+			"color": "ef6c00"
+		},
+		"residents": {
+			"name": "Moradores",
+			"character": "Dona Zezé e Seu Quim",
+			"color": "8e24aa"
+		},
+		"farm": {
+			"name": "Campo",
+			"character": "Cida",
+			"color": "558b2f"
+		},
+		"works": {
+			"name": "Obras",
+			"character": "Tonho",
+			"color": "f9a825"
+		},
+		"coast": {
+			"name": "Litoral",
+			"character": "Capitã Marina",
+			"color": "00838f"
+		},
+		"services": {
+			"name": "Serviços",
+			"character": "Dra. Helena e Sargento Lopes",
+			"color": "c62828"
+		}
+	},
+	"missions": [
+		{
+			"id": "welcome",
+			"chapter": 1,
+			"line": "main",
+			"title": "Bem-vindo, prefeito",
+			"level": 0,
+			"requires": [],
+			"story": "Que bom que você chegou! A cidade é pequena, mas já tem moradores e uma cafeteria. Vamos começar recolhendo o que eles têm para você.",
+			"hint": "Clique na casa com a moeda e na Cafeteria com o saco de dinheiro.",
+			"tasks": [
+				{
+					"type": "collect",
+					"target": "residence",
+					"count": 1,
+					"text": "Colete o aluguel de uma casa"
+				},
+				{
+					"type": "collect",
+					"target": "business",
+					"count": 1,
+					"text": "Colete o lucro de um negócio"
+				}
+			],
+			"reward": {
+				"gold": 50,
+				"xp": 5
+			}
+		},
+		{
+			"id": "right_place",
+			"chapter": 1,
+			"line": "main",
+			"title": "O lugar certo",
+			"level": 0,
+			"requires": [
+				"welcome"
+			],
+			"story": "Uma cidade de verdade precisa de um lugar para o prefeito trabalhar. Vamos erguer a Prefeitura!",
+			"hint": "Os Edifícios públicos aumentam o limite de população. A Prefeitura fica na Loja, na aba Edifícios públicos.",
+			"tasks": [
+				{
+					"type": "place",
+					"target": "city_hall",
+					"count": 1,
+					"text": "Coloque a Prefeitura"
+				},
+				{
+					"type": "inaugurate",
+					"target": "city_hall",
+					"count": 1,
+					"text": "Finalize e inaugure a Prefeitura"
+				}
+			],
+			"reward": {
+				"gold": 500,
+				"xp": 50,
+				"energy": 6
+			}
+		},
+		{
+			"id": "snack_time",
+			"chapter": 1,
+			"line": "commerce",
+			"title": "Hora do lanche",
+			"level": 1,
+			"requires": [
+				"right_place"
+			],
+			"story": "Os moradores novos estão com fome e querem um bom lugar para comer. Que tal uma lanchonete?",
+			"hint": "A Lanchonete fica na aba Negócios da Loja; as Ruas ficam na aba Decorações.",
+			"tasks": [
+				{
+					"type": "place",
+					"target": "snack_bar",
+					"count": 1,
+					"text": "Coloque 1 Lanchonete"
+				},
+				{
+					"type": "build",
+					"target": "snack_bar",
+					"count": 1,
+					"text": "Construa 1 Lanchonete"
+				},
+				{
+					"type": "place",
+					"target": "road",
+					"count": 2,
+					"text": "Coloque 2 Ruas"
+				}
+			],
+			"reward": {
+				"gold": 100,
+				"xp": 15
+			},
+			"unlock_on_accept": [
+				"snack_bar"
+			]
+		},
+		{
+			"id": "new_neighbors",
+			"chapter": 1,
+			"line": "residents",
+			"title": "Chegam vizinhos",
+			"level": 1,
+			"requires": [
+				"right_place"
+			],
+			"story": "Tem gente querendo morar aqui! Precisamos de mais casas para receber todo mundo.",
+			"hint": "A Casa simples fica na aba Residências da Loja.",
+			"tasks": [
+				{
+					"type": "place",
+					"target": "simple_house",
+					"count": 2,
+					"text": "Coloque 2 Casas simples"
+				},
+				{
+					"type": "collect",
+					"target": "residence",
+					"count": 3,
+					"text": "Colete aluguel 3 vezes"
+				}
+			],
+			"reward": {
+				"gold": 100,
+				"xp": 15
+			}
+		},
+		{
+			"id": "cida_garden",
+			"chapter": 1,
+			"line": "farm",
+			"title": "Horta da Cida",
+			"level": 1,
+			"requires": [
+				"right_place"
+			],
+			"story": "Os negócios precisam de Produtos, e Produtos vêm do campo. Vamos plantar!",
+			"hint": "O Terreno arado e as sementes ficam na aba Agricultura. Clique num terreno vazio para escolher a semente.",
+			"tasks": [
+				{
+					"type": "place",
+					"target": "plowed_field",
+					"count": 4,
+					"text": "Coloque 4 Terrenos arados"
+				},
+				{
+					"type": "plant",
+					"target": "tomato",
+					"count": 4,
+					"text": "Plante 4 Tomates"
+				},
+				{
+					"type": "harvest",
+					"target": "any",
+					"count": 4,
+					"text": "Colha 4 vezes"
+				}
+			],
+			"reward": {
+				"gold": 50,
+				"xp": 15,
+				"energy": 2
+			}
+		},
+		{
+			"id": "table_set",
+			"chapter": 1,
+			"line": "commerce",
+			"title": "Mesa posta",
+			"level": 1,
+			"requires": [
+				"snack_time"
+			],
+			"story": "A Lanchonete está pronta, mas sem comida não tem freguês. Vamos abastecer!",
+			"hint": "Clique no negócio com a caixa de Produtos para abastecer.",
+			"tasks": [
+				{
+					"type": "supply",
+					"target": "snack_bar",
+					"count": 1,
+					"text": "Abasteça a Lanchonete"
+				},
+				{
+					"type": "collect",
+					"target": "snack_bar",
+					"count": 1,
+					"text": "Colete a Lanchonete"
+				}
+			],
+			"reward": {
+				"gold": 150,
+				"xp": 20
+			}
+		},
+		{
+			"id": "clear_way",
+			"chapter": 1,
+			"line": "works",
+			"title": "Abrindo caminho",
+			"level": 2,
+			"requires": [
+				"right_place"
+			],
+			"story": "O mato está tomando conta. Vamos abrir espaço e fazer calçadas para os moradores passearem.",
+			"hint": "Clique nas árvores para removê-las. A Calçada fica na aba Decorações.",
+			"tasks": [
+				{
+					"type": "clear_tree",
+					"target": "any",
+					"count": 3,
+					"text": "Remova 3 árvores"
+				},
+				{
+					"type": "place",
+					"target": "sidewalk",
+					"count": 4,
+					"text": "Coloque 4 Calçadas"
+				}
+			],
+			"reward": {
+				"gold": 100,
+				"xp": 20
+			}
+		},
+		{
+			"id": "first_block",
+			"chapter": 1,
+			"line": "residents",
+			"title": "Primeiro bairro",
+			"level": 2,
+			"requires": [
+				"new_neighbors"
+			],
+			"story": "A vizinhança está crescendo! Mais algumas famílias e teremos um bairro de verdade.",
+			"hint": "A Casa de família fica na aba Residências.",
+			"tasks": [
+				{
+					"type": "population",
+					"target": "",
+					"count": 100,
+					"text": "Tenha 100 moradores"
+				},
+				{
+					"type": "have",
+					"target": "family_house",
+					"count": 2,
+					"text": "Tenha 2 Casas de família"
+				}
+			],
+			"reward": {
+				"gold": 200,
+				"xp": 25,
+				"unlock": [
+					"country_house"
+				]
+			}
+		},
+		{
+			"id": "city_flag",
+			"chapter": 2,
+			"line": "main",
+			"title": "A bandeira da cidade",
+			"level": 3,
+			"requires": [
+				"table_set"
+			],
+			"story": "Toda cidade que se preze tem a sua bandeira. Vamos hasteá-la!",
+			"hint": "O Mastro com bandeira fica na aba Decorações.",
+			"tasks": [
+				{
+					"type": "place",
+					"target": "flagpole",
+					"count": 1,
+					"text": "Coloque 1 Mastro com bandeira"
+				}
+			],
+			"reward": {
+				"gold": 200,
+				"xp": 25
+			}
+		},
+		{
+			"id": "store_harvest",
+			"chapter": 2,
+			"line": "farm",
+			"title": "Guardar a colheita",
+			"level": 3,
+			"requires": [
+				"cida_garden"
+			],
+			"story": "Com tanta colheita, precisamos de mais lugar para guardar os Produtos.",
+			"hint": "O Silo pequeno fica na aba Agricultura e aumenta o limite de Produtos.",
+			"tasks": [
+				{
+					"type": "place",
+					"target": "small_silo",
+					"count": 1,
+					"text": "Coloque 1 Silo pequeno"
+				},
+				{
+					"type": "harvest",
+					"target": "any",
+					"count": 8,
+					"text": "Colha 8 vezes"
+				}
+			],
+			"reward": {
+				"gold": 300,
+				"xp": 30
+			}
+		},
+		{
+			"id": "bon_appetit",
+			"chapter": 2,
+			"line": "commerce",
+			"title": "Bom apetite",
+			"level": 3,
+			"requires": [
+				"table_set"
+			],
+			"story": "Os moradores adoraram comer fora. Vamos manter a Cafeteria e a Lanchonete sempre cheias!",
+			"hint": "Abasteça os negócios quando aparecer a caixa de Produtos.",
+			"tasks": [
+				{
+					"type": "have",
+					"target": "cafe",
+					"count": 1,
+					"text": "Tenha 1 Cafeteria"
+				},
+				{
+					"type": "have",
+					"target": "snack_bar",
+					"count": 1,
+					"text": "Tenha 1 Lanchonete"
+				},
+				{
+					"type": "supply",
+					"target": "any",
+					"count": 2,
+					"text": "Abasteça 2 negócios"
+				},
+				{
+					"type": "collect",
+					"target": "business",
+					"count": 5,
+					"text": "Colete 5 negócios"
+				}
+			],
+			"reward": {
+				"gold": 500,
+				"xp": 50,
+				"unlock": [
+					"post_office"
+				]
+			}
+		},
+		{
+			"id": "fresh_bread",
+			"chapter": 2,
+			"line": "commerce",
+			"title": "Pão quentinho",
+			"level": 4,
+			"requires": [
+				"bon_appetit"
+			],
+			"story": "Uma padaria faria sucesso por aqui, mas antes precisamos de farinha e verduras.",
+			"hint": "O Hortifrúti fica na aba Negócios; o Milho, na aba Agricultura.",
+			"tasks": [
+				{
+					"type": "have",
+					"target": "greengrocer",
+					"count": 1,
+					"text": "Tenha 1 Hortifrúti"
+				},
+				{
+					"type": "plant",
+					"target": "corn",
+					"count": 6,
+					"text": "Plante 6 Milhos"
+				}
+			],
+			"reward": {
+				"gold": 400,
+				"xp": 40,
+				"unlock": [
+					"bakery"
+				]
+			}
+		},
+		{
+			"id": "new_horizons",
+			"chapter": 2,
+			"line": "main",
+			"title": "Expandindo horizontes",
+			"level": 0,
+			"requires_expansions": 1,
+			"requires": [
+				"right_place"
+			],
+			"story": "A cidade está ficando apertada. É hora de conquistar espaço novo!",
+			"hint": "Daqui em diante cada expansão pede Ouro e Habilitações. Compre a Habilitação e a Expansão na Loja (aba Expansões).",
+			"tasks": [
+				{
+					"type": "expand",
+					"target": "any",
+					"count": 1,
+					"text": "Coloque uma Expansão"
+				}
+			],
+			"reward": {
+				"gold": 500,
+				"xp": 50
+			}
+		},
+		{
+			"id": "letters",
+			"chapter": 2,
+			"line": "main",
+			"title": "Cartas para todos",
+			"level": 5,
+			"requires": [
+				"bon_appetit"
+			],
+			"story": "Os moradores querem mandar cartas para a família. Precisamos de um Correio!",
+			"hint": "O Correio fica na aba Edifícios públicos.",
+			"tasks": [
+				{
+					"type": "place",
+					"target": "post_office",
+					"count": 1,
+					"text": "Coloque o Correio"
+				},
+				{
+					"type": "inaugurate",
+					"target": "post_office",
+					"count": 1,
+					"text": "Construa e inaugure o Correio"
+				}
+			],
+			"reward": {
+				"gold": 800,
+				"xp": 80,
+				"energy": 2
+			}
+		},
+		{
+			"id": "town_square",
+			"chapter": 3,
+			"line": "main",
+			"title": "A praça da cidade",
+			"level": 6,
+			"requires": [
+				"city_flag"
+			],
+			"story": "Uma praça bonita é o coração da cidade. Vamos preparar o lugar com bancos, flores e uma fonte.",
+			"hint": "Bancos, Canteiros de flores e a Fonte de praça ficam na aba Decorações.",
+			"tasks": [
+				{
+					"type": "place",
+					"target": "bench",
+					"count": 2,
+					"text": "Coloque 2 Bancos de praça"
+				},
+				{
+					"type": "place",
+					"target": "flower_bed",
+					"count": 1,
+					"text": "Coloque 1 Canteiro de flores"
+				},
+				{
+					"type": "place",
+					"target": "square_fountain",
+					"count": 1,
+					"text": "Coloque 1 Fonte de praça"
+				}
+			],
+			"reward": {
+				"gold": 1000,
+				"xp": 80,
+				"item": "Praça da Cidade (em breve)"
+			}
+		},
+		{
+			"id": "nice_block",
+			"chapter": 3,
+			"line": "residents",
+			"title": "Bairro bonito",
+			"level": 6,
+			"requires": [
+				"first_block"
+			],
+			"story": "Os moradores querem um bairro bonito, cheio de enfeites.",
+			"hint": "As decorações ficam na aba Decorações e aumentam o Ouro das construções em volta.",
+			"tasks": [
+				{
+					"type": "population",
+					"target": "",
+					"count": 250,
+					"text": "Tenha 250 moradores"
+				},
+				{
+					"type": "place",
+					"target": "tab:decorations",
+					"count": 6,
+					"text": "Coloque 6 decorações"
+				}
+			],
+			"reward": {
+				"gold": 1000,
+				"xp": 80,
+				"unlock": [
+					"suburb_house"
+				]
+			}
+		},
+		{
+			"id": "ball_game",
+			"chapter": 3,
+			"line": "commerce",
+			"title": "Bola no pé",
+			"level": 7,
+			"requires": [
+				"fresh_bread"
+			],
+			"story": "Todo mundo aqui adora futebol. Uma loja de esportes ia vender muito!",
+			"hint": "Colete os negócios quando aparecer o saco de dinheiro.",
+			"tasks": [
+				{
+					"type": "population",
+					"target": "",
+					"count": 300,
+					"text": "Tenha 300 moradores"
+				},
+				{
+					"type": "collect",
+					"target": "business",
+					"count": 10,
+					"text": "Colete 10 negócios"
+				}
+			],
+			"reward": {
+				"gold": 800,
+				"xp": 60,
+				"unlock": [
+					"sports_store"
+				]
+			}
+		},
+		{
+			"id": "soccer_field",
+			"chapter": 3,
+			"line": "main",
+			"title": "O campinho",
+			"level": 8,
+			"requires": [
+				"right_place"
+			],
+			"sector": [
+				2,
+				3
+			],
+			"story": "Achamos um campinho abandonado na área nova! Com um pouco de trabalho ele volta a receber jogos.",
+			"hint": "O campinho fica na área que você acabou de liberar.",
+			"tasks": [
+				{
+					"type": "place",
+					"target": "soccer_field",
+					"count": 1,
+					"text": "Reforme o Campinho"
+				},
+				{
+					"type": "hire",
+					"target": "soccer_field",
+					"count": 3,
+					"text": "Contrate 3 jogadores"
+				}
+			],
+			"reward": {
+				"gold": 1500,
+				"xp": 100
+			}
+		},
+		{
+			"id": "sunny_day",
+			"chapter": 3,
+			"line": "commerce",
+			"title": "Dia de sol",
+			"level": 9,
+			"requires": [
+				"ball_game"
+			],
+			"story": "Com esse calor, uma sorveteria seria perfeita. Vamos preparar o clima!",
+			"hint": "A Palmeira fica na aba Decorações.",
+			"tasks": [
+				{
+					"type": "collect",
+					"target": "business",
+					"count": 15,
+					"text": "Colete 15 negócios"
+				},
+				{
+					"type": "have",
+					"target": "palm_tree",
+					"count": 4,
+					"text": "Tenha 4 Palmeiras"
+				}
+			],
+			"reward": {
+				"gold": 1000,
+				"xp": 80,
+				"unlock": [
+					"ice_cream_shop"
+				]
+			}
+		},
+		{
+			"id": "new_seeds",
+			"chapter": 3,
+			"line": "farm",
+			"title": "Novas sementes",
+			"level": 8,
+			"requires": [
+				"store_harvest"
+			],
+			"story": "O campo está rendendo! Já dá para plantar coisas novas.",
+			"hint": "Silos ficam na aba Agricultura.",
+			"tasks": [
+				{
+					"type": "harvest",
+					"target": "any",
+					"count": 20,
+					"text": "Colha 20 vezes"
+				},
+				{
+					"type": "have",
+					"target": [
+						"small_silo",
+						"silo"
+					],
+					"count": 2,
+					"text": "Tenha 2 Silos"
+				}
+			],
+			"reward": {
+				"gold": 1000,
+				"xp": 80,
+				"unlock": [
+					"pineapple",
+					"potato"
+				]
+			}
+		},
+		{
+			"id": "new_block",
+			"chapter": 3,
+			"line": "works",
+			"title": "Bairro novo",
+			"level": 10,
+			"requires": [
+				"clear_way",
+				"new_horizons"
+			],
+			"story": "Vamos abrir espaço para um bairro inteiro novo.",
+			"hint": "Compre Expansões na Loja e remova as árvores da área nova.",
+			"tasks": [
+				{
+					"type": "expand",
+					"target": "any",
+					"count": 2,
+					"text": "Compre mais 2 Expansões"
+				},
+				{
+					"type": "clear_tree",
+					"target": "any",
+					"count": 10,
+					"text": "Remova 10 árvores"
+				}
+			],
+			"reward": {
+				"gold": 2000,
+				"xp": 150
+			}
+		},
+		{
+			"id": "fire",
+			"chapter": 4,
+			"line": "services",
+			"title": "Fogo no bairro",
+			"level": 12,
+			"requires": [
+				"letters"
+			],
+			"story": "A cidade cresceu e precisa de proteção. Vamos construir um Corpo de bombeiros!",
+			"hint": "O Corpo de bombeiros fica na aba Edifícios públicos e pede materiais de construção.",
+			"tasks": [
+				{
+					"type": "place",
+					"target": "fire_station",
+					"count": 1,
+					"text": "Construa o Corpo de bombeiros"
+				},
+				{
+					"type": "materials",
+					"target": "fire_station",
+					"count": 1,
+					"text": "Junte os materiais"
+				}
+			],
+			"reward": {
+				"gold": 2000,
+				"xp": 150,
+				"energy": 6
+			}
+		},
+		{
+			"id": "first_class",
+			"chapter": 4,
+			"line": "services",
+			"title": "Primeira aula",
+			"level": 12,
+			"requires": [
+				"nice_block"
+			],
+			"story": "As crianças da cidade precisam de uma escola. Antes, um parquinho para elas brincarem.",
+			"hint": "O Parquinho fica na aba Decorações.",
+			"tasks": [
+				{
+					"type": "population",
+					"target": "",
+					"count": 500,
+					"text": "Tenha 500 moradores"
+				},
+				{
+					"type": "have",
+					"target": "playground",
+					"count": 1,
+					"text": "Tenha 1 Parquinho"
+				}
+			],
+			"reward": {
+				"gold": 1500,
+				"xp": 100,
+				"unlock": [
+					"school"
+				]
+			}
+		},
+		{
+			"id": "on_call",
+			"chapter": 4,
+			"line": "services",
+			"title": "Plantão",
+			"level": 15,
+			"requires": [
+				"fire"
+			],
+			"story": "Toda cidade precisa de um lugar para cuidar da saúde dos moradores.",
+			"hint": "O Pronto-socorro fica na aba Edifícios públicos.",
+			"tasks": [
+				{
+					"type": "place",
+					"target": "emergency_room",
+					"count": 1,
+					"text": "Construa o Pronto-socorro"
+				},
+				{
+					"type": "collect",
+					"target": "public",
+					"count": 3,
+					"text": "Colete impostos 3 vezes"
+				}
+			],
+			"reward": {
+				"gold": 3000,
+				"xp": 200
+			}
+		},
+		{
+			"id": "pets",
+			"chapter": 4,
+			"line": "residents",
+			"title": "Bicho de estimação",
+			"level": 13,
+			"requires": [
+				"nice_block"
+			],
+			"story": "Os moradores querem bichinhos! Um pet shop ia fazer sucesso.",
+			"hint": "Colete o aluguel das casas quando aparecer a moeda.",
+			"tasks": [
+				{
+					"type": "have",
+					"target": "tab:residences",
+					"count": 10,
+					"text": "Tenha 10 residências"
+				},
+				{
+					"type": "collect",
+					"target": "residence",
+					"count": 30,
+					"text": "Colete aluguel 30 vezes"
+				}
+			],
+			"reward": {
+				"gold": 1500,
+				"xp": 100,
+				"unlock": [
+					"pet_shop"
+				]
+			}
+		},
+		{
+			"id": "hardware",
+			"chapter": 4,
+			"line": "works",
+			"title": "Loja de ferragens",
+			"level": 16,
+			"requires": [
+				"new_block"
+			],
+			"story": "Com tanta obra, a cidade precisa de uma loja de ferragens.",
+			"hint": "Abasteça os negócios quando aparecer a caixa de Produtos.",
+			"tasks": [
+				{
+					"type": "population",
+					"target": "",
+					"count": 600,
+					"text": "Tenha 600 moradores"
+				},
+				{
+					"type": "supply",
+					"target": "any",
+					"count": 20,
+					"text": "Abasteça 20 negócios"
+				}
+			],
+			"reward": {
+				"gold": 2000,
+				"xp": 150,
+				"item": "Loja de ferragens (em breve)"
+			}
+		},
+		{
+			"id": "big_barn",
+			"chapter": 4,
+			"line": "farm",
+			"title": "Celeiro grande",
+			"level": 14,
+			"requires": [
+				"new_seeds"
+			],
+			"story": "A produção cresceu muito. Vamos encher os silos!",
+			"hint": "Silos e celeiros aumentam o limite de Produtos.",
+			"tasks": [
+				{
+					"type": "harvest",
+					"target": "any",
+					"count": 40,
+					"text": "Colha 40 vezes"
+				},
+				{
+					"type": "products",
+					"target": "",
+					"count": 500,
+					"text": "Guarde 500 Produtos"
+				}
+			],
+			"reward": {
+				"gold": 2000,
+				"xp": 150,
+				"unlock": [
+					"sugar_cane",
+					"cotton"
+				]
+			}
+		},
+		{
+			"id": "japan_fest",
+			"chapter": 4,
+			"line": "commerce",
+			"title": "Festival japonês",
+			"level": 16,
+			"requires": [
+				"sunny_day"
+			],
+			"story": "Que tal um festival de comida japonesa? Primeiro, mostre que o comércio está forte.",
+			"hint": "Negócios diferentes ficam na aba Negócios.",
+			"tasks": [
+				{
+					"type": "distinct_businesses",
+					"target": "",
+					"count": 3,
+					"text": "Tenha 3 negócios diferentes"
+				},
+				{
+					"type": "collect",
+					"target": "business",
+					"count": 20,
+					"text": "Colete 20 negócios"
+				}
+			],
+			"reward": {
+				"gold": 2000,
+				"xp": 150,
+				"unlock": [
+					"sushi_bar"
+				]
+			}
+		},
+		{
+			"id": "beach_feet",
+			"chapter": 5,
+			"line": "coast",
+			"title": "Pé na areia",
+			"level": 15,
+			"requires": [
+				"new_horizons"
+			],
+			"story": "O mar está logo ali! Vamos abrir a praia para os moradores.",
+			"hint": "Compre uma Expansão encostada na areia. Guarda-sóis e Cadeiras de sol ficam na aba Decorações.",
+			"tasks": [
+				{
+					"type": "expand",
+					"target": "beach",
+					"count": 1,
+					"text": "Compre 1 expansão de praia"
+				},
+				{
+					"type": "place",
+					"target": "beach_umbrella",
+					"count": 2,
+					"text": "Coloque 2 Guarda-sóis"
+				},
+				{
+					"type": "place",
+					"target": "sun_lounger",
+					"count": 2,
+					"text": "Coloque 2 Cadeiras de sol"
+				}
+			],
+			"reward": {
+				"gold": 2000,
+				"xp": 150,
+				"unlock": [
+					"lifeguard_tower"
+				]
+			}
+		},
+		{
+			"id": "to_sea",
+			"chapter": 5,
+			"line": "coast",
+			"title": "Ao mar",
+			"level": 15,
+			"requires": [
+				"beach_feet"
+			],
+			"story": "Com a praia aberta, os pescadores querem um lugar para os barcos.",
+			"hint": "A Boia fica na aba Barcos e só pode ser colocada na água.",
+			"tasks": [
+				{
+					"type": "place",
+					"target": "buoy",
+					"count": 2,
+					"text": "Coloque 2 Boias"
+				},
+				{
+					"type": "have",
+					"target": "pier",
+					"count": 1,
+					"text": "Tenha 1 Píer"
+				}
+			],
+			"reward": {
+				"gold": 1500,
+				"xp": 100,
+				"unlock": [
+					"sun_ray_boat"
+				]
+			}
+		},
+		{
+			"id": "big_catch",
+			"chapter": 5,
+			"line": "coast",
+			"title": "Pesca farta",
+			"level": 16,
+			"requires": [
+				"to_sea"
+			],
+			"story": "Os barcos estão prontos. Hora de pescar!",
+			"hint": "Coloque os barcos nas boias e colete quando estiverem prontos.",
+			"tasks": [
+				{
+					"type": "collect_boats",
+					"target": "any",
+					"count": 10,
+					"text": "Colete os barcos 10 vezes"
+				}
+			],
+			"reward": {
+				"gold": 2000,
+				"xp": 150,
+				"unlock": [
+					"atlantis_boat",
+					"sea_queen_boat"
+				]
+			}
+		},
+		{
+			"id": "kiosks",
+			"chapter": 5,
+			"line": "commerce",
+			"title": "Quiosques",
+			"level": 18,
+			"requires": [
+				"japan_fest"
+			],
+			"story": "Com o verão chegando, os quiosques de praia vão bombar.",
+			"hint": "O Carrinho de água de coco fica na aba Decorações.",
+			"tasks": [
+				{
+					"type": "have",
+					"target": "coconut_cart",
+					"count": 1,
+					"text": "Tenha 1 Carrinho de água de coco"
+				},
+				{
+					"type": "collect",
+					"target": "business",
+					"count": 25,
+					"text": "Colete 25 negócios"
+				}
+			],
+			"reward": {
+				"gold": 3000,
+				"xp": 200,
+				"unlock": [
+					"juice_bar",
+					"cocktail_bar"
+				]
+			}
+		},
+		{
+			"id": "water_homes",
+			"chapter": 5,
+			"line": "residents",
+			"title": "Casas sobre a água",
+			"level": 19,
+			"requires": [
+				"pets",
+				"beach_feet"
+			],
+			"story": "Tem gente querendo morar bem pertinho do mar, até em cima da água!",
+			"hint": "Compre uma Expansão com água.",
+			"tasks": [
+				{
+					"type": "expand",
+					"target": "water",
+					"count": 1,
+					"text": "Compre 1 expansão de água"
+				},
+				{
+					"type": "population",
+					"target": "",
+					"count": 1000,
+					"text": "Tenha 1.000 moradores"
+				}
+			],
+			"reward": {
+				"gold": 3000,
+				"xp": 200,
+				"item": "Casa de palafita e Condomínio à beira-mar (em breve)"
+			}
+		}
+	]
+}

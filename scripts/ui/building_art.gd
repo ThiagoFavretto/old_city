@@ -43,6 +43,7 @@ static func draw(ci: CanvasItem, kind: String) -> void:
 		"fountain_lake": _fountain_lake(ci)
 		"tree_plaza": _tree_plaza(ci)
 		"expansion": _expansion(ci)
+		"permit": _permit(ci)
 		"tree_pine": _obstacle_pine(ci)
 		"tree_round": _obstacle_round(ci)
 		"tree_slim": _obstacle_slim(ci)
@@ -1423,6 +1424,18 @@ static func _expansion(ci: CanvasItem) -> void:
 		ci.draw_colored_polygon(PackedVector2Array([tip, tip - dir * 7.0 + side, tip - dir * 7.0 - side]), Color("ffd54f"))
 	ci.draw_rect(Rect2(-1, -16, 2, 14), Color("6d4c41"))
 	ci.draw_colored_polygon(PackedVector2Array([Vector2(1, -16), Vector2(10, -13), Vector2(1, -10)]), Color("e53935"))
+
+
+static func _permit(ci: CanvasItem) -> void:
+	# Habilitação: um documento com faixa azul, linhas de texto e um carimbo vermelho.
+	ci.draw_rect(Rect2(-13, -17, 26, 32), Color(0, 0, 0, 0.2))
+	ci.draw_rect(Rect2(-15, -19, 26, 32), Color("fffde7"))
+	ci.draw_rect(Rect2(-15, -19, 26, 7), Color("1e88e5"))
+	for y in [-7, -2, 3]:
+		ci.draw_line(Vector2(-11, y), Vector2(7, y), Color("90a4ae"), 1.5)
+	ci.draw_circle(Vector2(6, 9), 6.5, Color("e53935"))
+	ci.draw_circle(Vector2(6, 9), 4.0, Color("fffde7"))
+	ci.draw_circle(Vector2(6, 9), 2.5, Color("e53935"))
 
 
 ## Árvores-obstáculo: desenhadas com o ponto (0, 0) onde o tronco toca o chão (não no centro, como as outras).

@@ -1,0 +1,21 @@
+{
+	"_nota": "Regras de coleta, colheita e abastecimento (docs/design/construcoes.md, 'XP e Energia por ação', DECIDIDO 2026-12-08). xp e energy_bonus são sorteios: [valor, chance em %]. customers_per_residents: a cada minuto a cidade manda 1 cliente para cada tantos moradores, divididos entre os negócios abastecidos (DECIDIDO 2026-12-07). spoil_factor: a planta estraga depois de spoil_factor x o tempo de crescimento (DECIDIDO 2026-12-06). clear_refund: parte do preço da semente devolvida ao limpar uma planta estragada.",
+	"collect_energy": 1,
+	"harvest_energy": 1,
+	"clear_energy": 1,
+	"clear_refund": 0.5,
+	"customers_per_residents": 10,
+	"spoil_factor": 2,
+	"xp": {
+		"residence": [[1, 85], [2, 15]],
+		"business": [[1, 85], [2, 15]],
+		"public": [[1, 50], [2, 50]],
+		"harvest": [[1, 100]]
+	},
+	"energy_bonus": {
+		"residence": [[1, 10]],
+		"business": [[1, 10]],
+		"public": [[1, 20], [2, 6], [4, 3]],
+		"harvest": [[1, 10]]
+	}
+}

@@ -8,11 +8,13 @@ const PANEL_HEIGHT := 142.0
 const VISIBLE_NEIGHBORS := 5
 const NAV_SIZE := Vector2(36, 32)
 
-enum NeighborAction { VISIT, GIFT, WISHLIST, REMOVE = 4 }
+enum NeighborAction { VISIT, GIFT }
 enum EditAction { MOVE, ROTATE, DEMOLISH }
 
 ## Ferramenta escolhida: id da loja (construir), "move", "rotate" ou "demolish" (remover).
 signal tool_selected(id: String)
+## Comprar um item de inventário da loja (ex.: "permit", a Habilitação).
+signal buy_requested(id: String)
 
 @export var sim: GameSim
 
@@ -24,7 +26,6 @@ var _neighbor_menu: PopupMenu
 var _edit_menu: PopupMenu
 var _add_menu: PopupMenu
 var _add_ids: Array[String] = []
-var _confirm: ConfirmationDialog
 var _menu_neighbor := {}
 var _window: HudWindow
 var _toast: Label
@@ -223,10 +224,7 @@ func _build_settings() -> void:
 func _build_menus() -> void:
 	_neighbor_menu = PopupMenu.new()
 	_neighbor_menu.add_item("Visitar", NeighborAction.VISIT)
-	_neighbor_menu.add_item("Enviar presente", NeighborAction.GIFT)
-	_neighbor_menu.add_item("Lista de desejos", NeighborAction.WISHLIST)
-	_neighbor_menu.add_separator()
-	_neighbor_menu.add_item("Remover vizinho", NeighborAction.REMOVE)
+	_neighbor_menu.add_item("Presentear", NeighborAction.GIFT)
 	_neighbor_menu.add_theme_font_size_override("font_size", 16)
 	_neighbor_menu.id_pressed.connect(_on_neighbor_action)
 	add_child(_neighbor_menu)
@@ -243,13 +241,6 @@ func _build_menus() -> void:
 	_edit_menu.add_theme_font_size_override("font_size", 16)
 	_edit_menu.id_pressed.connect(_on_edit_action)
 	add_child(_edit_menu)
-
-	_confirm = ConfirmationDialog.new()
-	_confirm.title = "Remover vizinho"
-	_confirm.ok_button_text = "Remover"
-	_confirm.cancel_button_text = "Cancelar"
-	_confirm.confirmed.connect(_remove_menu_neighbor)
-	add_child(_confirm)
 
 
 func _build_toast() -> void:
@@ -311,12 +302,7 @@ func _on_neighbor_action(id: int) -> void:
 		NeighborAction.VISIT:
 			_toast_soon("Visitar %s: em breve." % who)
 		NeighborAction.GIFT:
-			_toast_soon("Enviar presente para %s: em breve." % who)
-		NeighborAction.WISHLIST:
-			_toast_soon("Lista de desejos de %s: em breve." % who)
-		NeighborAction.REMOVE:
-			_confirm.dialog_text = "Remover %s da sua lista de vizinhos?" % who
-			_confirm.popup_centered()
+			_toast_soon("Presentear %s: em breve." % who)
 
 
 ## "Adicionar vizinho": lista os bots removidos para trazer de volta.
@@ -349,12 +335,6 @@ func _popup_above(menu: PopupMenu, anchor: Control) -> void:
 	menu.popup(Rect2i(Vector2i(at), Vector2i(int(anchor.size.x) + 60, 0)))
 
 
-func _remove_menu_neighbor() -> void:
-	var result := sim.execute({"action": "remove_neighbor", "id": _menu_neighbor.get("id", "")})
-	if result["ok"]:
-		_toast_soon("%s saiu da sua lista de vizinhos." % _menu_neighbor.get("name", ""))
-
-
 # --- Menu de construção ---
 
 func _on_edit_pressed() -> void:
@@ -378,8 +358,18 @@ func open_shop() -> void:
 	_shop_open = true
 	if sim:
 		_shop.expansion_price = sim.expansion_price()
+		_shop.expansion_permits = sim.expansion_permits()
+	if sim:
+		_shop.unlocked = sim.unlocked_items()
+		_shop.free = sim.test_mode
 	_shop.player_level = int(sim.resources().get("level", 0)) if sim else 0
 	_slide_bars(_panel, _shop)
+
+
+## Abre a loja numa aba (ex.: "farming" ao clicar num terreno arado vazio).
+func open_shop_tab(tab_id: String) -> void:
+	open_shop()
+	_shop.select_tab_id(tab_id)
 
 
 ## Verdadeiro enquanto as barras estão trocando de lugar (o mapa ignora cliques).
@@ -440,10 +430,13 @@ func _on_shop_item(item: Dictionary) -> void:
 	elif item.get("expansion", false):
 		close_shop()
 		tool_selected.emit("expand")
+	elif item.get("consumable", false):
+		buy_requested.emit(String(item["id"]))
 	elif item.get("boat", false):
 		_toast_soon("%s: pescar numa boia chega em breve." % item.get("name", ""))
 	elif item.get("seed", false):
-		_toast_soon("%s: plantar num terreno arado chega em breve." % item.get("name", ""))
+		close_shop()
+		tool_selected.emit("seed:" + String(item["id"]))
 	elif item.get("paint", false):
 		close_shop()
 		tool_selected.emit(String(item["id"]))

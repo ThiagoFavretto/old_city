@@ -56,6 +56,8 @@ var kinds: Array[Dictionary] = [{
 }]
 ## Construções colocadas, por id: {kind, cell, size (já girado), rot}.
 var buildings: Dictionary = {}
+## Diz se uma construção (id da loja) recebe o bônus de decoração (crop = bônus de Produtos). A cena principal liga à GameSim.
+var bonus_target: Callable = func(_id: String, _crop: bool) -> bool: return false
 var _next_id := 1
 ## Id da construção que ocupa cada quadrado (NO_BUILDING = livre).
 var _occupied := PackedInt32Array()
@@ -94,6 +96,11 @@ var expansion_buyable: Array[Vector2i] = []
 var expansion_price := 0
 ## Textos que sobem e somem sobre o mapa (ex.: "+1 XP"): {pos, text, color, t}.
 var _floats: Array[Dictionary] = []
+## Situação de cada construção para desenhar (vem da GameSim pela cena principal), pelo canto de cima:
+## {icon: "coin" | "bag" | "products" | "", text, crop_art, grown, withered}.
+var status: Dictionary = {}
+## Barrinhas de progresso das ações em andamento, pelo canto de cima: {label, progress 0..1}.
+var jobs: Dictionary = {}
 
 
 func _ready() -> void:
@@ -126,6 +133,10 @@ func _load_kinds() -> void:
 					"unique": bool(item.get("unique", false)),
 					"population": int(item.get("population", 0)),
 					"water_only": bool(item.get("water_only", false)),
+					# Bônus da decoração: Ouro (bonus) ou Produtos (crop_bonus) e o alcance em quadrados.
+					"bonus": int(item.get("bonus", 0)),
+					"crop_bonus": int(item.get("crop_bonus", 0)),
+					"radius": int(item.get("radius", 0)),
 				})
 
 
@@ -361,8 +372,9 @@ func _tree_fits(cell: Vector2i, keep: int, gap: int, taken: Dictionary) -> bool:
 
 
 ## Texto que sobe e some sobre o quadrado (ex.: "+1 XP").
-func float_text(cell: Vector2i, text: String, color: Color) -> void:
-	_floats.append({"pos": cell_to_local(cell) + Vector2(0, -60), "text": text, "color": color, "t": 0.0})
+## row empilha vários textos da mesma ação (ex.: Ouro, XP e Energia de uma coleta).
+func float_text(cell: Vector2i, text: String, color: Color, row: int = 0) -> void:
+	_floats.append({"pos": cell_to_local(cell) + Vector2(0, -60 + row * 26), "text": text, "color": color, "t": 0.0})
 	set_process(true)
 
 
@@ -670,6 +682,7 @@ func _draw() -> void:
 			_draw_tree(b["cell"], b["tree"])
 		else:
 			_draw_building(b["cell"], b["kind"], 1.0, b["rot"])
+			_draw_crop(b)
 	while next_person < people.size():
 		pedestrians.draw_walker(self, people[next_person])
 		next_person += 1
@@ -679,6 +692,7 @@ func _draw() -> void:
 		if preview_kind > EMPTY:
 			var origin := origin_for(hovered, preview_kind, preview_rot)
 			var ok := can_place(origin, preview_kind, preview_rot)
+			_draw_bonus_area(origin, preview_kind, preview_rot)
 			_draw_building(origin, preview_kind, 0.55, preview_rot)
 			var edge := Color.WHITE if ok else Color("ff5252")
 			if not ok:
@@ -704,6 +718,7 @@ func _draw() -> void:
 				_draw_tree(hovered, _trees[hovered])
 			else:
 				draw_polyline(_closed(_area(hovered, Vector2i.ONE)), Color.WHITE, 2.0)
+	_draw_overlays()
 	var font := ThemeDB.fallback_font
 	for f: Dictionary in _floats:
 		var t: float = f["t"] / 1.2
@@ -713,6 +728,114 @@ func _draw() -> void:
 		draw_string_outline(font, pos - Vector2(w * 0.5, 0), f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 22, 6, Color(0.1, 0.1, 0.1, 1.0 - t))
 		draw_string(font, pos - Vector2(w * 0.5, 0), f["text"], HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color(col, 1.0 - t))
 	draw_set_transform(Vector2.ZERO)
+
+
+## Plantação de um terreno arado: cresce de pequena até o tamanho cheio; estragada fica escurecida.
+func _draw_crop(b: Dictionary) -> void:
+	var st: Dictionary = status.get(b["cell"], {})
+	var art := String(st.get("crop_art", ""))
+	if art == "":
+		return
+	var c := grid_to_local(Vector2(b["cell"]) + Vector2(b["size"]) * 0.5 - Vector2(0.5, 0.5))
+	var k := 0.6 + 1.0 * float(st.get("grown", 0.0))
+	draw_set_transform(c + Vector2(0, -6 * k), 0.0, Vector2(k, k))
+	BuildingArt.draw(self, art)
+	draw_set_transform(Vector2.ZERO)
+	if st.get("withered", false):
+		draw_colored_polygon(_area(b["cell"], b["size"]), Color(0.35, 0.22, 0.1, 0.55))
+
+
+## Tamanho dos ícones e barrinhas: o mesmo na tela com qualquer zoom (com limites).
+func _ui_scale() -> float:
+	return clampf(1.0 / maxf(get_global_transform_with_canvas().get_scale().x, 0.05), 0.8, 3.0)
+
+
+## Ponto acima do desenho da construção, onde ficam o balão e a barrinha.
+func _top_of(b: Dictionary) -> Vector2:
+	var s: Vector2i = b["size"]
+	var c := grid_to_local(Vector2(b["cell"]) + Vector2(s) * 0.5 - Vector2(0.5, 0.5))
+	return c + Vector2(0, -(s.x + s.y) * 0.38 * 30.0)
+
+
+## Balões de coleta, barrinhas de progresso e o texto da construção sob o mouse.
+func _draw_overlays() -> void:
+	var k := _ui_scale()
+	var font := ThemeDB.fallback_font
+	var hovered_id := building_id_at(hovered) if in_bounds(hovered) else NO_BUILDING
+	for id: int in buildings:
+		var b: Dictionary = buildings[id]
+		var st: Dictionary = status.get(b["cell"], {})
+		var top := _top_of(b)
+		if jobs.has(b["cell"]):
+			_draw_job(top + Vector2(0, 10 * k), jobs[b["cell"]], k)
+		elif String(st.get("icon", "")) != "":
+			_draw_bubble(top, String(st["icon"]), k)
+		if id == hovered_id and String(st.get("text", "")) != "" and not jobs.has(b["cell"]):
+			var text := String(st["text"])
+			var size := int(15 * k)
+			var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+			var p := top + Vector2(-w * 0.5, 34 * k)
+			draw_string_outline(font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, int(6 * k), Color(0.1, 0.1, 0.1))
+			draw_string(font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, Color.WHITE)
+
+
+## Balão branco com borda azul e a ponta para baixo, com o ícone dentro (moeda, saco de dinheiro ou Produtos).
+func _draw_bubble(tip: Vector2, icon: String, k: float) -> void:
+	var c := tip + Vector2(0, -30 * k)
+	var r := 17.0 * k
+	var border := Color("2f7fc1")
+	draw_colored_polygon(PackedVector2Array([c + Vector2(-9 * k, 12 * k), c + Vector2(9 * k, 12 * k), tip]), border)
+	draw_circle(c, r + 3 * k, border)
+	draw_colored_polygon(PackedVector2Array([c + Vector2(-6 * k, 12 * k), c + Vector2(6 * k, 12 * k), tip + Vector2(0, -5 * k)]), Color.WHITE)
+	draw_circle(c, r, Color.WHITE)
+	var font := ThemeDB.fallback_font
+	match icon:
+		"coin":
+			draw_circle(c, 11 * k, Color("e0a10a"))
+			draw_circle(c, 8.5 * k, Color("ffd54f"))
+			_center_text(font, c, "$", int(15 * k), Color("a66d00"))
+		"bag":
+			draw_circle(c + Vector2(0, 3 * k), 10 * k, Color("4e9a3a"))
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-5 * k, -6 * k), c + Vector2(5 * k, -6 * k), c + Vector2(3 * k, -11 * k), c + Vector2(-3 * k, -11 * k)]), Color("4e9a3a"))
+			draw_line(c + Vector2(-5 * k, -6 * k), c + Vector2(5 * k, -6 * k), Color("2e6b22"), 2.0 * k)
+			_center_text(font, c + Vector2(0, 3 * k), "$", int(13 * k), Color.WHITE)
+		"products":
+			var box := Rect2(c - Vector2(10, 9) * k, Vector2(20, 18) * k)
+			draw_rect(box, Color("c58b4c"))
+			draw_rect(box, Color("7a4f24"), false, 2.0 * k)
+			draw_line(box.position, box.end, Color("7a4f24"), 1.5 * k)
+			draw_line(Vector2(box.position.x, box.end.y), Vector2(box.end.x, box.position.y), Color("7a4f24"), 1.5 * k)
+
+
+func _center_text(font: Font, c: Vector2, text: String, size: int, color: Color) -> void:
+	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	draw_string(font, c + Vector2(-w * 0.5, size * 0.35), text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
+
+
+## Barrinha escura com o progresso em amarelo e o nome da ação (ex.: "Arrecadando").
+func _draw_job(c: Vector2, job: Dictionary, k: float) -> void:
+	var size := Vector2(124, 24) * k
+	var r := Rect2(c - size * 0.5, size)
+	var bg := StyleBoxFlat.new()
+	bg.bg_color = Color(0.2, 0.2, 0.22, 0.92)
+	bg.set_corner_radius_all(int(12 * k))
+	bg.border_color = Color(1, 1, 1, 0.85)
+	bg.set_border_width_all(maxi(1, int(2 * k)))
+	draw_style_box(bg, r)
+	var inner := r.grow(-3 * k)
+	inner.size.x *= clampf(float(job.get("progress", 0.0)), 0.0, 1.0)
+	if inner.size.x > 1.0:
+		var fill := StyleBoxFlat.new()
+		fill.bg_color = Color("f5b301")
+		fill.set_corner_radius_all(int(9 * k))
+		draw_style_box(fill, inner)
+	var font := ThemeDB.fallback_font
+	var fs := int(15 * k)
+	var text := String(job.get("label", ""))
+	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+	var p := Vector2(r.get_center().x - w * 0.5, r.get_center().y + fs * 0.35)
+	draw_string_outline(font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, int(4 * k), Color(0.1, 0.1, 0.1))
+	draw_string(font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
 
 
 ## Árvore-obstáculo com o tronco no meio do quadrado. Cada uma varia um pouco de tamanho e de lado (pela posição).
@@ -856,6 +979,25 @@ func _is_road(cell: Vector2i) -> bool:
 
 
 ## Losango que cobre a área de s quadrados a partir de origin.
+## Decoração escolhida na loja: o quadrado colorido do alcance e, dentro dele, as construções que ganham o bônus
+## (casas e negócios para o Ouro; terrenos arados para os animais). Um quadrado dentro já basta (DECIDIDO 2026-12-08).
+func _draw_bonus_area(origin: Vector2i, kind: int, rot: int) -> void:
+	var k: Dictionary = kinds[kind]
+	var crop := int(k["crop_bonus"]) > 0
+	if int(k["radius"]) <= 0 or (int(k["bonus"]) <= 0 and not crop):
+		return
+	var r := int(k["radius"])
+	var area := Rect2i(origin, kind_size(kind, rot)).grow(r)
+	var tint := Color(0.55, 0.85, 0.3) if crop else Color(1.0, 0.84, 0.2)
+	draw_colored_polygon(_area(area.position, area.size), Color(tint, 0.18))
+	draw_polyline(_closed(_area(area.position, area.size)), Color(tint, 0.9), 2.0)
+	for id: int in buildings:
+		var b: Dictionary = buildings[id]
+		if not Rect2i(b["cell"], b["size"]).intersects(area) or not bonus_target.call(String(kinds[b["kind"]]["id"]), crop):
+			continue
+		draw_polyline(_closed(_area(b["cell"], b["size"])), Color(tint, 1.0), 3.0)
+
+
 func _area(origin: Vector2i, s: Vector2i) -> PackedVector2Array:
 	var o := Vector2(origin) - Vector2(0.5, 0.5)
 	return PackedVector2Array([
